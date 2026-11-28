@@ -5175,7 +5175,8 @@ def main():
 
     index_body = f"""
     <section class="cover-page portal-hero" style="min-height:auto; page-break-after:auto; break-after:auto; margin-bottom:32px; padding:34px 30px;">
-        <div class="cover-kicker">BIBLIOTECA OFICIAL • {EDITION_LABEL}</div>
+        <div class="cover-kicker" style="margin-bottom:5px;">BIBLIOTECA OFICIAL • {EDITION_LABEL}</div>
+        <div class="cover-author" style="font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-bottom:6px;">Desenvolvido por Carlos Leandro Santos</div>
         <div class="cover-rule"></div>
         <h1 class="cover-title" style="font-size:38px;">ALENIA RPG</h1>
         <div class="cover-subtitle">18 Tomos Ilustrados • Atlas Regional • 36 Kits • Herbário • Crônica • Cozinhas • Grandes Nomes • Navegação • Casas &amp; Feudos • Feitos (1–5) • Feudos &amp; Regências • Animais Lendários • Firecast v2.7</div>
