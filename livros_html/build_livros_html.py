@@ -23,6 +23,8 @@ from casas_nobres_renderer import CASAS_NOBRES_CSS, CASAS_NOBRES_JS, render_casa
 from feitos_renderer import FEITOS_CSS, FEITOS_JS, render_feitos_page
 from feudos_renderer import FEUDOS_CSS, FEUDOS_JS, render_feudos_page
 from lendarios_renderer import LENDARIOS_CSS, LENDARIOS_JS, render_lendarios_page
+from global_search import GLOBAL_SEARCH_CSS, GLOBAL_SEARCH_JS, GLOBAL_SEARCH_MODAL_HTML, build_search_index_js
+from escudo_mestre import GM_SCREEN_CSS, GM_SCREEN_HTML, GM_SCREEN_JS
 from codex_linker import CODEX_CSS, build_codex_registry, link_codex_html
 
 from cryptography.hazmat.primitives import hashes
@@ -3039,7 +3041,13 @@ def build_topbar(active_file: str, page_title: str, has_toc: bool) -> str:
         if active_file != "index.html"
         else ""
     )
-    right_btns = []
+    right_btns = [
+        '<button class="btn-global-search js-open-global-search" type="button" title="Busca Global na Biblioteca (Ctrl+K)">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
+        '<span>Buscar</span><kbd>Ctrl K</kbd></button>'
+    ]
+    if active_file != "escudo_mestre.html":
+        right_btns.append('<a class="topbar-tool-link" href="escudo_mestre.html" title="Abrir Escudo do Mestre Interativo"><span class="hide-sm">Escudo</span></a>')
     if active_file != "index.html":
         right_btns.append('<a href="index.html">Estante</a>')
     right_btns.append('<button id="btn-lock-gm" class="btn-lock" type="button" title="Trancar área do Mestre">🔒 Trancar</button>')
@@ -3076,6 +3084,7 @@ def build_sidebar(active_file: str, toc_items, has_toc: bool) -> str:
     home_act = " active" if active_file == "index.html" else ""
     comp_act = " active" if active_file == "Alenia_Compendio_Completo.html" else ""
     tok_act = " active" if active_file == "gerador_tokens.html" else ""
+    gms_act = " active" if active_file == "escudo_mestre.html" else ""
     lib_html = (
         '<div class="lib-group-label">Início</div>'
         '<ul class="lib-list">'
@@ -3087,6 +3096,7 @@ def build_sidebar(active_file: str, toc_items, has_toc: bool) -> str:
         f'<ul class="lib-list">{"".join(gm_items)}</ul>'
         '<div class="lib-group-label">Ferramentas &amp; VTT</div>'
         '<ul class="lib-list">'
+        f'<li><a class="lib-link{gms_act}" href="escudo_mestre.html"><span class="lib-num">◈</span><span>Escudo do Mestre</span></a></li>'
         f'<li><a class="lib-link{tok_act}" href="gerador_tokens.html"><span class="lib-num">⚔</span><span>Gerador de Tokens</span></a></li>'
         '</ul>'
         '<div class="lib-group-label">Volume Único</div>'
@@ -4646,7 +4656,7 @@ def wrap_html_doc(page_title: str, active_file: str, body_html: str, toc_items=N
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>{html.escape(page_title)} — Alenia RPG</title>
-    <style>{SHARED_CSS}{CODEX_CSS}</style>{extra_style_tag}
+    <style>{SHARED_CSS}{CODEX_CSS}{GLOBAL_SEARCH_CSS}</style>{extra_style_tag}
 </head>
 <body{body_cls} data-book-title="{html.escape(page_title)}">
     {build_topbar(active_file, page_title, has_toc)}
@@ -4660,7 +4670,8 @@ def wrap_html_doc(page_title: str, active_file: str, body_html: str, toc_items=N
     <div id="atlas-lightbox" class="lightbox" title="Clique ou pressione ESC para fechar">
         <img id="atlas-lightbox-img" src="" alt="Ampliação do Mapa"/>
     </div>
-    <script>{SHARED_JS}</script>{extra_script_tag}
+{GLOBAL_SEARCH_MODAL_HTML}
+    <script>{SHARED_JS}{GLOBAL_SEARCH_JS}</script>{extra_script_tag}
 </body>
 </html>
 """
@@ -5155,6 +5166,15 @@ def main():
         </a>
         """)
     cards.append("""
+        <a class="portal-card" href="escudo_mestre.html" style="border-top-color:#7a1f1d; background:#efe5cf;">
+            <img class="portal-cover" src="assets/capa_06_guia_jogador.jpg" alt="Escudo do Mestre Interativo — Alenia RPG" decoding="async"/>
+            <div class="portal-kicker" style="color:#7a1f1d;">UTILITÁRIO DE SESSÃO • MESA AO VIVO</div>
+            <div class="portal-title">Escudo do Mestre Interativo</div>
+            <p class="portal-desc">Cockpit completo de sessão: rolador d20 com Múltiplas Ações e Golpe Devastador, rastreador tático de iniciativa/PV/condições, forja onomástica de PNJs nas 5 culturas, clima/encontros e tabelas rápidas.</p>
+            <div class="portal-cta" style="color:#7a1f1d;">Abrir Escudo de Sessão →</div>
+        </a>
+    """)
+    cards.append("""
         <a class="portal-card" href="gerador_tokens.html" style="border-top-color:#1f5156; background:#ece7da;">
             <img class="portal-cover" src="assets/mesa_firecast_alenia.jpg" alt="Gerador de Tokens — Alenia RPG &amp; Firecast" decoding="async"/>
             <div class="portal-kicker" style="color:#1f5156;">FERRAMENTA VTT • 18 MOLDURAS HD</div>
@@ -5181,11 +5201,18 @@ def main():
         <h1 class="cover-title" style="font-size:38px;">ALENIA RPG</h1>
         <div class="cover-subtitle">18 Tomos Ilustrados • Atlas Regional • 36 Kits • Herbário • Crônica • Cozinhas • Grandes Nomes • Navegação • Casas &amp; Feudos • Feitos (1–5) • Feudos &amp; Regências • Animais Lendários • Firecast v2.7</div>
         <div class="cover-rule"></div>
+        <button class="portal-search-trigger js-open-global-search" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span>Buscar em todos os 18 Tomos (talentos, armas, ervas, pratos, NPCs, navios, feudos, feras)...</span>
+            <kbd>Ctrl + K</kbd>
+        </button>
         <div style="margin: 8px 0 4px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
-            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_RPG_Ficha.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11.5px; letter-spacing:0.09em; text-transform:uppercase; text-decoration:none; background:#7a1f1d; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 16px; border-radius:3px; font-weight:700;">⬇ Ficha Firecast (v2.7 .rpk)</a>
-            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Casa_Nobre.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11.5px; letter-spacing:0.09em; text-transform:uppercase; text-decoration:none; background:#5c3d1e; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 16px; border-radius:3px; font-weight:700;">⬇ Ficha Casa Nobre (v1.1 .rpk)</a>
-            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Token_Studio.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11.5px; letter-spacing:0.09em; text-transform:uppercase; text-decoration:none; background:#1f5156; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 16px; border-radius:3px; font-weight:700;">⬇ Plugin Token Studio (.rpk)</a>
-            <a href="gerador_tokens.html" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11.5px; letter-spacing:0.09em; text-transform:uppercase; text-decoration:none; background:#2b231b; color:#e6cc8a; border:1px solid #9a7b3b; padding:9px 16px; border-radius:3px; font-weight:700;">⚔ Abrir Gerador de Tokens</a>
+            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_RPG_Ficha.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#7a1f1d; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Ficha Personagem (v2.7 .rpk)</a>
+            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Casa_Nobre.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#5c3d1e; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Ficha Casa Nobre (v1.1 .rpk)</a>
+            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Embarcacao_Naval.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#194458; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Ficha Embarcação (v1.0 .rpk)</a>
+            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Token_Studio.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#1f5156; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Token Studio (.rpk)</a>
+            <a href="escudo_mestre.html" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#2b1f17; color:#f1d592; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">Escudo do Mestre</a>
+            <a href="gerador_tokens.html" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#23201c; color:#e6cc8a; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">Gerador de Tokens</a>
         </div>
         <figure class="atlas-plate" style="margin:14px 0 0; width:100%;">
             <img src="assets/alenia_mapa_mundi_atualizado.jpg" alt="Mapa-Múndi de Alenia"/>
@@ -5225,6 +5252,24 @@ def main():
     with open(os.path.join(OUT_DIR, "gerador_tokens.html"), "w", encoding="utf-8") as f:
         f.write(tok_html)
     print("[OK] gerador_tokens.html               (ESTUDIO HTML5 CANVAS • 12 MOLDURAS)")
+
+    gms_html = wrap_html_doc(
+        "Escudo do Mestre",
+        "escudo_mestre.html",
+        GM_SCREEN_HTML,
+        toc_items=None,
+        force_sidebar=False,
+        enable_book_reader=False,
+        extra_css=GM_SCREEN_CSS,
+        extra_js=GM_SCREEN_JS,
+        body_extra_class="gm-screen-mode sidebar-hidden",
+    )
+    with open(os.path.join(OUT_DIR, "escudo_mestre.html"), "w", encoding="utf-8") as f:
+        f.write(gms_html)
+    print("[OK] escudo_mestre.html                (ESCUDO INTERATIVO • D20, INICIATIVA, PNJS & CLIMA)")
+
+    idx_count = build_search_index_js(OUT_DIR, BOOKS)
+    print(f"[OK] assets/search_index.js            ({idx_count} verbetes indexados p/ Busca Global Ctrl+K)")
 
 
 if __name__ == "__main__":

@@ -1267,11 +1267,348 @@ tr[id] { scroll-margin-top: 84px; }
         color: inherit !important;
     }
 }
+
+/* =====================================================
+   BUSCA GLOBAL UNIFICADA (CTRL+K / CMD+K)
+   ===================================================== */
+.btn-global-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(205, 176, 110, 0.5);
+    background: rgba(154, 123, 59, 0.14);
+    color: #efe6d2;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    font-variant-numeric: tabular-nums;
+}
+.btn-global-search:hover {
+    background: rgba(154, 123, 59, 0.28);
+    border-color: var(--gold-light);
+    color: #ffffff;
+}
+.btn-global-search:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 2px;
+}
+.btn-global-search svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    color: var(--gold-light);
+}
+.btn-global-search kbd {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: rgba(12, 10, 8, 0.72);
+    border: 1px solid rgba(154, 123, 59, 0.42);
+    color: var(--gold-light);
+}
+.topbar-tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(154, 123, 59, 0.38);
+    color: var(--gold-light) !important;
+    background: rgba(255, 255, 255, 0.03);
+    transition: background 0.16s ease, border-color 0.16s ease;
+}
+.topbar-tool-link:hover {
+    background: rgba(154, 123, 59, 0.2);
+    border-color: var(--gold-light);
+    color: #fff !important;
+}
+
+/* HERO SEARCH TRIGGER ON INDEX.HTML */
+.portal-search-trigger {
+    width: 100%;
+    max-width: 640px;
+    margin: 10px auto 8px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #17130f;
+    color: #dfd5c0;
+    border: 1px solid #9a7b3b;
+    border-radius: 4px;
+    box-shadow: 0 8px 22px rgba(24, 16, 8, 0.22);
+    cursor: pointer;
+    text-align: left;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 16.5px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.portal-search-trigger:hover {
+    border-color: #d8bc7c;
+    box-shadow: 0 10px 26px rgba(24, 16, 8, 0.32);
+    color: #fff8ea;
+}
+.portal-search-trigger svg {
+    width: 18px;
+    height: 18px;
+    color: #d8bc7c;
+    flex-shrink: 0;
+}
+.portal-search-trigger span {
+    flex: 1;
+    font-style: italic;
+}
+.portal-search-trigger kbd {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    font-style: normal;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: #272019;
+    border: 1px solid rgba(205, 176, 110, 0.48);
+    color: #e6cc8a;
+}
+
+/* MODAL BACKDROP & DIALOG */
+.gsearch-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 3200;
+    background: rgba(10, 8, 6, 0.82);
+    backdrop-filter: blur(3px);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 58px 16px 24px;
+}
+.gsearch-backdrop.open {
+    display: flex;
+}
+.gsearch-dialog {
+    width: 100%;
+    max-width: 780px;
+    max-height: calc(100vh - 88px);
+    display: flex;
+    flex-direction: column;
+    background: #181410;
+    color: #f3ead8;
+    border: 1px solid #9a7b3b;
+    border-radius: 5px;
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
+    overflow: hidden;
+}
+.gsearch-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    background: #211b15;
+    border-bottom: 1px solid rgba(154, 123, 59, 0.42);
+}
+.gsearch-head svg {
+    width: 19px;
+    height: 19px;
+    color: var(--gold-light);
+    flex-shrink: 0;
+}
+.gsearch-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #fbf5e8;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 19px;
+    outline: none;
+    caret-color: var(--gold-light);
+}
+.gsearch-input::placeholder {
+    color: #a89c86;
+    font-style: italic;
+}
+.gsearch-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+.gsearch-close {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 9px;
+    border-radius: 3px;
+    background: #2c241c;
+    color: #d7ccb8;
+    border: 1px solid rgba(154, 123, 59, 0.4);
+    cursor: pointer;
+}
+.gsearch-close:hover {
+    color: #fff;
+    border-color: var(--gold-light);
+}
+.gsearch-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 9px 16px;
+    background: #1b1611;
+    border-bottom: 1px solid rgba(154, 123, 59, 0.26);
+}
+.gsearch-cat {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 3px;
+    border: 1px solid rgba(154, 123, 59, 0.34);
+    background: rgba(255, 255, 255, 0.03);
+    color: #d3c7b2;
+    cursor: pointer;
+}
+.gsearch-cat:hover {
+    border-color: var(--gold-light);
+    color: #fff;
+}
+.gsearch-cat.active {
+    background: var(--crimson);
+    border-color: var(--gold-light);
+    color: #fff7e4;
+    font-weight: 700;
+}
+.gsearch-results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #9a7b3b #14110d;
+}
+.gsearch-item {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    text-decoration: none !important;
+    color: #efe6d2 !important;
+    background: rgba(255, 255, 255, 0.02);
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+.gsearch-item:hover,
+.gsearch-item.selected {
+    background: rgba(154, 123, 59, 0.17);
+    border-color: rgba(205, 176, 110, 0.58);
+}
+.gsearch-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 3px;
+}
+.gsearch-item-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fbf3e2;
+    line-height: 1.28;
+}
+.gsearch-code-pill {
+    display: inline-block;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    margin-right: 6px;
+    border-radius: 2px;
+    background: var(--crimson);
+    border: 1px solid rgba(205, 176, 110, 0.6);
+    color: #fff6e2;
+    font-variant-numeric: tabular-nums;
+}
+.gsearch-item-book {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.gsearch-item-snip {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.34;
+    color: #c9beaa;
+    margin: 0;
+}
+.gsearch-item mark {
+    background: rgba(205, 176, 110, 0.28);
+    color: #fff6df;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+.gsearch-empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: #bfb39d;
+    font-style: italic;
+    font-size: 16px;
+}
+.gsearch-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 16px;
+    background: #14100c;
+    border-top: 1px solid rgba(154, 123, 59, 0.3);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: #b7ab96;
+    font-variant-numeric: tabular-nums;
+}
+.gsearch-foot kbd {
+    font-family: Consolas, monospace;
+    font-size: 10px;
+    padding: 1px 5px;
+    background: #241e17;
+    border: 1px solid rgba(154, 123, 59, 0.4);
+    border-radius: 2px;
+    color: var(--gold-light);
+}
+@media (max-width: 720px) {
+    .btn-global-search kbd,
+    .topbar-tool-link span.hide-sm { display: none; }
+    .gsearch-backdrop { padding-top: 16px; }
+    .gsearch-item-top { flex-direction: column; gap: 2px; }
+}
+@media print {
+    .btn-global-search,
+    .topbar-tool-link,
+    .portal-search-trigger,
+    .gsearch-backdrop {
+        display: none !important;
+    }
+}
 </style>
 </head>
 <body class="book-mode sidebar-hidden" data-book-title="Catálogo de Kits Universais">
-    <header class="topbar"><div class="topbar-left"><button id="btn-lib-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Menu de Livros">☰ Livros</button><button id="btn-toc-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Sumário do Volume">📑 Sumário</button><a class="topbar-brand" href="index.html">✦ ALENIA RPG</a><span class="topbar-current">Catálogo de Kits Universais</span></div><nav class="topbar-nav"><a href="index.html">Estante</a><button id="btn-lock-gm" class="btn-lock" type="button" title="Trancar área do Mestre">🔒 Trancar</button><button class="btn-print" type="button" onclick="window.aleniaPrint && window.aleniaPrint(this)">Imprimir / PDF</button></nav></header>
-    <aside class="sidebar" aria-label="Navegação da Biblioteca e Sumário"><div class="sidebar-tabs"><button class="sidebar-tab active" data-tab="lib" type="button">📚 Livros</button><button class="sidebar-tab" data-tab="toc" type="button">📑 Sumário</button></div><div id="sidebar-pane-lib" class="sidebar-pane active"><div class="lib-group-label">Início</div><ul class="lib-list"><li><a class="lib-link" href="index.html"><span class="lib-num">✦</span><span>Estante Oficial</span></a></li></ul><div class="lib-group-label">Tomos do Jogador</div><ul class="lib-list"><li><a class="lib-link" href="01_Livro_de_Regras.html"><span class="lib-num">I</span><span>Livro de Regras</span></a></li><li><a class="lib-link" href="02_Livro_do_Cenario.html"><span class="lib-num">II</span><span>Livro do Cenário &amp; Atlas</span></a></li><li><a class="lib-link active" href="03_Catalogo_de_Kits.html"><span class="lib-num">III</span><span>Catálogo de Kits Universais</span></a></li><li><a class="lib-link" href="05_Onomastica_e_Toponimia.html"><span class="lib-num">V</span><span>Onomástica &amp; Toponímia</span></a></li><li><a class="lib-link" href="06_Guia_do_Jogador.html"><span class="lib-num">VI</span><span>Guia do Jogador &amp; Escudo</span></a></li><li><a class="lib-link" href="09_Catalogo_de_Equipamentos.html"><span class="lib-num">IX</span><span>Empório &amp; Ofícios</span></a></li><li><a class="lib-link" href="10_Herbario_de_Seleni.html"><span class="lib-num">X</span><span>Herbário de Seleni</span></a></li><li><a class="lib-link" href="11_Cronica_das_Terras_e_das_Mares.html"><span class="lib-num">XI</span><span>Crônica das Terras e das Marés</span></a></li><li><a class="lib-link" href="12_Cozinhas_de_Alenia.html"><span class="lib-num">XII</span><span>Cozinhas de Alenia</span></a></li><li><a class="lib-link" href="13_Grandes_Nomes_e_Feitos_de_Alenia.html"><span class="lib-num">XIII</span><span>Grandes Nomes e Feitos de Alenia</span></a></li><li><a class="lib-link" href="14_Mares_Frotas_e_Navegacao.html"><span class="lib-num">XIV</span><span>Mares, Frotas e Navegação</span></a></li><li><a class="lib-link" href="15_Casas_Nobres_e_Fortificacoes.html"><span class="lib-num">XV</span><span>Casas Nobres, Feudos e Fortificações</span></a></li><li><a class="lib-link" href="16_Feitos_de_Fe_Status_e_Submundo.html"><span class="lib-num">XVI</span><span>O Peso do Nome, do Voto e da Sombra</span></a></li><li><a class="lib-link" href="17_Feudos_Regencias_e_Intrigas.html"><span class="lib-num">XVII</span><span>Atlas Feudal, Regências e Intrigas</span></a></li><li><a class="lib-link" href="18_Animais_Lendarios_de_Alenia.html"><span class="lib-num">XVIII</span><span>Colossos, Presságios e Caças Lendárias</span></a></li></ul><div class="lib-group-label">Área Restrita do Mestre</div><ul class="lib-list"><li><a class="lib-link gm-link" href="04_Bestiario_de_Alenia.html"><span class="lib-num">IV</span><span>🔒 Bestiário &amp; Ameaças</span></a></li><li><a class="lib-link gm-link" href="07_Aventura_Inicial.html"><span class="lib-num">VII</span><span>🔒 Aventura Inicial</span></a></li><li><a class="lib-link gm-link" href="08_Acervo_Oculto_de_Sellene.html"><span class="lib-num">VIII</span><span>🔒 O Acervo Oculto de Sellene</span></a></li></ul><div class="lib-group-label">Ferramentas &amp; VTT</div><ul class="lib-list"><li><a class="lib-link" href="gerador_tokens.html"><span class="lib-num">⚔</span><span>Gerador de Tokens</span></a></li></ul><div class="lib-group-label">Volume Único</div><ul class="lib-list"><li><a class="lib-link" href="Alenia_Compendio_Completo.html"><span class="lib-num">★</span><span>Compêndio Completo</span></a></li></ul></div><div id="sidebar-pane-toc" class="sidebar-pane"><div class="sidebar-title">Sumário do Volume</div><ul class="toc-list"><li class="toc-h2"><a href="#como-funcionam-os-kits-na-edição-v20-0">Como Funcionam os Kits na Edição v2.0</a></li><li class="toc-h2"><a href="#00-sem-kit-livre-média-padrão-1">00. Sem Kit (Livre / Média Padrão)</a></li><li class="toc-h2"><a href="#grupo-i-aço-guerra-proteção-8-kits-2">Grupo I — Aço, Guerra &amp; Proteção (8 Kits)</a></li><li class="toc-h3"><a href="#01-mercenário-3">01. Mercenário</a></li><li class="toc-h3"><a href="#02-cavaleiro-4">02. Cavaleiro</a></li><li class="toc-h3"><a href="#03-soldado-veterano-5">03. Soldado / Veterano</a></li><li class="toc-h3"><a href="#04-duelista-esgrimista-6">04. Duelista / Esgrimista</a></li><li class="toc-h3"><a href="#05-bárbaro-berserker-7">05. Bárbaro / Berserker</a></li><li class="toc-h3"><a href="#06-guarda-costas-sentinela-8">06. Guarda-Costas / Sentinela</a></li><li class="toc-h3"><a href="#07-arqueiro-franco-atirador-9">07. Arqueiro / Franco-Atirador</a></li><li class="toc-h3"><a href="#08-lutador-pugilista-10">08. Lutador / Pugilista</a></li><li class="toc-h2"><a href="#grupo-ii-sombras-crime-intriga-7-kits-11">Grupo II — Sombras, Crime &amp; Intriga (7 Kits)</a></li><li class="toc-h3"><a href="#09-ladino-12">09. Ladino</a></li><li class="toc-h3"><a href="#10-assassino-13">10. Assassino</a></li><li class="toc-h3"><a href="#11-espião-14">11. Espião</a></li><li class="toc-h3"><a href="#12-contrabandista-15">12. Contrabandista</a></li><li class="toc-h3"><a href="#13-caçador-de-recompensas-16">13. Caçador de Recompensas</a></li><li class="toc-h3"><a href="#14-charlatão-vigário-17">14. Charlatão / Vigário</a></li><li class="toc-h3"><a href="#15-saqueador-de-tumbas-18">15. Saqueador de Tumbas</a></li><li class="toc-h2"><a href="#grupo-iii-mares-estradas-exploração-6-kits-19">Grupo III — Mares, Estradas &amp; Exploração (6 Kits)</a></li><li class="toc-h3"><a href="#16-pirata-20">16. Pirata</a></li><li class="toc-h3"><a href="#17-navegador-marinheiro-21">17. Navegador / Marinheiro</a></li><li class="toc-h3"><a href="#18-explorador-cartógrafo-22">18. Explorador / Cartógrafo</a></li><li class="toc-h3"><a href="#19-patrulheiro-rastreador-23">19. Patrulheiro / Rastreador</a></li><li class="toc-h3"><a href="#20-mercador-caravaneiro-24">20. Mercador / Caravaneiro</a></li><li class="toc-h3"><a href="#21-domador-cavaleiro-de-estrada-25">21. Domador / Cavaleiro de Estrada</a></li><li class="toc-h2"><a href="#grupo-iv-ofícios-ciência-saber-8-kits-26">Grupo IV — Ofícios, Ciência &amp; Saber (8 Kits)</a></li><li class="toc-h3"><a href="#22-ferreiro-armeiro-27">22. Ferreiro / Armeiro</a></li><li class="toc-h3"><a href="#23-alquimista-28">23. Alquimista</a></li><li class="toc-h3"><a href="#24-médico-cirurgião-29">24. Médico / Cirurgião</a></li><li class="toc-h3"><a href="#25-erudito-historiador-30">25. Erudito / Historiador</a></li><li class="toc-h3"><a href="#26-engenheiro-artífice-31">26. Engenheiro / Artífice</a></li><li class="toc-h3"><a href="#27-herbalista-boticário-32">27. Herbalista / Boticário</a></li><li class="toc-h3"><a href="#28-astrônomo-sábio-33">28. Astrônomo / Sábio</a></li><li class="toc-h3"><a href="#29-carpinteiro-artesão-34">29. Carpinteiro / Artesão</a></li><li class="toc-h2"><a href="#grupo-v-corte-arte-fé-mistério-7-kits-35">Grupo V — Corte, Arte, Fé &amp; Mistério (7 Kits)</a></li><li class="toc-h3"><a href="#30-nobre-36">30. Nobre</a></li><li class="toc-h3"><a href="#31-diplomata-conselheiro-37">31. Diplomata / Conselheiro</a></li><li class="toc-h3"><a href="#32-bardo-menestrel-38">32. Bardo / Menestrel</a></li><li class="toc-h3"><a href="#33-sacerdote-clérigo-39">33. Sacerdote / Clérigo</a></li><li class="toc-h3"><a href="#34-inquisidor-40">34. Inquisidor</a></li><li class="toc-h3"><a href="#35-ermitão-sobrevivente-41">35. Ermitão / Sobrevivente</a></li><li class="toc-h3"><a href="#36-tocado-pelo-dom-antigo-raríssimo-requer-aval-do-mestre-42">36. Tocado pelo Dom Antigo (Raríssimo — Requer Aval do Mestre)</a></li></ul></div></aside><div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <header class="topbar"><div class="topbar-left"><button id="btn-lib-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Menu de Livros">☰ Livros</button><button id="btn-toc-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Sumário do Volume">📑 Sumário</button><a class="topbar-brand" href="index.html">✦ ALENIA RPG</a><span class="topbar-current">Catálogo de Kits Universais</span></div><nav class="topbar-nav"><button class="btn-global-search js-open-global-search" type="button" title="Busca Global na Biblioteca (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button><a class="topbar-tool-link" href="escudo_mestre.html" title="Abrir Escudo do Mestre Interativo"><span class="hide-sm">Escudo</span></a><a href="index.html">Estante</a><button id="btn-lock-gm" class="btn-lock" type="button" title="Trancar área do Mestre">🔒 Trancar</button><button class="btn-print" type="button" onclick="window.aleniaPrint && window.aleniaPrint(this)">Imprimir / PDF</button></nav></header>
+    <aside class="sidebar" aria-label="Navegação da Biblioteca e Sumário"><div class="sidebar-tabs"><button class="sidebar-tab active" data-tab="lib" type="button">📚 Livros</button><button class="sidebar-tab" data-tab="toc" type="button">📑 Sumário</button></div><div id="sidebar-pane-lib" class="sidebar-pane active"><div class="lib-group-label">Início</div><ul class="lib-list"><li><a class="lib-link" href="index.html"><span class="lib-num">✦</span><span>Estante Oficial</span></a></li></ul><div class="lib-group-label">Tomos do Jogador</div><ul class="lib-list"><li><a class="lib-link" href="01_Livro_de_Regras.html"><span class="lib-num">I</span><span>Livro de Regras</span></a></li><li><a class="lib-link" href="02_Livro_do_Cenario.html"><span class="lib-num">II</span><span>Livro do Cenário &amp; Atlas</span></a></li><li><a class="lib-link active" href="03_Catalogo_de_Kits.html"><span class="lib-num">III</span><span>Catálogo de Kits Universais</span></a></li><li><a class="lib-link" href="05_Onomastica_e_Toponimia.html"><span class="lib-num">V</span><span>Onomástica &amp; Toponímia</span></a></li><li><a class="lib-link" href="06_Guia_do_Jogador.html"><span class="lib-num">VI</span><span>Guia do Jogador &amp; Escudo</span></a></li><li><a class="lib-link" href="09_Catalogo_de_Equipamentos.html"><span class="lib-num">IX</span><span>Empório &amp; Ofícios</span></a></li><li><a class="lib-link" href="10_Herbario_de_Seleni.html"><span class="lib-num">X</span><span>Herbário de Seleni</span></a></li><li><a class="lib-link" href="11_Cronica_das_Terras_e_das_Mares.html"><span class="lib-num">XI</span><span>Crônica das Terras e das Marés</span></a></li><li><a class="lib-link" href="12_Cozinhas_de_Alenia.html"><span class="lib-num">XII</span><span>Cozinhas de Alenia</span></a></li><li><a class="lib-link" href="13_Grandes_Nomes_e_Feitos_de_Alenia.html"><span class="lib-num">XIII</span><span>Grandes Nomes e Feitos de Alenia</span></a></li><li><a class="lib-link" href="14_Mares_Frotas_e_Navegacao.html"><span class="lib-num">XIV</span><span>Mares, Frotas e Navegação</span></a></li><li><a class="lib-link" href="15_Casas_Nobres_e_Fortificacoes.html"><span class="lib-num">XV</span><span>Casas Nobres, Feudos e Fortificações</span></a></li><li><a class="lib-link" href="16_Feitos_de_Fe_Status_e_Submundo.html"><span class="lib-num">XVI</span><span>O Peso do Nome, do Voto e da Sombra</span></a></li><li><a class="lib-link" href="17_Feudos_Regencias_e_Intrigas.html"><span class="lib-num">XVII</span><span>Atlas Feudal, Regências e Intrigas</span></a></li><li><a class="lib-link" href="18_Animais_Lendarios_de_Alenia.html"><span class="lib-num">XVIII</span><span>Colossos, Presságios e Caças Lendárias</span></a></li></ul><div class="lib-group-label">Área Restrita do Mestre</div><ul class="lib-list"><li><a class="lib-link gm-link" href="04_Bestiario_de_Alenia.html"><span class="lib-num">IV</span><span>🔒 Bestiário &amp; Ameaças</span></a></li><li><a class="lib-link gm-link" href="07_Aventura_Inicial.html"><span class="lib-num">VII</span><span>🔒 Aventura Inicial</span></a></li><li><a class="lib-link gm-link" href="08_Acervo_Oculto_de_Sellene.html"><span class="lib-num">VIII</span><span>🔒 O Acervo Oculto de Sellene</span></a></li></ul><div class="lib-group-label">Ferramentas &amp; VTT</div><ul class="lib-list"><li><a class="lib-link" href="escudo_mestre.html"><span class="lib-num">◈</span><span>Escudo do Mestre</span></a></li><li><a class="lib-link" href="gerador_tokens.html"><span class="lib-num">⚔</span><span>Gerador de Tokens</span></a></li></ul><div class="lib-group-label">Volume Único</div><ul class="lib-list"><li><a class="lib-link" href="Alenia_Compendio_Completo.html"><span class="lib-num">★</span><span>Compêndio Completo</span></a></li></ul></div><div id="sidebar-pane-toc" class="sidebar-pane"><div class="sidebar-title">Sumário do Volume</div><ul class="toc-list"><li class="toc-h2"><a href="#como-funcionam-os-kits-na-edição-v20-0">Como Funcionam os Kits na Edição v2.0</a></li><li class="toc-h2"><a href="#00-sem-kit-livre-média-padrão-1">00. Sem Kit (Livre / Média Padrão)</a></li><li class="toc-h2"><a href="#grupo-i-aço-guerra-proteção-8-kits-2">Grupo I — Aço, Guerra &amp; Proteção (8 Kits)</a></li><li class="toc-h3"><a href="#01-mercenário-3">01. Mercenário</a></li><li class="toc-h3"><a href="#02-cavaleiro-4">02. Cavaleiro</a></li><li class="toc-h3"><a href="#03-soldado-veterano-5">03. Soldado / Veterano</a></li><li class="toc-h3"><a href="#04-duelista-esgrimista-6">04. Duelista / Esgrimista</a></li><li class="toc-h3"><a href="#05-bárbaro-berserker-7">05. Bárbaro / Berserker</a></li><li class="toc-h3"><a href="#06-guarda-costas-sentinela-8">06. Guarda-Costas / Sentinela</a></li><li class="toc-h3"><a href="#07-arqueiro-franco-atirador-9">07. Arqueiro / Franco-Atirador</a></li><li class="toc-h3"><a href="#08-lutador-pugilista-10">08. Lutador / Pugilista</a></li><li class="toc-h2"><a href="#grupo-ii-sombras-crime-intriga-7-kits-11">Grupo II — Sombras, Crime &amp; Intriga (7 Kits)</a></li><li class="toc-h3"><a href="#09-ladino-12">09. Ladino</a></li><li class="toc-h3"><a href="#10-assassino-13">10. Assassino</a></li><li class="toc-h3"><a href="#11-espião-14">11. Espião</a></li><li class="toc-h3"><a href="#12-contrabandista-15">12. Contrabandista</a></li><li class="toc-h3"><a href="#13-caçador-de-recompensas-16">13. Caçador de Recompensas</a></li><li class="toc-h3"><a href="#14-charlatão-vigário-17">14. Charlatão / Vigário</a></li><li class="toc-h3"><a href="#15-saqueador-de-tumbas-18">15. Saqueador de Tumbas</a></li><li class="toc-h2"><a href="#grupo-iii-mares-estradas-exploração-6-kits-19">Grupo III — Mares, Estradas &amp; Exploração (6 Kits)</a></li><li class="toc-h3"><a href="#16-pirata-20">16. Pirata</a></li><li class="toc-h3"><a href="#17-navegador-marinheiro-21">17. Navegador / Marinheiro</a></li><li class="toc-h3"><a href="#18-explorador-cartógrafo-22">18. Explorador / Cartógrafo</a></li><li class="toc-h3"><a href="#19-patrulheiro-rastreador-23">19. Patrulheiro / Rastreador</a></li><li class="toc-h3"><a href="#20-mercador-caravaneiro-24">20. Mercador / Caravaneiro</a></li><li class="toc-h3"><a href="#21-domador-cavaleiro-de-estrada-25">21. Domador / Cavaleiro de Estrada</a></li><li class="toc-h2"><a href="#grupo-iv-ofícios-ciência-saber-8-kits-26">Grupo IV — Ofícios, Ciência &amp; Saber (8 Kits)</a></li><li class="toc-h3"><a href="#22-ferreiro-armeiro-27">22. Ferreiro / Armeiro</a></li><li class="toc-h3"><a href="#23-alquimista-28">23. Alquimista</a></li><li class="toc-h3"><a href="#24-médico-cirurgião-29">24. Médico / Cirurgião</a></li><li class="toc-h3"><a href="#25-erudito-historiador-30">25. Erudito / Historiador</a></li><li class="toc-h3"><a href="#26-engenheiro-artífice-31">26. Engenheiro / Artífice</a></li><li class="toc-h3"><a href="#27-herbalista-boticário-32">27. Herbalista / Boticário</a></li><li class="toc-h3"><a href="#28-astrônomo-sábio-33">28. Astrônomo / Sábio</a></li><li class="toc-h3"><a href="#29-carpinteiro-artesão-34">29. Carpinteiro / Artesão</a></li><li class="toc-h2"><a href="#grupo-v-corte-arte-fé-mistério-7-kits-35">Grupo V — Corte, Arte, Fé &amp; Mistério (7 Kits)</a></li><li class="toc-h3"><a href="#30-nobre-36">30. Nobre</a></li><li class="toc-h3"><a href="#31-diplomata-conselheiro-37">31. Diplomata / Conselheiro</a></li><li class="toc-h3"><a href="#32-bardo-menestrel-38">32. Bardo / Menestrel</a></li><li class="toc-h3"><a href="#33-sacerdote-clérigo-39">33. Sacerdote / Clérigo</a></li><li class="toc-h3"><a href="#34-inquisidor-40">34. Inquisidor</a></li><li class="toc-h3"><a href="#35-ermitão-sobrevivente-41">35. Ermitão / Sobrevivente</a></li><li class="toc-h3"><a href="#36-tocado-pelo-dom-antigo-raríssimo-requer-aval-do-mestre-42">36. Tocado pelo Dom Antigo (Raríssimo — Requer Aval do Mestre)</a></li></ul></div></aside><div id="sidebar-backdrop" class="sidebar-backdrop"></div>
     
     <section id="reader-stage" class="reader-stage" aria-label="Leitor em Formato de Livro">
         <button class="side-turn-btn side-turn-prev btn-prev-page" type="button" title="Página Anterior (←)">‹</button>
@@ -1680,6 +2017,34 @@ tr[id] { scroll-margin-top: 84px; }
     <div id="atlas-lightbox" class="lightbox" title="Clique ou pressione ESC para fechar">
         <img id="atlas-lightbox-img" src="" alt="Ampliação do Mapa"/>
     </div>
+
+    <div id="alenia-gsearch-backdrop" class="gsearch-backdrop" role="dialog" aria-modal="true" aria-label="Busca Global na Biblioteca de Alenia">
+        <div class="gsearch-dialog">
+            <div class="gsearch-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="alenia-gsearch-input" class="gsearch-input" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar talentos, kits, armas, ervas (H17), pratos, NPCs (N014), navios (E05), feudos (L03), feras (X01)..."/>
+                <button id="alenia-gsearch-close" class="gsearch-close" type="button">ESC</button>
+            </div>
+            <div class="gsearch-cats" role="tablist" aria-label="Filtrar categoria da busca">
+                <button class="gsearch-cat active" data-cat="ALL" type="button">Tudo</button>
+                <button class="gsearch-cat" data-cat="regras" type="button">Regras, Kits &amp; Feitos</button>
+                <button class="gsearch-cat" data-cat="equip" type="button">Equipamentos</button>
+                <button class="gsearch-cat" data-cat="naval" type="button">Naval</button>
+                <button class="gsearch-cat" data-cat="feudos" type="button">Casas &amp; Feudos</button>
+                <button class="gsearch-cat" data-cat="herbario" type="button">Herbário &amp; Cozinha</button>
+                <button class="gsearch-cat" data-cat="npcs" type="button">Grandes Nomes</button>
+                <button class="gsearch-cat" data-cat="bestiario" type="button">Bestiário &amp; Lendários</button>
+                <button class="gsearch-cat" data-cat="cenario" type="button">Cenário &amp; Crônica</button>
+                <button class="gsearch-cat" data-cat="ferramentas" type="button">Utilitários</button>
+            </div>
+            <div id="alenia-gsearch-results" class="gsearch-results"></div>
+            <div class="gsearch-foot">
+                <span><kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> fechar</span>
+                <span id="alenia-gsearch-count">Carregando índice...</span>
+            </div>
+        </div>
+    </div>
+
     <script>
 (function() {
     const SESSION_KEY = 'alenia_gm_unlock_key';
@@ -2872,6 +3237,252 @@ tr[id] { scroll-margin-top: 84px; }
         }
 
         await BookReader.init();
+    });
+})();
+
+(function initAleniaGlobalSearch() {
+    const backdrop = document.getElementById('alenia-gsearch-backdrop');
+    const input = document.getElementById('alenia-gsearch-input');
+    const resultsEl = document.getElementById('alenia-gsearch-results');
+    const countEl = document.getElementById('alenia-gsearch-count');
+    const closeBtn = document.getElementById('alenia-gsearch-close');
+    if (!backdrop || !input || !resultsEl) return;
+
+    let activeCat = 'ALL';
+    let selectedIdx = 0;
+    let currentHits = [];
+    let indexReady = false;
+    let loadingPromise = null;
+    let prepared = [];
+
+    function norm(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function escHtml(s) {
+        return (s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function highlightText(text, terms) {
+        const clean = escHtml(text || '');
+        if (!terms.length) return clean;
+        let out = clean;
+        terms.slice(0, 4).forEach(t => {
+            if (t.length < 2) return;
+            const safe = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            try {
+                out = out.replace(new RegExp(`(${safe})`, 'ig'), '<mark>$1</mark>');
+            } catch (_) {}
+        });
+        return out;
+    }
+
+    function ensureIndexLoaded() {
+        if (indexReady) return Promise.resolve();
+        if (window.ALENIA_SEARCH_INDEX && Array.isArray(window.ALENIA_SEARCH_INDEX)) {
+            prepared = window.ALENIA_SEARCH_INDEX.map(it => ({
+                ...it,
+                _nt: norm(it.t),
+                _nc: norm(it.c),
+                _nb: norm(it.b),
+                _ns: norm((it.s || '') + ' ' + (it.kw || '')),
+            }));
+            indexReady = true;
+            return Promise.resolve();
+        }
+        if (loadingPromise) return loadingPromise;
+        loadingPromise = new Promise((resolve, reject) => {
+            const sc = document.createElement('script');
+            sc.src = 'assets/search_index.js';
+            sc.async = true;
+            sc.onload = () => {
+                prepared = (window.ALENIA_SEARCH_INDEX || []).map(it => ({
+                    ...it,
+                    _nt: norm(it.t),
+                    _nc: norm(it.c),
+                    _nb: norm(it.b),
+                    _ns: norm((it.s || '') + ' ' + (it.kw || '')),
+                }));
+                indexReady = true;
+                resolve();
+            };
+            sc.onerror = () => reject(new Error('Falha ao carregar assets/search_index.js'));
+            document.head.appendChild(sc);
+        });
+        return loadingPromise;
+    }
+
+    function runQuery() {
+        if (!indexReady) return;
+        const rawQ = input.value.trim();
+        const nq = norm(rawQ);
+        const terms = nq.split(/\s+/).filter(Boolean);
+        const rawTerms = rawQ.split(/\s+/).filter(Boolean);
+
+        const pool = activeCat === 'ALL' ? prepared : prepared.filter(it => it.cat === activeCat);
+        let scored = [];
+
+        if (!terms.length) {
+            // Curated starter shortcuts when query is empty
+            scored = pool.slice(0, 28).map((it, idx) => ({ it, score: 100 - idx }));
+        } else {
+            for (let i = 0; i < pool.length; i++) {
+                const it = pool[i];
+                let ok = true;
+                let sc = 0;
+                for (let t of terms) {
+                    const inCode = it._nc === t ? 3 : (it._nc && it._nc.startsWith(t) ? 2 : 0);
+                    const inTitle = it._nt.includes(t);
+                    const inBody = it._ns.includes(t) || it._nb.includes(t);
+                    if (!inCode && !inTitle && !inBody) {
+                        ok = false;
+                        break;
+                    }
+                    if (inCode === 3) sc += 180;
+                    else if (inCode === 2) sc += 95;
+                    if (inTitle) {
+                        sc += it._nt.startsWith(t) ? 75 : 45;
+                    }
+                    if (inBody) sc += 14;
+                }
+                if (ok) {
+                    if (it._nt.includes(nq)) sc += 35;
+                    scored.push({ it, score: sc });
+                }
+            }
+            scored.sort((a, b) => b.score - a.score);
+        }
+
+        const totalMatched = terms.length ? scored.length : pool.length;
+        currentHits = scored.slice(0, 40).map(x => x.it);
+        selectedIdx = 0;
+
+        if (countEl) {
+            countEl.textContent = terms.length
+                ? `${totalMatched} resultado${totalMatched === 1 ? '' : 's'} de ${prepared.length} verbetes`
+                : `${pool.length} verbetes indexados nos 18 Tomos`;
+        }
+
+        if (!currentHits.length) {
+            resultsEl.innerHTML = '<div class="gsearch-empty">Nenhum verbete encontrado. Tente outro termo (ex.: <strong>Escória</strong>, <strong>Arpão</strong>, <strong>Lavroga</strong>, <strong>Golpe Devastador</strong>, <strong>H17</strong>, <strong>E05</strong>).</div>';
+            return;
+        }
+
+        resultsEl.innerHTML = currentHits.map((it, idx) => {
+            const codeBadge = it.c ? `<span class="gsearch-code-pill">${escHtml(it.c)}</span>` : '';
+            const cleanTitle = it.c ? it.t.replace(new RegExp('^' + it.c + '\\s*[—–-]\\s*'), '') : it.t;
+            return `<a class="gsearch-item${idx === 0 ? ' selected' : ''}" href="${escHtml(it.u)}" data-idx="${idx}">
+                <div class="gsearch-item-top">
+                    <span class="gsearch-item-title">${codeBadge}${highlightText(cleanTitle, rawTerms)}</span>
+                    <span class="gsearch-item-book">${escHtml(it.b)}</span>
+                </div>
+                ${it.s ? `<p class="gsearch-item-snip">${highlightText(it.s, rawTerms)}</p>` : ''}
+            </a>`;
+        }).join('');
+    }
+
+    function updateSelection(newIdx) {
+        if (!currentHits.length) return;
+        selectedIdx = (newIdx + currentHits.length) % currentHits.length;
+        const items = resultsEl.querySelectorAll('.gsearch-item');
+        items.forEach((el, i) => {
+            const sel = i === selectedIdx;
+            el.classList.toggle('selected', sel);
+            if (sel) el.scrollIntoView({ block: 'nearest' });
+        });
+    }
+
+    function navigateToHit(hit, evt) {
+        if (!hit) return;
+        const curPage = (window.location.pathname.split('/').pop() || 'index.html');
+        const [targetFile, targetHash] = hit.u.split('#');
+        if (targetFile === curPage && targetHash) {
+            if (evt) evt.preventDefault();
+            closeSearch();
+            window.location.hash = '#' + targetHash;
+            return;
+        }
+        closeSearch();
+        if (evt) {
+            // allow native <a> click when clicked directly; otherwise assign href
+            if (evt.type === 'keydown') {
+                evt.preventDefault();
+                window.location.href = hit.u;
+            }
+        } else {
+            window.location.href = hit.u;
+        }
+    }
+
+    function openSearch(prefill) {
+        backdrop.classList.add('open');
+        if (typeof prefill === 'string' && prefill) {
+            input.value = prefill;
+        }
+        setTimeout(() => {
+            input.focus();
+            input.select();
+        }, 20);
+        ensureIndexLoaded().then(() => {
+            runQuery();
+        }).catch(() => {
+            resultsEl.innerHTML = '<div class="gsearch-empty">Não foi possível carregar o índice de busca local.</div>';
+        });
+    }
+
+    function closeSearch() {
+        backdrop.classList.remove('open');
+    }
+
+    window.aleniaOpenSearch = openSearch;
+
+    document.querySelectorAll('.js-open-global-search').forEach(btn => {
+        btn.addEventListener('click', () => openSearch());
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', runQuery);
+
+    backdrop.querySelectorAll('.gsearch-cat').forEach(btn => {
+        btn.addEventListener('click', () => {
+            activeCat = btn.dataset.cat || 'ALL';
+            backdrop.querySelectorAll('.gsearch-cat').forEach(b => b.classList.toggle('active', b === btn));
+            runQuery();
+            input.focus();
+        });
+    });
+
+    resultsEl.addEventListener('click', (e) => {
+        const a = e.target.closest('.gsearch-item');
+        if (!a) return;
+        const idx = parseInt(a.dataset.idx || '0', 10);
+        navigateToHit(currentHits[idx], e);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        const isOpen = backdrop.classList.contains('open');
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (isOpen) closeSearch();
+            else openSearch();
+            return;
+        }
+        if (!isOpen) return;
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            closeSearch();
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            updateSelection(selectedIdx + 1);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            updateSelection(selectedIdx - 1);
+        } else if (e.key === 'Enter' && currentHits[selectedIdx]) {
+            navigateToHit(currentHits[selectedIdx], e);
+        }
     });
 })();
 </script>

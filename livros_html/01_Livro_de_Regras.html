@@ -1267,11 +1267,348 @@ tr[id] { scroll-margin-top: 84px; }
         color: inherit !important;
     }
 }
+
+/* =====================================================
+   BUSCA GLOBAL UNIFICADA (CTRL+K / CMD+K)
+   ===================================================== */
+.btn-global-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(205, 176, 110, 0.5);
+    background: rgba(154, 123, 59, 0.14);
+    color: #efe6d2;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    font-variant-numeric: tabular-nums;
+}
+.btn-global-search:hover {
+    background: rgba(154, 123, 59, 0.28);
+    border-color: var(--gold-light);
+    color: #ffffff;
+}
+.btn-global-search:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 2px;
+}
+.btn-global-search svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    color: var(--gold-light);
+}
+.btn-global-search kbd {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: rgba(12, 10, 8, 0.72);
+    border: 1px solid rgba(154, 123, 59, 0.42);
+    color: var(--gold-light);
+}
+.topbar-tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(154, 123, 59, 0.38);
+    color: var(--gold-light) !important;
+    background: rgba(255, 255, 255, 0.03);
+    transition: background 0.16s ease, border-color 0.16s ease;
+}
+.topbar-tool-link:hover {
+    background: rgba(154, 123, 59, 0.2);
+    border-color: var(--gold-light);
+    color: #fff !important;
+}
+
+/* HERO SEARCH TRIGGER ON INDEX.HTML */
+.portal-search-trigger {
+    width: 100%;
+    max-width: 640px;
+    margin: 10px auto 8px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #17130f;
+    color: #dfd5c0;
+    border: 1px solid #9a7b3b;
+    border-radius: 4px;
+    box-shadow: 0 8px 22px rgba(24, 16, 8, 0.22);
+    cursor: pointer;
+    text-align: left;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 16.5px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.portal-search-trigger:hover {
+    border-color: #d8bc7c;
+    box-shadow: 0 10px 26px rgba(24, 16, 8, 0.32);
+    color: #fff8ea;
+}
+.portal-search-trigger svg {
+    width: 18px;
+    height: 18px;
+    color: #d8bc7c;
+    flex-shrink: 0;
+}
+.portal-search-trigger span {
+    flex: 1;
+    font-style: italic;
+}
+.portal-search-trigger kbd {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    font-style: normal;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: #272019;
+    border: 1px solid rgba(205, 176, 110, 0.48);
+    color: #e6cc8a;
+}
+
+/* MODAL BACKDROP & DIALOG */
+.gsearch-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 3200;
+    background: rgba(10, 8, 6, 0.82);
+    backdrop-filter: blur(3px);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 58px 16px 24px;
+}
+.gsearch-backdrop.open {
+    display: flex;
+}
+.gsearch-dialog {
+    width: 100%;
+    max-width: 780px;
+    max-height: calc(100vh - 88px);
+    display: flex;
+    flex-direction: column;
+    background: #181410;
+    color: #f3ead8;
+    border: 1px solid #9a7b3b;
+    border-radius: 5px;
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
+    overflow: hidden;
+}
+.gsearch-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    background: #211b15;
+    border-bottom: 1px solid rgba(154, 123, 59, 0.42);
+}
+.gsearch-head svg {
+    width: 19px;
+    height: 19px;
+    color: var(--gold-light);
+    flex-shrink: 0;
+}
+.gsearch-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #fbf5e8;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 19px;
+    outline: none;
+    caret-color: var(--gold-light);
+}
+.gsearch-input::placeholder {
+    color: #a89c86;
+    font-style: italic;
+}
+.gsearch-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+.gsearch-close {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 9px;
+    border-radius: 3px;
+    background: #2c241c;
+    color: #d7ccb8;
+    border: 1px solid rgba(154, 123, 59, 0.4);
+    cursor: pointer;
+}
+.gsearch-close:hover {
+    color: #fff;
+    border-color: var(--gold-light);
+}
+.gsearch-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 9px 16px;
+    background: #1b1611;
+    border-bottom: 1px solid rgba(154, 123, 59, 0.26);
+}
+.gsearch-cat {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 3px;
+    border: 1px solid rgba(154, 123, 59, 0.34);
+    background: rgba(255, 255, 255, 0.03);
+    color: #d3c7b2;
+    cursor: pointer;
+}
+.gsearch-cat:hover {
+    border-color: var(--gold-light);
+    color: #fff;
+}
+.gsearch-cat.active {
+    background: var(--crimson);
+    border-color: var(--gold-light);
+    color: #fff7e4;
+    font-weight: 700;
+}
+.gsearch-results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #9a7b3b #14110d;
+}
+.gsearch-item {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    text-decoration: none !important;
+    color: #efe6d2 !important;
+    background: rgba(255, 255, 255, 0.02);
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+.gsearch-item:hover,
+.gsearch-item.selected {
+    background: rgba(154, 123, 59, 0.17);
+    border-color: rgba(205, 176, 110, 0.58);
+}
+.gsearch-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 3px;
+}
+.gsearch-item-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fbf3e2;
+    line-height: 1.28;
+}
+.gsearch-code-pill {
+    display: inline-block;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    margin-right: 6px;
+    border-radius: 2px;
+    background: var(--crimson);
+    border: 1px solid rgba(205, 176, 110, 0.6);
+    color: #fff6e2;
+    font-variant-numeric: tabular-nums;
+}
+.gsearch-item-book {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.gsearch-item-snip {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.34;
+    color: #c9beaa;
+    margin: 0;
+}
+.gsearch-item mark {
+    background: rgba(205, 176, 110, 0.28);
+    color: #fff6df;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+.gsearch-empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: #bfb39d;
+    font-style: italic;
+    font-size: 16px;
+}
+.gsearch-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 16px;
+    background: #14100c;
+    border-top: 1px solid rgba(154, 123, 59, 0.3);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: #b7ab96;
+    font-variant-numeric: tabular-nums;
+}
+.gsearch-foot kbd {
+    font-family: Consolas, monospace;
+    font-size: 10px;
+    padding: 1px 5px;
+    background: #241e17;
+    border: 1px solid rgba(154, 123, 59, 0.4);
+    border-radius: 2px;
+    color: var(--gold-light);
+}
+@media (max-width: 720px) {
+    .btn-global-search kbd,
+    .topbar-tool-link span.hide-sm { display: none; }
+    .gsearch-backdrop { padding-top: 16px; }
+    .gsearch-item-top { flex-direction: column; gap: 2px; }
+}
+@media print {
+    .btn-global-search,
+    .topbar-tool-link,
+    .portal-search-trigger,
+    .gsearch-backdrop {
+        display: none !important;
+    }
+}
 </style>
 </head>
 <body class="book-mode sidebar-hidden" data-book-title="Livro de Regras">
-    <header class="topbar"><div class="topbar-left"><button id="btn-lib-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Menu de Livros">☰ Livros</button><button id="btn-toc-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Sumário do Volume">📑 Sumário</button><a class="topbar-brand" href="index.html">✦ ALENIA RPG</a><span class="topbar-current">Livro de Regras</span></div><nav class="topbar-nav"><a href="index.html">Estante</a><button id="btn-lock-gm" class="btn-lock" type="button" title="Trancar área do Mestre">🔒 Trancar</button><button class="btn-print" type="button" onclick="window.aleniaPrint && window.aleniaPrint(this)">Imprimir / PDF</button></nav></header>
-    <aside class="sidebar" aria-label="Navegação da Biblioteca e Sumário"><div class="sidebar-tabs"><button class="sidebar-tab active" data-tab="lib" type="button">📚 Livros</button><button class="sidebar-tab" data-tab="toc" type="button">📑 Sumário</button></div><div id="sidebar-pane-lib" class="sidebar-pane active"><div class="lib-group-label">Início</div><ul class="lib-list"><li><a class="lib-link" href="index.html"><span class="lib-num">✦</span><span>Estante Oficial</span></a></li></ul><div class="lib-group-label">Tomos do Jogador</div><ul class="lib-list"><li><a class="lib-link active" href="01_Livro_de_Regras.html"><span class="lib-num">I</span><span>Livro de Regras</span></a></li><li><a class="lib-link" href="02_Livro_do_Cenario.html"><span class="lib-num">II</span><span>Livro do Cenário &amp; Atlas</span></a></li><li><a class="lib-link" href="03_Catalogo_de_Kits.html"><span class="lib-num">III</span><span>Catálogo de Kits Universais</span></a></li><li><a class="lib-link" href="05_Onomastica_e_Toponimia.html"><span class="lib-num">V</span><span>Onomástica &amp; Toponímia</span></a></li><li><a class="lib-link" href="06_Guia_do_Jogador.html"><span class="lib-num">VI</span><span>Guia do Jogador &amp; Escudo</span></a></li><li><a class="lib-link" href="09_Catalogo_de_Equipamentos.html"><span class="lib-num">IX</span><span>Empório &amp; Ofícios</span></a></li><li><a class="lib-link" href="10_Herbario_de_Seleni.html"><span class="lib-num">X</span><span>Herbário de Seleni</span></a></li><li><a class="lib-link" href="11_Cronica_das_Terras_e_das_Mares.html"><span class="lib-num">XI</span><span>Crônica das Terras e das Marés</span></a></li><li><a class="lib-link" href="12_Cozinhas_de_Alenia.html"><span class="lib-num">XII</span><span>Cozinhas de Alenia</span></a></li><li><a class="lib-link" href="13_Grandes_Nomes_e_Feitos_de_Alenia.html"><span class="lib-num">XIII</span><span>Grandes Nomes e Feitos de Alenia</span></a></li><li><a class="lib-link" href="14_Mares_Frotas_e_Navegacao.html"><span class="lib-num">XIV</span><span>Mares, Frotas e Navegação</span></a></li><li><a class="lib-link" href="15_Casas_Nobres_e_Fortificacoes.html"><span class="lib-num">XV</span><span>Casas Nobres, Feudos e Fortificações</span></a></li><li><a class="lib-link" href="16_Feitos_de_Fe_Status_e_Submundo.html"><span class="lib-num">XVI</span><span>O Peso do Nome, do Voto e da Sombra</span></a></li><li><a class="lib-link" href="17_Feudos_Regencias_e_Intrigas.html"><span class="lib-num">XVII</span><span>Atlas Feudal, Regências e Intrigas</span></a></li><li><a class="lib-link" href="18_Animais_Lendarios_de_Alenia.html"><span class="lib-num">XVIII</span><span>Colossos, Presságios e Caças Lendárias</span></a></li></ul><div class="lib-group-label">Área Restrita do Mestre</div><ul class="lib-list"><li><a class="lib-link gm-link" href="04_Bestiario_de_Alenia.html"><span class="lib-num">IV</span><span>🔒 Bestiário &amp; Ameaças</span></a></li><li><a class="lib-link gm-link" href="07_Aventura_Inicial.html"><span class="lib-num">VII</span><span>🔒 Aventura Inicial</span></a></li><li><a class="lib-link gm-link" href="08_Acervo_Oculto_de_Sellene.html"><span class="lib-num">VIII</span><span>🔒 O Acervo Oculto de Sellene</span></a></li></ul><div class="lib-group-label">Ferramentas &amp; VTT</div><ul class="lib-list"><li><a class="lib-link" href="gerador_tokens.html"><span class="lib-num">⚔</span><span>Gerador de Tokens</span></a></li></ul><div class="lib-group-label">Volume Único</div><ul class="lib-list"><li><a class="lib-link" href="Alenia_Compendio_Completo.html"><span class="lib-num">★</span><span>Compêndio Completo</span></a></li></ul></div><div id="sidebar-pane-toc" class="sidebar-pane"><div class="sidebar-title">Sumário do Volume</div><ul class="toc-list"><li class="toc-h2"><a href="#1-visão-geral-e-proposta-do-sistema-0">1. Visão Geral e Proposta do Sistema</a></li><li class="toc-h3"><a href="#pilares-fundamentais-1">Pilares Fundamentais</a></li><li class="toc-h2"><a href="#2-atributos-base-e-geração-de-personagem-2">2. Atributos Base e Geração de Personagem</a></li><li class="toc-h3"><a href="#cálculo-do-modificador-3">Cálculo do Modificador</a></li><li class="toc-h3"><a href="#geração-inicial-de-atributos-4">Geração Inicial de Atributos</a></li><li class="toc-h2"><a href="#3-atributos-especiais-opcionais-evolução-exclusiva-por-feitos-5">3. Atributos Especiais (Opcionais — Evolução Exclusiva por Feitos)</a></li><li class="toc-h2"><a href="#4-testes-dificuldades-e-perícias-recalibradas-6">4. Testes, Dificuldades e Perícias (Recalibradas)</a></li><li class="toc-h3"><a href="#teste-básico-7">Teste Básico</a></li><li class="toc-h3"><a href="#graduação-livre-graus-automáticos-e-teto-progressivo-por-nível-8">Graduação Livre, Graus Automáticos e Teto Progressivo por Nível</a></li><li class="toc-h3"><a href="#pontos-de-perícia-uniforme-e-equilibrado-9">Pontos de Perícia (Uniforme e Equilibrado)</a></li><li class="toc-h3"><a href="#lista-oficial-de-perícias-34-perícias-perícias-livres-ilimitadas-10">Lista Oficial de Perícias (34 Perícias + Perícias Livres Ilimitadas)</a></li><li class="toc-h2"><a href="#5-sistema-de-evolução-experiência-xp-e-níveis-1-a-30-11">5. Sistema de Evolução, Experiência (XP) e Níveis 1 a 30</a></li><li class="toc-h3"><a href="#51-como-ganhar-xp-os-5-pilares-muito-além-do-combate-12">5.1 Como Ganhar XP — Os 5 Pilares (Muito Além do Combate)</a></li><li class="toc-h3"><a href="#52-tabela-completa-de-evolução-níveis-1-a-30-13">5.2 Tabela Completa de Evolução (Níveis 1 a 30)</a></li><li class="toc-h3"><a href="#53-pontos-de-vida-por-dado-de-vida-estilo-dd-conforme-a-natureza-do-kit-14">5.3 Pontos de Vida por Dado de Vida (Estilo D&amp;D conforme a Natureza do Kit)</a></li><li class="toc-h3"><a href="#54-os-3-patamares-dinâmicos-tetos-e-troca-de-kit-15">5.4 Os 3 Patamares Dinâmicos, Tetos e Troca de Kit</a></li><li class="toc-h2"><a href="#6-combate-ágil-tático-e-mortal-16">6. Combate Ágil, Tático e Mortal</a></li><li class="toc-h3"><a href="#turno-economia-de-ações-e-iniciativa-17">Turno, Economia de Ações e Iniciativa</a></li><li class="toc-h3"><a href="#defesa-situacional-surpresa-e-condições-18">Defesa Situacional, Surpresa e Condições</a></li><li class="toc-h3"><a href="#múltiplas-ações-regra-storyteller-com-trava-de-treino-19">Múltiplas Ações (Regra Storyteller — Com Trava de Treino)</a></li><li class="toc-h3"><a href="#ações-defensivas-sacrificando-o-ataque-20">Ações Defensivas (Sacrificando o Ataque)</a></li><li class="toc-h3"><a href="#críticos-por-arma-e-o-que-multiplica-21">Críticos por Arma e O Que Multiplica</a></li><li class="toc-h3"><a href="#golpe-devastador-23-do-pv-máximo-morte-instantânea-22">Golpe Devastador (&gt; 2/3 do PV Máximo) — Morte Instantânea</a></li><li class="toc-h2"><a href="#7-procedimentos-de-mesa-moribundo-cura-manobras-e-sobrevivência-23">7. Procedimentos de Mesa: Moribundo, Cura, Manobras e Sobrevivência</a></li><li class="toc-h3"><a href="#estado-moribundo-estabilização-24">Estado Moribundo &amp; Estabilização</a></li><li class="toc-h3"><a href="#descanso-recuperação-natural-e-ferimentos-graves-25">Descanso, Recuperação Natural e Ferimentos Graves</a></li><li class="toc-h3"><a href="#manobras-táticas-e-ataque-de-oportunidade-26">Manobras Táticas e Ataque de Oportunidade</a></li><li class="toc-h3"><a href="#fome-sede-friocalor-e-exaustão-níveis-1-a-5-27">Fome, Sede, Frio/Calor e Exaustão (Níveis 1 a 5)</a></li><li class="toc-h3"><a href="#doenças-surtos-e-colaboração-médica-sistema-enxuto-28">Doenças, Surtos e Colaboração Médica (Sistema Enxuto)</a></li><li class="toc-h3"><a href="#perseguições-e-acidentes-marítimos-29">Perseguições e Acidentes Marítimos</a></li><li class="toc-h2"><a href="#8-talentos-e-manobras-níveis-pares-44-talentos-em-4-categorias-30">8. Talentos e Manobras (Níveis Pares — 44 Talentos em 4 Categorias)</a></li><li class="toc-h3"><a href="#regras-de-pré-requisitos-e-cadeias-31">Regras de Pré-Requisitos e Cadeias</a></li><li class="toc-h3"><a href="#81-talentos-marciais-e-táticos-12-talentos-32">8.1 Talentos Marciais e Táticos (12 Talentos)</a></li><li class="toc-h3"><a href="#82-talentos-de-sobrevivência-vigor-e-exploração-10-talentos-33">8.2 Talentos de Sobrevivência, Vigor e Exploração (10 Talentos)</a></li><li class="toc-h3"><a href="#83-talentos-sociais-intriga-e-liderança-11-talentos-34">8.3 Talentos Sociais, Intriga e Liderança (11 Talentos)</a></li><li class="toc-h3"><a href="#84-talentos-mentais-erudição-e-ofício-11-talentos-35">8.4 Talentos Mentais, Erudição e Ofício (11 Talentos)</a></li><li class="toc-h3"><a href="#85-mapa-rápido-das-cadeias-de-evolução-36">8.5 Mapa Rápido das Cadeias de Evolução</a></li><li class="toc-h2"><a href="#9-sistema-monetário-equipamentos-e-economia-de-alenia-37">9. Sistema Monetário, Equipamentos e Economia de Alenia</a></li><li class="toc-h3"><a href="#91-padrão-prata-equivalência-e-peso-físico-38">9.1 Padrão Prata, Equivalência e Peso Físico</a></li><li class="toc-h3"><a href="#92-cunhagens-regionais-dos-domínios-aceitas-por-peso-39">9.2 Cunhagens Regionais dos Domínios (Aceitas por Peso)</a></li><li class="toc-h3"><a href="#93-moedas-raspadas-falsificação-barganha-e-mercado-negro-40">9.3 Moedas Raspadas, Falsificação, Barganha e Mercado Negro</a></li><li class="toc-h3"><a href="#94-casas-bancárias-e-cartas-de-crédito-corallis-e-kalis-41">9.4 Casas Bancárias e Cartas de Crédito (Corallis e Kalis)</a></li><li class="toc-h3"><a href="#95-padrão-de-vida-mensal-sustento-impacto-social-42">9.5 Padrão de Vida Mensal (Sustento &amp; Impacto Social)</a></li><li class="toc-h3"><a href="#96-tabelas-de-preços-de-referência-43">9.6 Tabelas de Preços de Referência</a></li><li class="toc-h2"><a href="#10-magia-rituais-e-fé-verdadeira-calibrados-44">10. Magia, Rituais e Fé Verdadeira (Calibrados)</a></li><li class="toc-h3"><a href="#dificuldades-e-preparação-ritualística-45">Dificuldades e Preparação Ritualística</a></li></ul></div></aside><div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <header class="topbar"><div class="topbar-left"><button id="btn-lib-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Menu de Livros">☰ Livros</button><button id="btn-toc-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Sumário do Volume">📑 Sumário</button><a class="topbar-brand" href="index.html">✦ ALENIA RPG</a><span class="topbar-current">Livro de Regras</span></div><nav class="topbar-nav"><button class="btn-global-search js-open-global-search" type="button" title="Busca Global na Biblioteca (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button><a class="topbar-tool-link" href="escudo_mestre.html" title="Abrir Escudo do Mestre Interativo"><span class="hide-sm">Escudo</span></a><a href="index.html">Estante</a><button id="btn-lock-gm" class="btn-lock" type="button" title="Trancar área do Mestre">🔒 Trancar</button><button class="btn-print" type="button" onclick="window.aleniaPrint && window.aleniaPrint(this)">Imprimir / PDF</button></nav></header>
+    <aside class="sidebar" aria-label="Navegação da Biblioteca e Sumário"><div class="sidebar-tabs"><button class="sidebar-tab active" data-tab="lib" type="button">📚 Livros</button><button class="sidebar-tab" data-tab="toc" type="button">📑 Sumário</button></div><div id="sidebar-pane-lib" class="sidebar-pane active"><div class="lib-group-label">Início</div><ul class="lib-list"><li><a class="lib-link" href="index.html"><span class="lib-num">✦</span><span>Estante Oficial</span></a></li></ul><div class="lib-group-label">Tomos do Jogador</div><ul class="lib-list"><li><a class="lib-link active" href="01_Livro_de_Regras.html"><span class="lib-num">I</span><span>Livro de Regras</span></a></li><li><a class="lib-link" href="02_Livro_do_Cenario.html"><span class="lib-num">II</span><span>Livro do Cenário &amp; Atlas</span></a></li><li><a class="lib-link" href="03_Catalogo_de_Kits.html"><span class="lib-num">III</span><span>Catálogo de Kits Universais</span></a></li><li><a class="lib-link" href="05_Onomastica_e_Toponimia.html"><span class="lib-num">V</span><span>Onomástica &amp; Toponímia</span></a></li><li><a class="lib-link" href="06_Guia_do_Jogador.html"><span class="lib-num">VI</span><span>Guia do Jogador &amp; Escudo</span></a></li><li><a class="lib-link" href="09_Catalogo_de_Equipamentos.html"><span class="lib-num">IX</span><span>Empório &amp; Ofícios</span></a></li><li><a class="lib-link" href="10_Herbario_de_Seleni.html"><span class="lib-num">X</span><span>Herbário de Seleni</span></a></li><li><a class="lib-link" href="11_Cronica_das_Terras_e_das_Mares.html"><span class="lib-num">XI</span><span>Crônica das Terras e das Marés</span></a></li><li><a class="lib-link" href="12_Cozinhas_de_Alenia.html"><span class="lib-num">XII</span><span>Cozinhas de Alenia</span></a></li><li><a class="lib-link" href="13_Grandes_Nomes_e_Feitos_de_Alenia.html"><span class="lib-num">XIII</span><span>Grandes Nomes e Feitos de Alenia</span></a></li><li><a class="lib-link" href="14_Mares_Frotas_e_Navegacao.html"><span class="lib-num">XIV</span><span>Mares, Frotas e Navegação</span></a></li><li><a class="lib-link" href="15_Casas_Nobres_e_Fortificacoes.html"><span class="lib-num">XV</span><span>Casas Nobres, Feudos e Fortificações</span></a></li><li><a class="lib-link" href="16_Feitos_de_Fe_Status_e_Submundo.html"><span class="lib-num">XVI</span><span>O Peso do Nome, do Voto e da Sombra</span></a></li><li><a class="lib-link" href="17_Feudos_Regencias_e_Intrigas.html"><span class="lib-num">XVII</span><span>Atlas Feudal, Regências e Intrigas</span></a></li><li><a class="lib-link" href="18_Animais_Lendarios_de_Alenia.html"><span class="lib-num">XVIII</span><span>Colossos, Presságios e Caças Lendárias</span></a></li></ul><div class="lib-group-label">Área Restrita do Mestre</div><ul class="lib-list"><li><a class="lib-link gm-link" href="04_Bestiario_de_Alenia.html"><span class="lib-num">IV</span><span>🔒 Bestiário &amp; Ameaças</span></a></li><li><a class="lib-link gm-link" href="07_Aventura_Inicial.html"><span class="lib-num">VII</span><span>🔒 Aventura Inicial</span></a></li><li><a class="lib-link gm-link" href="08_Acervo_Oculto_de_Sellene.html"><span class="lib-num">VIII</span><span>🔒 O Acervo Oculto de Sellene</span></a></li></ul><div class="lib-group-label">Ferramentas &amp; VTT</div><ul class="lib-list"><li><a class="lib-link" href="escudo_mestre.html"><span class="lib-num">◈</span><span>Escudo do Mestre</span></a></li><li><a class="lib-link" href="gerador_tokens.html"><span class="lib-num">⚔</span><span>Gerador de Tokens</span></a></li></ul><div class="lib-group-label">Volume Único</div><ul class="lib-list"><li><a class="lib-link" href="Alenia_Compendio_Completo.html"><span class="lib-num">★</span><span>Compêndio Completo</span></a></li></ul></div><div id="sidebar-pane-toc" class="sidebar-pane"><div class="sidebar-title">Sumário do Volume</div><ul class="toc-list"><li class="toc-h2"><a href="#1-visão-geral-e-proposta-do-sistema-0">1. Visão Geral e Proposta do Sistema</a></li><li class="toc-h3"><a href="#pilares-fundamentais-1">Pilares Fundamentais</a></li><li class="toc-h2"><a href="#2-atributos-base-e-geração-de-personagem-2">2. Atributos Base e Geração de Personagem</a></li><li class="toc-h3"><a href="#cálculo-do-modificador-3">Cálculo do Modificador</a></li><li class="toc-h3"><a href="#geração-inicial-de-atributos-4">Geração Inicial de Atributos</a></li><li class="toc-h2"><a href="#3-atributos-especiais-opcionais-evolução-exclusiva-por-feitos-5">3. Atributos Especiais (Opcionais — Evolução Exclusiva por Feitos)</a></li><li class="toc-h2"><a href="#4-testes-dificuldades-e-perícias-recalibradas-6">4. Testes, Dificuldades e Perícias (Recalibradas)</a></li><li class="toc-h3"><a href="#teste-básico-7">Teste Básico</a></li><li class="toc-h3"><a href="#graduação-livre-graus-automáticos-e-teto-progressivo-por-nível-8">Graduação Livre, Graus Automáticos e Teto Progressivo por Nível</a></li><li class="toc-h3"><a href="#pontos-de-perícia-uniforme-e-equilibrado-9">Pontos de Perícia (Uniforme e Equilibrado)</a></li><li class="toc-h3"><a href="#lista-oficial-de-perícias-34-perícias-perícias-livres-ilimitadas-10">Lista Oficial de Perícias (34 Perícias + Perícias Livres Ilimitadas)</a></li><li class="toc-h2"><a href="#5-sistema-de-evolução-experiência-xp-e-níveis-1-a-30-11">5. Sistema de Evolução, Experiência (XP) e Níveis 1 a 30</a></li><li class="toc-h3"><a href="#51-como-ganhar-xp-os-5-pilares-muito-além-do-combate-12">5.1 Como Ganhar XP — Os 5 Pilares (Muito Além do Combate)</a></li><li class="toc-h3"><a href="#52-tabela-completa-de-evolução-níveis-1-a-30-13">5.2 Tabela Completa de Evolução (Níveis 1 a 30)</a></li><li class="toc-h3"><a href="#53-pontos-de-vida-por-dado-de-vida-estilo-dd-conforme-a-natureza-do-kit-14">5.3 Pontos de Vida por Dado de Vida (Estilo D&amp;D conforme a Natureza do Kit)</a></li><li class="toc-h3"><a href="#54-os-3-patamares-dinâmicos-tetos-e-troca-de-kit-15">5.4 Os 3 Patamares Dinâmicos, Tetos e Troca de Kit</a></li><li class="toc-h2"><a href="#6-combate-ágil-tático-e-mortal-16">6. Combate Ágil, Tático e Mortal</a></li><li class="toc-h3"><a href="#turno-economia-de-ações-e-iniciativa-17">Turno, Economia de Ações e Iniciativa</a></li><li class="toc-h3"><a href="#defesa-situacional-surpresa-e-condições-18">Defesa Situacional, Surpresa e Condições</a></li><li class="toc-h3"><a href="#múltiplas-ações-regra-storyteller-com-trava-de-treino-19">Múltiplas Ações (Regra Storyteller — Com Trava de Treino)</a></li><li class="toc-h3"><a href="#ações-defensivas-sacrificando-o-ataque-20">Ações Defensivas (Sacrificando o Ataque)</a></li><li class="toc-h3"><a href="#críticos-por-arma-e-o-que-multiplica-21">Críticos por Arma e O Que Multiplica</a></li><li class="toc-h3"><a href="#golpe-devastador-23-do-pv-máximo-morte-instantânea-22">Golpe Devastador (&gt; 2/3 do PV Máximo) — Morte Instantânea</a></li><li class="toc-h2"><a href="#7-procedimentos-de-mesa-moribundo-cura-manobras-e-sobrevivência-23">7. Procedimentos de Mesa: Moribundo, Cura, Manobras e Sobrevivência</a></li><li class="toc-h3"><a href="#estado-moribundo-estabilização-24">Estado Moribundo &amp; Estabilização</a></li><li class="toc-h3"><a href="#descanso-recuperação-natural-e-ferimentos-graves-25">Descanso, Recuperação Natural e Ferimentos Graves</a></li><li class="toc-h3"><a href="#manobras-táticas-e-ataque-de-oportunidade-26">Manobras Táticas e Ataque de Oportunidade</a></li><li class="toc-h3"><a href="#fome-sede-friocalor-e-exaustão-níveis-1-a-5-27">Fome, Sede, Frio/Calor e Exaustão (Níveis 1 a 5)</a></li><li class="toc-h3"><a href="#doenças-surtos-e-colaboração-médica-sistema-enxuto-28">Doenças, Surtos e Colaboração Médica (Sistema Enxuto)</a></li><li class="toc-h3"><a href="#perseguições-e-acidentes-marítimos-29">Perseguições e Acidentes Marítimos</a></li><li class="toc-h2"><a href="#8-talentos-e-manobras-níveis-pares-44-talentos-em-4-categorias-30">8. Talentos e Manobras (Níveis Pares — 44 Talentos em 4 Categorias)</a></li><li class="toc-h3"><a href="#regras-de-pré-requisitos-e-cadeias-31">Regras de Pré-Requisitos e Cadeias</a></li><li class="toc-h3"><a href="#81-talentos-marciais-e-táticos-12-talentos-32">8.1 Talentos Marciais e Táticos (12 Talentos)</a></li><li class="toc-h3"><a href="#82-talentos-de-sobrevivência-vigor-e-exploração-10-talentos-33">8.2 Talentos de Sobrevivência, Vigor e Exploração (10 Talentos)</a></li><li class="toc-h3"><a href="#83-talentos-sociais-intriga-e-liderança-11-talentos-34">8.3 Talentos Sociais, Intriga e Liderança (11 Talentos)</a></li><li class="toc-h3"><a href="#84-talentos-mentais-erudição-e-ofício-11-talentos-35">8.4 Talentos Mentais, Erudição e Ofício (11 Talentos)</a></li><li class="toc-h3"><a href="#85-mapa-rápido-das-cadeias-de-evolução-36">8.5 Mapa Rápido das Cadeias de Evolução</a></li><li class="toc-h2"><a href="#9-sistema-monetário-equipamentos-e-economia-de-alenia-37">9. Sistema Monetário, Equipamentos e Economia de Alenia</a></li><li class="toc-h3"><a href="#91-padrão-prata-equivalência-e-peso-físico-38">9.1 Padrão Prata, Equivalência e Peso Físico</a></li><li class="toc-h3"><a href="#92-cunhagens-regionais-dos-domínios-aceitas-por-peso-39">9.2 Cunhagens Regionais dos Domínios (Aceitas por Peso)</a></li><li class="toc-h3"><a href="#93-moedas-raspadas-falsificação-barganha-e-mercado-negro-40">9.3 Moedas Raspadas, Falsificação, Barganha e Mercado Negro</a></li><li class="toc-h3"><a href="#94-casas-bancárias-e-cartas-de-crédito-corallis-e-kalis-41">9.4 Casas Bancárias e Cartas de Crédito (Corallis e Kalis)</a></li><li class="toc-h3"><a href="#95-padrão-de-vida-mensal-sustento-impacto-social-42">9.5 Padrão de Vida Mensal (Sustento &amp; Impacto Social)</a></li><li class="toc-h3"><a href="#96-tabelas-de-preços-de-referência-43">9.6 Tabelas de Preços de Referência</a></li><li class="toc-h2"><a href="#10-magia-rituais-e-fé-verdadeira-calibrados-44">10. Magia, Rituais e Fé Verdadeira (Calibrados)</a></li><li class="toc-h3"><a href="#dificuldades-e-preparação-ritualística-45">Dificuldades e Preparação Ritualística</a></li></ul></div></aside><div id="sidebar-backdrop" class="sidebar-backdrop"></div>
     
     <section id="reader-stage" class="reader-stage" aria-label="Leitor em Formato de Livro">
         <button class="side-turn-btn side-turn-prev btn-prev-page" type="button" title="Página Anterior (←)">‹</button>
@@ -1583,7 +1920,7 @@ tr[id] { scroll-margin-top: 84px; }
 </ul>
 
     <div class="gm-vault" data-locked="true">
-        <script type="application/json" class="gm-cipher">{"v":1,"it":120000,"s":"JVOpxVITa1WQSOYNOTHCPQ==","i":"L/gyfKB2dN/B1hlf","c":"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"}</script>
+        <script type="application/json" class="gm-cipher">{"v":1,"it":120000,"s":"shgNiR7uYJzFkL1UYbis0g==","i":"GsZP6/h/yhSbSvtG","c":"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"}</script>
         <div class="gm-gate-box">
             <div class="gm-seal-icon">🔒</div>
             <div class="gm-gate-kicker">SELO DO MESTRE • CONTEÚDO CRIPTOGRAFADO</div>
@@ -1603,6 +1940,34 @@ tr[id] { scroll-margin-top: 84px; }
     <div id="atlas-lightbox" class="lightbox" title="Clique ou pressione ESC para fechar">
         <img id="atlas-lightbox-img" src="" alt="Ampliação do Mapa"/>
     </div>
+
+    <div id="alenia-gsearch-backdrop" class="gsearch-backdrop" role="dialog" aria-modal="true" aria-label="Busca Global na Biblioteca de Alenia">
+        <div class="gsearch-dialog">
+            <div class="gsearch-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="alenia-gsearch-input" class="gsearch-input" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar talentos, kits, armas, ervas (H17), pratos, NPCs (N014), navios (E05), feudos (L03), feras (X01)..."/>
+                <button id="alenia-gsearch-close" class="gsearch-close" type="button">ESC</button>
+            </div>
+            <div class="gsearch-cats" role="tablist" aria-label="Filtrar categoria da busca">
+                <button class="gsearch-cat active" data-cat="ALL" type="button">Tudo</button>
+                <button class="gsearch-cat" data-cat="regras" type="button">Regras, Kits &amp; Feitos</button>
+                <button class="gsearch-cat" data-cat="equip" type="button">Equipamentos</button>
+                <button class="gsearch-cat" data-cat="naval" type="button">Naval</button>
+                <button class="gsearch-cat" data-cat="feudos" type="button">Casas &amp; Feudos</button>
+                <button class="gsearch-cat" data-cat="herbario" type="button">Herbário &amp; Cozinha</button>
+                <button class="gsearch-cat" data-cat="npcs" type="button">Grandes Nomes</button>
+                <button class="gsearch-cat" data-cat="bestiario" type="button">Bestiário &amp; Lendários</button>
+                <button class="gsearch-cat" data-cat="cenario" type="button">Cenário &amp; Crônica</button>
+                <button class="gsearch-cat" data-cat="ferramentas" type="button">Utilitários</button>
+            </div>
+            <div id="alenia-gsearch-results" class="gsearch-results"></div>
+            <div class="gsearch-foot">
+                <span><kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> fechar</span>
+                <span id="alenia-gsearch-count">Carregando índice...</span>
+            </div>
+        </div>
+    </div>
+
     <script>
 (function() {
     const SESSION_KEY = 'alenia_gm_unlock_key';
@@ -2795,6 +3160,252 @@ tr[id] { scroll-margin-top: 84px; }
         }
 
         await BookReader.init();
+    });
+})();
+
+(function initAleniaGlobalSearch() {
+    const backdrop = document.getElementById('alenia-gsearch-backdrop');
+    const input = document.getElementById('alenia-gsearch-input');
+    const resultsEl = document.getElementById('alenia-gsearch-results');
+    const countEl = document.getElementById('alenia-gsearch-count');
+    const closeBtn = document.getElementById('alenia-gsearch-close');
+    if (!backdrop || !input || !resultsEl) return;
+
+    let activeCat = 'ALL';
+    let selectedIdx = 0;
+    let currentHits = [];
+    let indexReady = false;
+    let loadingPromise = null;
+    let prepared = [];
+
+    function norm(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function escHtml(s) {
+        return (s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function highlightText(text, terms) {
+        const clean = escHtml(text || '');
+        if (!terms.length) return clean;
+        let out = clean;
+        terms.slice(0, 4).forEach(t => {
+            if (t.length < 2) return;
+            const safe = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            try {
+                out = out.replace(new RegExp(`(${safe})`, 'ig'), '<mark>$1</mark>');
+            } catch (_) {}
+        });
+        return out;
+    }
+
+    function ensureIndexLoaded() {
+        if (indexReady) return Promise.resolve();
+        if (window.ALENIA_SEARCH_INDEX && Array.isArray(window.ALENIA_SEARCH_INDEX)) {
+            prepared = window.ALENIA_SEARCH_INDEX.map(it => ({
+                ...it,
+                _nt: norm(it.t),
+                _nc: norm(it.c),
+                _nb: norm(it.b),
+                _ns: norm((it.s || '') + ' ' + (it.kw || '')),
+            }));
+            indexReady = true;
+            return Promise.resolve();
+        }
+        if (loadingPromise) return loadingPromise;
+        loadingPromise = new Promise((resolve, reject) => {
+            const sc = document.createElement('script');
+            sc.src = 'assets/search_index.js';
+            sc.async = true;
+            sc.onload = () => {
+                prepared = (window.ALENIA_SEARCH_INDEX || []).map(it => ({
+                    ...it,
+                    _nt: norm(it.t),
+                    _nc: norm(it.c),
+                    _nb: norm(it.b),
+                    _ns: norm((it.s || '') + ' ' + (it.kw || '')),
+                }));
+                indexReady = true;
+                resolve();
+            };
+            sc.onerror = () => reject(new Error('Falha ao carregar assets/search_index.js'));
+            document.head.appendChild(sc);
+        });
+        return loadingPromise;
+    }
+
+    function runQuery() {
+        if (!indexReady) return;
+        const rawQ = input.value.trim();
+        const nq = norm(rawQ);
+        const terms = nq.split(/\s+/).filter(Boolean);
+        const rawTerms = rawQ.split(/\s+/).filter(Boolean);
+
+        const pool = activeCat === 'ALL' ? prepared : prepared.filter(it => it.cat === activeCat);
+        let scored = [];
+
+        if (!terms.length) {
+            // Curated starter shortcuts when query is empty
+            scored = pool.slice(0, 28).map((it, idx) => ({ it, score: 100 - idx }));
+        } else {
+            for (let i = 0; i < pool.length; i++) {
+                const it = pool[i];
+                let ok = true;
+                let sc = 0;
+                for (let t of terms) {
+                    const inCode = it._nc === t ? 3 : (it._nc && it._nc.startsWith(t) ? 2 : 0);
+                    const inTitle = it._nt.includes(t);
+                    const inBody = it._ns.includes(t) || it._nb.includes(t);
+                    if (!inCode && !inTitle && !inBody) {
+                        ok = false;
+                        break;
+                    }
+                    if (inCode === 3) sc += 180;
+                    else if (inCode === 2) sc += 95;
+                    if (inTitle) {
+                        sc += it._nt.startsWith(t) ? 75 : 45;
+                    }
+                    if (inBody) sc += 14;
+                }
+                if (ok) {
+                    if (it._nt.includes(nq)) sc += 35;
+                    scored.push({ it, score: sc });
+                }
+            }
+            scored.sort((a, b) => b.score - a.score);
+        }
+
+        const totalMatched = terms.length ? scored.length : pool.length;
+        currentHits = scored.slice(0, 40).map(x => x.it);
+        selectedIdx = 0;
+
+        if (countEl) {
+            countEl.textContent = terms.length
+                ? `${totalMatched} resultado${totalMatched === 1 ? '' : 's'} de ${prepared.length} verbetes`
+                : `${pool.length} verbetes indexados nos 18 Tomos`;
+        }
+
+        if (!currentHits.length) {
+            resultsEl.innerHTML = '<div class="gsearch-empty">Nenhum verbete encontrado. Tente outro termo (ex.: <strong>Escória</strong>, <strong>Arpão</strong>, <strong>Lavroga</strong>, <strong>Golpe Devastador</strong>, <strong>H17</strong>, <strong>E05</strong>).</div>';
+            return;
+        }
+
+        resultsEl.innerHTML = currentHits.map((it, idx) => {
+            const codeBadge = it.c ? `<span class="gsearch-code-pill">${escHtml(it.c)}</span>` : '';
+            const cleanTitle = it.c ? it.t.replace(new RegExp('^' + it.c + '\\s*[—–-]\\s*'), '') : it.t;
+            return `<a class="gsearch-item${idx === 0 ? ' selected' : ''}" href="${escHtml(it.u)}" data-idx="${idx}">
+                <div class="gsearch-item-top">
+                    <span class="gsearch-item-title">${codeBadge}${highlightText(cleanTitle, rawTerms)}</span>
+                    <span class="gsearch-item-book">${escHtml(it.b)}</span>
+                </div>
+                ${it.s ? `<p class="gsearch-item-snip">${highlightText(it.s, rawTerms)}</p>` : ''}
+            </a>`;
+        }).join('');
+    }
+
+    function updateSelection(newIdx) {
+        if (!currentHits.length) return;
+        selectedIdx = (newIdx + currentHits.length) % currentHits.length;
+        const items = resultsEl.querySelectorAll('.gsearch-item');
+        items.forEach((el, i) => {
+            const sel = i === selectedIdx;
+            el.classList.toggle('selected', sel);
+            if (sel) el.scrollIntoView({ block: 'nearest' });
+        });
+    }
+
+    function navigateToHit(hit, evt) {
+        if (!hit) return;
+        const curPage = (window.location.pathname.split('/').pop() || 'index.html');
+        const [targetFile, targetHash] = hit.u.split('#');
+        if (targetFile === curPage && targetHash) {
+            if (evt) evt.preventDefault();
+            closeSearch();
+            window.location.hash = '#' + targetHash;
+            return;
+        }
+        closeSearch();
+        if (evt) {
+            // allow native <a> click when clicked directly; otherwise assign href
+            if (evt.type === 'keydown') {
+                evt.preventDefault();
+                window.location.href = hit.u;
+            }
+        } else {
+            window.location.href = hit.u;
+        }
+    }
+
+    function openSearch(prefill) {
+        backdrop.classList.add('open');
+        if (typeof prefill === 'string' && prefill) {
+            input.value = prefill;
+        }
+        setTimeout(() => {
+            input.focus();
+            input.select();
+        }, 20);
+        ensureIndexLoaded().then(() => {
+            runQuery();
+        }).catch(() => {
+            resultsEl.innerHTML = '<div class="gsearch-empty">Não foi possível carregar o índice de busca local.</div>';
+        });
+    }
+
+    function closeSearch() {
+        backdrop.classList.remove('open');
+    }
+
+    window.aleniaOpenSearch = openSearch;
+
+    document.querySelectorAll('.js-open-global-search').forEach(btn => {
+        btn.addEventListener('click', () => openSearch());
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', runQuery);
+
+    backdrop.querySelectorAll('.gsearch-cat').forEach(btn => {
+        btn.addEventListener('click', () => {
+            activeCat = btn.dataset.cat || 'ALL';
+            backdrop.querySelectorAll('.gsearch-cat').forEach(b => b.classList.toggle('active', b === btn));
+            runQuery();
+            input.focus();
+        });
+    });
+
+    resultsEl.addEventListener('click', (e) => {
+        const a = e.target.closest('.gsearch-item');
+        if (!a) return;
+        const idx = parseInt(a.dataset.idx || '0', 10);
+        navigateToHit(currentHits[idx], e);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        const isOpen = backdrop.classList.contains('open');
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (isOpen) closeSearch();
+            else openSearch();
+            return;
+        }
+        if (!isOpen) return;
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            closeSearch();
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            updateSelection(selectedIdx + 1);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            updateSelection(selectedIdx - 1);
+        } else if (e.key === 'Enter' && currentHits[selectedIdx]) {
+            navigateToHit(currentHits[selectedIdx], e);
+        }
     });
 })();
 </script>

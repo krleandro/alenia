@@ -1267,6 +1267,343 @@ tr[id] { scroll-margin-top: 84px; }
         color: inherit !important;
     }
 }
+
+/* =====================================================
+   BUSCA GLOBAL UNIFICADA (CTRL+K / CMD+K)
+   ===================================================== */
+.btn-global-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(205, 176, 110, 0.5);
+    background: rgba(154, 123, 59, 0.14);
+    color: #efe6d2;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    font-variant-numeric: tabular-nums;
+}
+.btn-global-search:hover {
+    background: rgba(154, 123, 59, 0.28);
+    border-color: var(--gold-light);
+    color: #ffffff;
+}
+.btn-global-search:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 2px;
+}
+.btn-global-search svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    color: var(--gold-light);
+}
+.btn-global-search kbd {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: rgba(12, 10, 8, 0.72);
+    border: 1px solid rgba(154, 123, 59, 0.42);
+    color: var(--gold-light);
+}
+.topbar-tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(154, 123, 59, 0.38);
+    color: var(--gold-light) !important;
+    background: rgba(255, 255, 255, 0.03);
+    transition: background 0.16s ease, border-color 0.16s ease;
+}
+.topbar-tool-link:hover {
+    background: rgba(154, 123, 59, 0.2);
+    border-color: var(--gold-light);
+    color: #fff !important;
+}
+
+/* HERO SEARCH TRIGGER ON INDEX.HTML */
+.portal-search-trigger {
+    width: 100%;
+    max-width: 640px;
+    margin: 10px auto 8px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #17130f;
+    color: #dfd5c0;
+    border: 1px solid #9a7b3b;
+    border-radius: 4px;
+    box-shadow: 0 8px 22px rgba(24, 16, 8, 0.22);
+    cursor: pointer;
+    text-align: left;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 16.5px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.portal-search-trigger:hover {
+    border-color: #d8bc7c;
+    box-shadow: 0 10px 26px rgba(24, 16, 8, 0.32);
+    color: #fff8ea;
+}
+.portal-search-trigger svg {
+    width: 18px;
+    height: 18px;
+    color: #d8bc7c;
+    flex-shrink: 0;
+}
+.portal-search-trigger span {
+    flex: 1;
+    font-style: italic;
+}
+.portal-search-trigger kbd {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    font-style: normal;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: #272019;
+    border: 1px solid rgba(205, 176, 110, 0.48);
+    color: #e6cc8a;
+}
+
+/* MODAL BACKDROP & DIALOG */
+.gsearch-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 3200;
+    background: rgba(10, 8, 6, 0.82);
+    backdrop-filter: blur(3px);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 58px 16px 24px;
+}
+.gsearch-backdrop.open {
+    display: flex;
+}
+.gsearch-dialog {
+    width: 100%;
+    max-width: 780px;
+    max-height: calc(100vh - 88px);
+    display: flex;
+    flex-direction: column;
+    background: #181410;
+    color: #f3ead8;
+    border: 1px solid #9a7b3b;
+    border-radius: 5px;
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
+    overflow: hidden;
+}
+.gsearch-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    background: #211b15;
+    border-bottom: 1px solid rgba(154, 123, 59, 0.42);
+}
+.gsearch-head svg {
+    width: 19px;
+    height: 19px;
+    color: var(--gold-light);
+    flex-shrink: 0;
+}
+.gsearch-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #fbf5e8;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 19px;
+    outline: none;
+    caret-color: var(--gold-light);
+}
+.gsearch-input::placeholder {
+    color: #a89c86;
+    font-style: italic;
+}
+.gsearch-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+.gsearch-close {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 9px;
+    border-radius: 3px;
+    background: #2c241c;
+    color: #d7ccb8;
+    border: 1px solid rgba(154, 123, 59, 0.4);
+    cursor: pointer;
+}
+.gsearch-close:hover {
+    color: #fff;
+    border-color: var(--gold-light);
+}
+.gsearch-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 9px 16px;
+    background: #1b1611;
+    border-bottom: 1px solid rgba(154, 123, 59, 0.26);
+}
+.gsearch-cat {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 3px;
+    border: 1px solid rgba(154, 123, 59, 0.34);
+    background: rgba(255, 255, 255, 0.03);
+    color: #d3c7b2;
+    cursor: pointer;
+}
+.gsearch-cat:hover {
+    border-color: var(--gold-light);
+    color: #fff;
+}
+.gsearch-cat.active {
+    background: var(--crimson);
+    border-color: var(--gold-light);
+    color: #fff7e4;
+    font-weight: 700;
+}
+.gsearch-results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #9a7b3b #14110d;
+}
+.gsearch-item {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    text-decoration: none !important;
+    color: #efe6d2 !important;
+    background: rgba(255, 255, 255, 0.02);
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+.gsearch-item:hover,
+.gsearch-item.selected {
+    background: rgba(154, 123, 59, 0.17);
+    border-color: rgba(205, 176, 110, 0.58);
+}
+.gsearch-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 3px;
+}
+.gsearch-item-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fbf3e2;
+    line-height: 1.28;
+}
+.gsearch-code-pill {
+    display: inline-block;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    margin-right: 6px;
+    border-radius: 2px;
+    background: var(--crimson);
+    border: 1px solid rgba(205, 176, 110, 0.6);
+    color: #fff6e2;
+    font-variant-numeric: tabular-nums;
+}
+.gsearch-item-book {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.gsearch-item-snip {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.34;
+    color: #c9beaa;
+    margin: 0;
+}
+.gsearch-item mark {
+    background: rgba(205, 176, 110, 0.28);
+    color: #fff6df;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+.gsearch-empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: #bfb39d;
+    font-style: italic;
+    font-size: 16px;
+}
+.gsearch-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 16px;
+    background: #14100c;
+    border-top: 1px solid rgba(154, 123, 59, 0.3);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: #b7ab96;
+    font-variant-numeric: tabular-nums;
+}
+.gsearch-foot kbd {
+    font-family: Consolas, monospace;
+    font-size: 10px;
+    padding: 1px 5px;
+    background: #241e17;
+    border: 1px solid rgba(154, 123, 59, 0.4);
+    border-radius: 2px;
+    color: var(--gold-light);
+}
+@media (max-width: 720px) {
+    .btn-global-search kbd,
+    .topbar-tool-link span.hide-sm { display: none; }
+    .gsearch-backdrop { padding-top: 16px; }
+    .gsearch-item-top { flex-direction: column; gap: 2px; }
+}
+@media print {
+    .btn-global-search,
+    .topbar-tool-link,
+    .portal-search-trigger,
+    .gsearch-backdrop {
+        display: none !important;
+    }
+}
 </style>
     <style>
 /* =====================================================
@@ -1804,8 +2141,8 @@ body.navegacao-mode .book-page::before {
 </style>
 </head>
 <body class="navegacao-mode sidebar-hidden" data-book-title="Mares, Frotas e Navegação">
-    <header class="topbar"><div class="topbar-left"><button id="btn-lib-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Menu de Livros">☰ Livros</button><button id="btn-toc-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Sumário do Volume">📑 Sumário</button><a class="topbar-brand" href="index.html">✦ ALENIA RPG</a><span class="topbar-current">Mares, Frotas e Navegação</span></div><nav class="topbar-nav"><a href="index.html">Estante</a><button id="btn-lock-gm" class="btn-lock" type="button" title="Trancar área do Mestre">🔒 Trancar</button><button class="btn-print" type="button" onclick="window.aleniaPrint && window.aleniaPrint(this)">Imprimir / PDF</button></nav></header>
-    <aside class="sidebar" aria-label="Navegação da Biblioteca e Sumário"><div class="sidebar-tabs"><button class="sidebar-tab active" data-tab="lib" type="button">📚 Livros</button><button class="sidebar-tab" data-tab="toc" type="button">📑 Sumário</button></div><div id="sidebar-pane-lib" class="sidebar-pane active"><div class="lib-group-label">Início</div><ul class="lib-list"><li><a class="lib-link" href="index.html"><span class="lib-num">✦</span><span>Estante Oficial</span></a></li></ul><div class="lib-group-label">Tomos do Jogador</div><ul class="lib-list"><li><a class="lib-link" href="01_Livro_de_Regras.html"><span class="lib-num">I</span><span>Livro de Regras</span></a></li><li><a class="lib-link" href="02_Livro_do_Cenario.html"><span class="lib-num">II</span><span>Livro do Cenário &amp; Atlas</span></a></li><li><a class="lib-link" href="03_Catalogo_de_Kits.html"><span class="lib-num">III</span><span>Catálogo de Kits Universais</span></a></li><li><a class="lib-link" href="05_Onomastica_e_Toponimia.html"><span class="lib-num">V</span><span>Onomástica &amp; Toponímia</span></a></li><li><a class="lib-link" href="06_Guia_do_Jogador.html"><span class="lib-num">VI</span><span>Guia do Jogador &amp; Escudo</span></a></li><li><a class="lib-link" href="09_Catalogo_de_Equipamentos.html"><span class="lib-num">IX</span><span>Empório &amp; Ofícios</span></a></li><li><a class="lib-link" href="10_Herbario_de_Seleni.html"><span class="lib-num">X</span><span>Herbário de Seleni</span></a></li><li><a class="lib-link" href="11_Cronica_das_Terras_e_das_Mares.html"><span class="lib-num">XI</span><span>Crônica das Terras e das Marés</span></a></li><li><a class="lib-link" href="12_Cozinhas_de_Alenia.html"><span class="lib-num">XII</span><span>Cozinhas de Alenia</span></a></li><li><a class="lib-link" href="13_Grandes_Nomes_e_Feitos_de_Alenia.html"><span class="lib-num">XIII</span><span>Grandes Nomes e Feitos de Alenia</span></a></li><li><a class="lib-link active" href="14_Mares_Frotas_e_Navegacao.html"><span class="lib-num">XIV</span><span>Mares, Frotas e Navegação</span></a></li><li><a class="lib-link" href="15_Casas_Nobres_e_Fortificacoes.html"><span class="lib-num">XV</span><span>Casas Nobres, Feudos e Fortificações</span></a></li><li><a class="lib-link" href="16_Feitos_de_Fe_Status_e_Submundo.html"><span class="lib-num">XVI</span><span>O Peso do Nome, do Voto e da Sombra</span></a></li><li><a class="lib-link" href="17_Feudos_Regencias_e_Intrigas.html"><span class="lib-num">XVII</span><span>Atlas Feudal, Regências e Intrigas</span></a></li><li><a class="lib-link" href="18_Animais_Lendarios_de_Alenia.html"><span class="lib-num">XVIII</span><span>Colossos, Presságios e Caças Lendárias</span></a></li></ul><div class="lib-group-label">Área Restrita do Mestre</div><ul class="lib-list"><li><a class="lib-link gm-link" href="04_Bestiario_de_Alenia.html"><span class="lib-num">IV</span><span>🔒 Bestiário &amp; Ameaças</span></a></li><li><a class="lib-link gm-link" href="07_Aventura_Inicial.html"><span class="lib-num">VII</span><span>🔒 Aventura Inicial</span></a></li><li><a class="lib-link gm-link" href="08_Acervo_Oculto_de_Sellene.html"><span class="lib-num">VIII</span><span>🔒 O Acervo Oculto de Sellene</span></a></li></ul><div class="lib-group-label">Ferramentas &amp; VTT</div><ul class="lib-list"><li><a class="lib-link" href="gerador_tokens.html"><span class="lib-num">⚔</span><span>Gerador de Tokens</span></a></li></ul><div class="lib-group-label">Volume Único</div><ul class="lib-list"><li><a class="lib-link" href="Alenia_Compendio_Completo.html"><span class="lib-num">★</span><span>Compêndio Completo</span></a></li></ul></div><div id="sidebar-pane-toc" class="sidebar-pane"><div class="sidebar-title">Sumário do Volume</div><ul class="toc-list"><li class="toc-h2"><a href="#guia-estaleiros">Guia de Estaleiros, Escalas e Fretes</a></li><li class="toc-h2"><a href="#frota-costeira">Embarcações fluviais e costeiras</a></li><li class="toc-h2"><a href="#frota-media">Embarcações médias de travessia e corso</a></li><li class="toc-h2"><a href="#frota-pesada">Grandes cascos mercantes e de guerra</a></li><li class="toc-h3"><a href="#nav-tab-resumo-comparativo-das-doze-embarcações-0">Resumo Comparativo das Doze Embarcações</a></li><li class="toc-h3"><a href="#nav-tab-melhorias-de-estaleiro-e-modificações-de-casco-1">Melhorias de Estaleiro e Modificações de Casco</a></li><li class="toc-h2"><a href="#nav-reg-regras-de-arpões-redes-e-combate-na-água-0">Regras de arpões, redes e combate na água</a></li><li class="toc-h3"><a href="#nav-reg-1-propriedade-tática-fisgada-arpões-com-cabo-1">1. Propriedade Tática: Fisgada (Arpões com Cabo)</a></li><li class="toc-h3"><a href="#nav-reg-2-propriedade-tática-enredar-redes-de-captura-e-abordagem-2">2. Propriedade Tática: Enredar (Redes de Captura e Abordagem)</a></li><li class="toc-h3"><a href="#nav-reg-3-combate-submerso-queda-ao-mar-e-armaduras-na-água-3">3. Combate Submerso, Queda ao Mar e Armaduras na Água</a></li><li class="toc-h2"><a href="#arsenal-arpoes">Arpões, lanças navais e hastes de convés</a></li><li class="toc-h2"><a href="#arsenal-redes_conves">Redes de captura, abordagem e armas de marinheiro</a></li><li class="toc-h2"><a href="#arsenal-artilharia">Artilharia de convés e engenhos sem pólvora</a></li><li class="toc-h2"><a href="#nav-mar-combate-naval-por-postos-de-convés-0">Combate naval por postos de convés</a></li><li class="toc-h3"><a href="#nav-mar-passo-a-passo-da-rodada-naval-1-minuto-1">Passo a Passo da Rodada Naval (1 Minuto)</a></li><li class="toc-h3"><a href="#nav-mar-os-cinco-postos-de-convés-para-os-jogadores-2">Os Cinco Postos de Convés para os Jogadores</a></li><li class="toc-h3"><a href="#nav-mar-avarias-críticas-e-destino-de-um-casco-3">Avarias Críticas e Destino de um Casco</a></li><li class="toc-h3"><a href="#nav-mar-abordagem-rápida-sem-rolar-dezenas-de-figurantes-4">Abordagem Rápida (Sem Rolar Dezenas de Figurantes)</a></li><li class="toc-h2"><a href="#nav-mar-os-quatro-mares-o-rio-aurélio-e-perigos-das-águas-5">Os quatro mares, o Rio Aurélio e perigos das águas</a></li><li class="toc-h3"><a href="#nav-mar-1-o-rio-aurélio-e-o-estuário-de-merlinport-6">1. O Rio Aurélio e o Estuário de Merlinport</a></li><li class="toc-h3"><a href="#nav-mar-2-o-mar-dos-corais-corallis-e-o-ferro-velho-7">2. O Mar dos Corais, Corallis e O Ferro Velho</a></li><li class="toc-h3"><a href="#nav-mar-3-o-mar-intransponível-ravena-e-a-costa-de-yõketsu-8">3. O Mar Intransponível, Ravena e a Costa de Yõketsu</a></li><li class="toc-h3"><a href="#nav-mar-4-o-mar-das-cinzas-e-as-costas-boreais-de-syleth-9">4. O Mar das Cinzas e as Costas Boreais de Syleth</a></li><li class="toc-h3"><a href="#nav-mar-tabela-de-eventos-e-condições-no-mar-1d12-10">Tabela de Eventos e Condições no Mar (1d12)</a></li><li class="toc-h2"><a href="#nav-escudo-referência-rápida-de-navegação-para-escudo-do-mestre-0">Referência rápida de navegação para escudo do mestre</a></li></ul></div></aside><div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <header class="topbar"><div class="topbar-left"><button id="btn-lib-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Menu de Livros">☰ Livros</button><button id="btn-toc-toggle" class="btn-toc-toggle" type="button" title="Abrir/Fechar Sumário do Volume">📑 Sumário</button><a class="topbar-brand" href="index.html">✦ ALENIA RPG</a><span class="topbar-current">Mares, Frotas e Navegação</span></div><nav class="topbar-nav"><button class="btn-global-search js-open-global-search" type="button" title="Busca Global na Biblioteca (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button><a class="topbar-tool-link" href="escudo_mestre.html" title="Abrir Escudo do Mestre Interativo"><span class="hide-sm">Escudo</span></a><a href="index.html">Estante</a><button id="btn-lock-gm" class="btn-lock" type="button" title="Trancar área do Mestre">🔒 Trancar</button><button class="btn-print" type="button" onclick="window.aleniaPrint && window.aleniaPrint(this)">Imprimir / PDF</button></nav></header>
+    <aside class="sidebar" aria-label="Navegação da Biblioteca e Sumário"><div class="sidebar-tabs"><button class="sidebar-tab active" data-tab="lib" type="button">📚 Livros</button><button class="sidebar-tab" data-tab="toc" type="button">📑 Sumário</button></div><div id="sidebar-pane-lib" class="sidebar-pane active"><div class="lib-group-label">Início</div><ul class="lib-list"><li><a class="lib-link" href="index.html"><span class="lib-num">✦</span><span>Estante Oficial</span></a></li></ul><div class="lib-group-label">Tomos do Jogador</div><ul class="lib-list"><li><a class="lib-link" href="01_Livro_de_Regras.html"><span class="lib-num">I</span><span>Livro de Regras</span></a></li><li><a class="lib-link" href="02_Livro_do_Cenario.html"><span class="lib-num">II</span><span>Livro do Cenário &amp; Atlas</span></a></li><li><a class="lib-link" href="03_Catalogo_de_Kits.html"><span class="lib-num">III</span><span>Catálogo de Kits Universais</span></a></li><li><a class="lib-link" href="05_Onomastica_e_Toponimia.html"><span class="lib-num">V</span><span>Onomástica &amp; Toponímia</span></a></li><li><a class="lib-link" href="06_Guia_do_Jogador.html"><span class="lib-num">VI</span><span>Guia do Jogador &amp; Escudo</span></a></li><li><a class="lib-link" href="09_Catalogo_de_Equipamentos.html"><span class="lib-num">IX</span><span>Empório &amp; Ofícios</span></a></li><li><a class="lib-link" href="10_Herbario_de_Seleni.html"><span class="lib-num">X</span><span>Herbário de Seleni</span></a></li><li><a class="lib-link" href="11_Cronica_das_Terras_e_das_Mares.html"><span class="lib-num">XI</span><span>Crônica das Terras e das Marés</span></a></li><li><a class="lib-link" href="12_Cozinhas_de_Alenia.html"><span class="lib-num">XII</span><span>Cozinhas de Alenia</span></a></li><li><a class="lib-link" href="13_Grandes_Nomes_e_Feitos_de_Alenia.html"><span class="lib-num">XIII</span><span>Grandes Nomes e Feitos de Alenia</span></a></li><li><a class="lib-link active" href="14_Mares_Frotas_e_Navegacao.html"><span class="lib-num">XIV</span><span>Mares, Frotas e Navegação</span></a></li><li><a class="lib-link" href="15_Casas_Nobres_e_Fortificacoes.html"><span class="lib-num">XV</span><span>Casas Nobres, Feudos e Fortificações</span></a></li><li><a class="lib-link" href="16_Feitos_de_Fe_Status_e_Submundo.html"><span class="lib-num">XVI</span><span>O Peso do Nome, do Voto e da Sombra</span></a></li><li><a class="lib-link" href="17_Feudos_Regencias_e_Intrigas.html"><span class="lib-num">XVII</span><span>Atlas Feudal, Regências e Intrigas</span></a></li><li><a class="lib-link" href="18_Animais_Lendarios_de_Alenia.html"><span class="lib-num">XVIII</span><span>Colossos, Presságios e Caças Lendárias</span></a></li></ul><div class="lib-group-label">Área Restrita do Mestre</div><ul class="lib-list"><li><a class="lib-link gm-link" href="04_Bestiario_de_Alenia.html"><span class="lib-num">IV</span><span>🔒 Bestiário &amp; Ameaças</span></a></li><li><a class="lib-link gm-link" href="07_Aventura_Inicial.html"><span class="lib-num">VII</span><span>🔒 Aventura Inicial</span></a></li><li><a class="lib-link gm-link" href="08_Acervo_Oculto_de_Sellene.html"><span class="lib-num">VIII</span><span>🔒 O Acervo Oculto de Sellene</span></a></li></ul><div class="lib-group-label">Ferramentas &amp; VTT</div><ul class="lib-list"><li><a class="lib-link" href="escudo_mestre.html"><span class="lib-num">◈</span><span>Escudo do Mestre</span></a></li><li><a class="lib-link" href="gerador_tokens.html"><span class="lib-num">⚔</span><span>Gerador de Tokens</span></a></li></ul><div class="lib-group-label">Volume Único</div><ul class="lib-list"><li><a class="lib-link" href="Alenia_Compendio_Completo.html"><span class="lib-num">★</span><span>Compêndio Completo</span></a></li></ul></div><div id="sidebar-pane-toc" class="sidebar-pane"><div class="sidebar-title">Sumário do Volume</div><ul class="toc-list"><li class="toc-h2"><a href="#guia-estaleiros">Guia de Estaleiros, Escalas e Fretes</a></li><li class="toc-h2"><a href="#frota-costeira">Embarcações fluviais e costeiras</a></li><li class="toc-h2"><a href="#frota-media">Embarcações médias de travessia e corso</a></li><li class="toc-h2"><a href="#frota-pesada">Grandes cascos mercantes e de guerra</a></li><li class="toc-h3"><a href="#nav-tab-resumo-comparativo-das-doze-embarcações-0">Resumo Comparativo das Doze Embarcações</a></li><li class="toc-h3"><a href="#nav-tab-melhorias-de-estaleiro-e-modificações-de-casco-1">Melhorias de Estaleiro e Modificações de Casco</a></li><li class="toc-h2"><a href="#nav-reg-regras-de-arpões-redes-e-combate-na-água-0">Regras de arpões, redes e combate na água</a></li><li class="toc-h3"><a href="#nav-reg-1-propriedade-tática-fisgada-arpões-com-cabo-1">1. Propriedade Tática: Fisgada (Arpões com Cabo)</a></li><li class="toc-h3"><a href="#nav-reg-2-propriedade-tática-enredar-redes-de-captura-e-abordagem-2">2. Propriedade Tática: Enredar (Redes de Captura e Abordagem)</a></li><li class="toc-h3"><a href="#nav-reg-3-combate-submerso-queda-ao-mar-e-armaduras-na-água-3">3. Combate Submerso, Queda ao Mar e Armaduras na Água</a></li><li class="toc-h2"><a href="#arsenal-arpoes">Arpões, lanças navais e hastes de convés</a></li><li class="toc-h2"><a href="#arsenal-redes_conves">Redes de captura, abordagem e armas de marinheiro</a></li><li class="toc-h2"><a href="#arsenal-artilharia">Artilharia de convés e engenhos sem pólvora</a></li><li class="toc-h2"><a href="#nav-mar-combate-naval-por-postos-de-convés-0">Combate naval por postos de convés</a></li><li class="toc-h3"><a href="#nav-mar-passo-a-passo-da-rodada-naval-1-minuto-1">Passo a Passo da Rodada Naval (1 Minuto)</a></li><li class="toc-h3"><a href="#nav-mar-os-cinco-postos-de-convés-para-os-jogadores-2">Os Cinco Postos de Convés para os Jogadores</a></li><li class="toc-h3"><a href="#nav-mar-avarias-críticas-e-destino-de-um-casco-3">Avarias Críticas e Destino de um Casco</a></li><li class="toc-h3"><a href="#nav-mar-abordagem-rápida-sem-rolar-dezenas-de-figurantes-4">Abordagem Rápida (Sem Rolar Dezenas de Figurantes)</a></li><li class="toc-h2"><a href="#nav-mar-os-quatro-mares-o-rio-aurélio-e-perigos-das-águas-5">Os quatro mares, o Rio Aurélio e perigos das águas</a></li><li class="toc-h3"><a href="#nav-mar-1-o-rio-aurélio-e-o-estuário-de-merlinport-6">1. O Rio Aurélio e o Estuário de Merlinport</a></li><li class="toc-h3"><a href="#nav-mar-2-o-mar-dos-corais-corallis-e-o-ferro-velho-7">2. O Mar dos Corais, Corallis e O Ferro Velho</a></li><li class="toc-h3"><a href="#nav-mar-3-o-mar-intransponível-ravena-e-a-costa-de-yõketsu-8">3. O Mar Intransponível, Ravena e a Costa de Yõketsu</a></li><li class="toc-h3"><a href="#nav-mar-4-o-mar-das-cinzas-e-as-costas-boreais-de-syleth-9">4. O Mar das Cinzas e as Costas Boreais de Syleth</a></li><li class="toc-h3"><a href="#nav-mar-tabela-de-eventos-e-condições-no-mar-1d12-10">Tabela de Eventos e Condições no Mar (1d12)</a></li><li class="toc-h2"><a href="#nav-escudo-referência-rápida-de-navegação-para-escudo-do-mestre-0">Referência rápida de navegação para escudo do mestre</a></li></ul></div></aside><div id="sidebar-backdrop" class="sidebar-backdrop"></div>
     
     <main class="book-shell">
         <article class="book-page">
@@ -2325,7 +2662,7 @@ body.navegacao-mode .book-page::before {
 <h3 id="nav-mar-tabela-de-eventos-e-condições-no-mar-1d12-10">Tabela de Eventos e Condições no Mar (<code>1d12</code>)</h3>
 <div class="table-wrap"><table><thead><tr><th style="text-align:center"><code>1d12</code></th><th style="text-align:left">Fenômeno ou Encontro Marítimo</th><th style="text-align:left">Impacto Mecânico e Decisão da Tripulação</th></tr></thead><tbody><tr><td style="text-align:center"><strong><code>1</code></strong></td><td style="text-align:left"><strong>Calmaria de Espelho</strong></td><td style="text-align:left">Zero vento por <code>1d3</code> dias. Veleiros puros ficam parados (consumindo água/rações); barcos a remo (<strong><a class="codex-ref codex-e" href="#e01" title="Embarcação de Alenia • E01 — Piroga e Canoa Silvana de Vergod">E01</a>, <a class="codex-ref codex-e" href="#e02" title="Embarcação de Alenia • E02 — Bote Costeiro e Barco a Remo">E02</a>, <a class="codex-ref codex-e" href="#e08" title="Embarcação de Alenia • E08 — Bergantim Corsário de Ravena">E08</a>, <a class="codex-ref codex-e" href="#e10" title="Embarcação de Alenia • E10 — Galé de Recife de Corallis">E10</a>, <a class="codex-ref codex-e" href="#e11" title="Embarcação de Alenia • E11 — Drakkar de Madeira Negra de Kalis">E11</a></strong>) movem-se com vantagem tática total.</td></tr><tr><td style="text-align:center"><strong><code>2</code></strong></td><td style="text-align:left"><strong>Cerração Branca de Estuário</strong></td><td style="text-align:left">Visibilidade cai para <code>15m</code> (faixa Costado/Curta). <code>-3</code> em Percepção visual; ideal para fuga furtiva — ou emboscada de <em>Cantora-de-Recife</em>.</td></tr><tr><td style="text-align:center"><strong><code>3</code></strong></td><td style="text-align:left"><strong>Cardume Brilhante ou Destroços</strong></td><td style="text-align:left">Caixas à deriva, barris selados ou sinal de pesca farta (<code>Sobrevivência CD 12</code> rende <code>3d6</code> rações frescas ou espólio modesto; <code>1 em 6</code> chance de atrair predador).</td></tr><tr><td style="text-align:center"><strong><code>4</code></strong></td><td style="text-align:left"><strong>Vento de Feição Limpo</strong></td><td style="text-align:left">Brisa constante pelas alhetas: <strong><code>+25%</code> na distância percorrida</strong> neste dia e moral elevado a bordo.</td></tr><tr><td style="text-align:center"><strong><code>5</code></strong></td><td style="text-align:left"><strong>Inspeção de Patrulha / Pedágio</strong></td><td style="text-align:left">Galé da Liga (<strong><a class="codex-ref codex-e" href="#e10" title="Embarcação de Alenia • E10 — Galé de Recife de Corallis">E10</a></strong>) ou patrulha fluvial aborda exigindo manifesto de carga, patente e quarentena (<em>Persuasão, Enganação ou Porão Falso</em>).</td></tr><tr><td style="text-align:center"><strong><code>6</code></strong></td><td style="text-align:left"><strong>Maré de Verme-de-Maré <em>(Noite)</strong></em></td><td style="text-align:left">Brilho esverdeado ácido cerca o casco fundeado; exige levantar ferro às pressas, lançar óleo aceso ou <strong>Cal Virgem (<a class="codex-ref codex-m" href="#m18" title="Arsenal Marítimo • M18 — Sifão e Potes de Alcatrão &amp; Cestas de Cal Virgem">M18</a>)</strong> antes que os cabos partam.</td></tr><tr><td style="text-align:center"><strong><code>7</code></strong></td><td style="text-align:left"><strong>Vela Sem Pavilhão no Horizonte</strong></td><td style="text-align:left">Embarcação desconhecida (<strong><a class="codex-ref codex-e" href="#e04" title="Embarcação de Alenia • E04 — Cúter e Falua de Prático">E04</a></strong> ou <strong><a class="codex-ref codex-e" href="#e08" title="Embarcação de Alenia • E08 — Bergantim Corsário de Ravena">E08</a></strong>) acompanha o rastro fora de alcance aguardando o anoitecer; inicia cena de <em>Perseguição</em> ou armadilha.</td></tr><tr><td style="text-align:center"><strong><code>8</code></strong></td><td style="text-align:left"><strong>Sinal de Socorro nos Escolhos</strong></td><td style="text-align:left">Fumaça ou sino partido num ilhéu de coral: pode ser naufrágio legítimo com sobreviventes e carga valiosa — ou isca corsária/anfíbia.</td></tr><tr><td style="text-align:center"><strong><code>9</code></strong></td><td style="text-align:left"><strong>Rajada Traversa Súbita</strong></td><td style="text-align:left">Exige reação imediata do Timão (<code>Navegação CD 16</code>); falha rasga uma vela menor (<code>-15%</code> velocidade até costura) ou joga carga mal peada ao mar.</td></tr><tr><td style="text-align:center"><strong><code>10</code></strong></td><td style="text-align:left"><strong>Água Contaminada / Barril Azedo</strong></td><td style="text-align:left">Metade da reserva de água doce apodreceu no porão; exige racionamento, fervura com ervas ou escala forçada numa costa não planejada.</td></tr><tr><td style="text-align:center"><strong><code>11</code></strong></td><td style="text-align:left"><strong>Tempestade de Outono</strong></td><td style="text-align:left"><code>1d3</code> rodadas de navegação crítica (<code>CD 20–25</code>); cada falha causa <strong><code>3d6</code></strong> de avaria estrutural (metade com <em>Leme de Tempestade</em>) e exige <code>Acrobacia CD 13</code> de quem correr no convés aberto.</td></tr><tr><td style="text-align:center"><strong><code>12</code></strong></td><td style="text-align:left"><strong>Sombra Sob a Quilha</strong></td><td style="text-align:left">Algo imenso passa silenciosamente debaixo do casco — um <em>Leviatã-dos-Recifes</em>, destroço submerso antigo ou embarcação à deriva vinda do Mar das Cinzas.</td></tr></tbody></table></div></section><div class="nav-section-divider">
     <div class="gm-vault" data-locked="true">
-        <script type="application/json" class="gm-cipher">{"v":1,"it":120000,"s":"4SaoUCVb3r+optAWCe+mYQ==","i":"wvWimisk/NIP6kf8","c":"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"}</script>
+        <script type="application/json" class="gm-cipher">{"v":1,"it":120000,"s":"KrVxqq7AMrmuReqRz0Yncw==","i":"sWubWARt049Kp+Gb","c":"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"}</script>
         <div class="gm-gate-box">
             <div class="gm-seal-icon">🔒</div>
             <div class="gm-gate-kicker">SELO DO MESTRE • CONTEÚDO CRIPTOGRAFADO</div>
@@ -2346,6 +2683,34 @@ body.navegacao-mode .book-page::before {
     <div id="atlas-lightbox" class="lightbox" title="Clique ou pressione ESC para fechar">
         <img id="atlas-lightbox-img" src="" alt="Ampliação do Mapa"/>
     </div>
+
+    <div id="alenia-gsearch-backdrop" class="gsearch-backdrop" role="dialog" aria-modal="true" aria-label="Busca Global na Biblioteca de Alenia">
+        <div class="gsearch-dialog">
+            <div class="gsearch-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="alenia-gsearch-input" class="gsearch-input" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar talentos, kits, armas, ervas (H17), pratos, NPCs (N014), navios (E05), feudos (L03), feras (X01)..."/>
+                <button id="alenia-gsearch-close" class="gsearch-close" type="button">ESC</button>
+            </div>
+            <div class="gsearch-cats" role="tablist" aria-label="Filtrar categoria da busca">
+                <button class="gsearch-cat active" data-cat="ALL" type="button">Tudo</button>
+                <button class="gsearch-cat" data-cat="regras" type="button">Regras, Kits &amp; Feitos</button>
+                <button class="gsearch-cat" data-cat="equip" type="button">Equipamentos</button>
+                <button class="gsearch-cat" data-cat="naval" type="button">Naval</button>
+                <button class="gsearch-cat" data-cat="feudos" type="button">Casas &amp; Feudos</button>
+                <button class="gsearch-cat" data-cat="herbario" type="button">Herbário &amp; Cozinha</button>
+                <button class="gsearch-cat" data-cat="npcs" type="button">Grandes Nomes</button>
+                <button class="gsearch-cat" data-cat="bestiario" type="button">Bestiário &amp; Lendários</button>
+                <button class="gsearch-cat" data-cat="cenario" type="button">Cenário &amp; Crônica</button>
+                <button class="gsearch-cat" data-cat="ferramentas" type="button">Utilitários</button>
+            </div>
+            <div id="alenia-gsearch-results" class="gsearch-results"></div>
+            <div class="gsearch-foot">
+                <span><kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> fechar</span>
+                <span id="alenia-gsearch-count">Carregando índice...</span>
+            </div>
+        </div>
+    </div>
+
     <script>
 (function() {
     const SESSION_KEY = 'alenia_gm_unlock_key';
@@ -3538,6 +3903,252 @@ body.navegacao-mode .book-page::before {
         }
 
         await BookReader.init();
+    });
+})();
+
+(function initAleniaGlobalSearch() {
+    const backdrop = document.getElementById('alenia-gsearch-backdrop');
+    const input = document.getElementById('alenia-gsearch-input');
+    const resultsEl = document.getElementById('alenia-gsearch-results');
+    const countEl = document.getElementById('alenia-gsearch-count');
+    const closeBtn = document.getElementById('alenia-gsearch-close');
+    if (!backdrop || !input || !resultsEl) return;
+
+    let activeCat = 'ALL';
+    let selectedIdx = 0;
+    let currentHits = [];
+    let indexReady = false;
+    let loadingPromise = null;
+    let prepared = [];
+
+    function norm(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function escHtml(s) {
+        return (s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function highlightText(text, terms) {
+        const clean = escHtml(text || '');
+        if (!terms.length) return clean;
+        let out = clean;
+        terms.slice(0, 4).forEach(t => {
+            if (t.length < 2) return;
+            const safe = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            try {
+                out = out.replace(new RegExp(`(${safe})`, 'ig'), '<mark>$1</mark>');
+            } catch (_) {}
+        });
+        return out;
+    }
+
+    function ensureIndexLoaded() {
+        if (indexReady) return Promise.resolve();
+        if (window.ALENIA_SEARCH_INDEX && Array.isArray(window.ALENIA_SEARCH_INDEX)) {
+            prepared = window.ALENIA_SEARCH_INDEX.map(it => ({
+                ...it,
+                _nt: norm(it.t),
+                _nc: norm(it.c),
+                _nb: norm(it.b),
+                _ns: norm((it.s || '') + ' ' + (it.kw || '')),
+            }));
+            indexReady = true;
+            return Promise.resolve();
+        }
+        if (loadingPromise) return loadingPromise;
+        loadingPromise = new Promise((resolve, reject) => {
+            const sc = document.createElement('script');
+            sc.src = 'assets/search_index.js';
+            sc.async = true;
+            sc.onload = () => {
+                prepared = (window.ALENIA_SEARCH_INDEX || []).map(it => ({
+                    ...it,
+                    _nt: norm(it.t),
+                    _nc: norm(it.c),
+                    _nb: norm(it.b),
+                    _ns: norm((it.s || '') + ' ' + (it.kw || '')),
+                }));
+                indexReady = true;
+                resolve();
+            };
+            sc.onerror = () => reject(new Error('Falha ao carregar assets/search_index.js'));
+            document.head.appendChild(sc);
+        });
+        return loadingPromise;
+    }
+
+    function runQuery() {
+        if (!indexReady) return;
+        const rawQ = input.value.trim();
+        const nq = norm(rawQ);
+        const terms = nq.split(/\s+/).filter(Boolean);
+        const rawTerms = rawQ.split(/\s+/).filter(Boolean);
+
+        const pool = activeCat === 'ALL' ? prepared : prepared.filter(it => it.cat === activeCat);
+        let scored = [];
+
+        if (!terms.length) {
+            // Curated starter shortcuts when query is empty
+            scored = pool.slice(0, 28).map((it, idx) => ({ it, score: 100 - idx }));
+        } else {
+            for (let i = 0; i < pool.length; i++) {
+                const it = pool[i];
+                let ok = true;
+                let sc = 0;
+                for (let t of terms) {
+                    const inCode = it._nc === t ? 3 : (it._nc && it._nc.startsWith(t) ? 2 : 0);
+                    const inTitle = it._nt.includes(t);
+                    const inBody = it._ns.includes(t) || it._nb.includes(t);
+                    if (!inCode && !inTitle && !inBody) {
+                        ok = false;
+                        break;
+                    }
+                    if (inCode === 3) sc += 180;
+                    else if (inCode === 2) sc += 95;
+                    if (inTitle) {
+                        sc += it._nt.startsWith(t) ? 75 : 45;
+                    }
+                    if (inBody) sc += 14;
+                }
+                if (ok) {
+                    if (it._nt.includes(nq)) sc += 35;
+                    scored.push({ it, score: sc });
+                }
+            }
+            scored.sort((a, b) => b.score - a.score);
+        }
+
+        const totalMatched = terms.length ? scored.length : pool.length;
+        currentHits = scored.slice(0, 40).map(x => x.it);
+        selectedIdx = 0;
+
+        if (countEl) {
+            countEl.textContent = terms.length
+                ? `${totalMatched} resultado${totalMatched === 1 ? '' : 's'} de ${prepared.length} verbetes`
+                : `${pool.length} verbetes indexados nos 18 Tomos`;
+        }
+
+        if (!currentHits.length) {
+            resultsEl.innerHTML = '<div class="gsearch-empty">Nenhum verbete encontrado. Tente outro termo (ex.: <strong>Escória</strong>, <strong>Arpão</strong>, <strong>Lavroga</strong>, <strong>Golpe Devastador</strong>, <strong>H17</strong>, <strong>E05</strong>).</div>';
+            return;
+        }
+
+        resultsEl.innerHTML = currentHits.map((it, idx) => {
+            const codeBadge = it.c ? `<span class="gsearch-code-pill">${escHtml(it.c)}</span>` : '';
+            const cleanTitle = it.c ? it.t.replace(new RegExp('^' + it.c + '\\s*[—–-]\\s*'), '') : it.t;
+            return `<a class="gsearch-item${idx === 0 ? ' selected' : ''}" href="${escHtml(it.u)}" data-idx="${idx}">
+                <div class="gsearch-item-top">
+                    <span class="gsearch-item-title">${codeBadge}${highlightText(cleanTitle, rawTerms)}</span>
+                    <span class="gsearch-item-book">${escHtml(it.b)}</span>
+                </div>
+                ${it.s ? `<p class="gsearch-item-snip">${highlightText(it.s, rawTerms)}</p>` : ''}
+            </a>`;
+        }).join('');
+    }
+
+    function updateSelection(newIdx) {
+        if (!currentHits.length) return;
+        selectedIdx = (newIdx + currentHits.length) % currentHits.length;
+        const items = resultsEl.querySelectorAll('.gsearch-item');
+        items.forEach((el, i) => {
+            const sel = i === selectedIdx;
+            el.classList.toggle('selected', sel);
+            if (sel) el.scrollIntoView({ block: 'nearest' });
+        });
+    }
+
+    function navigateToHit(hit, evt) {
+        if (!hit) return;
+        const curPage = (window.location.pathname.split('/').pop() || 'index.html');
+        const [targetFile, targetHash] = hit.u.split('#');
+        if (targetFile === curPage && targetHash) {
+            if (evt) evt.preventDefault();
+            closeSearch();
+            window.location.hash = '#' + targetHash;
+            return;
+        }
+        closeSearch();
+        if (evt) {
+            // allow native <a> click when clicked directly; otherwise assign href
+            if (evt.type === 'keydown') {
+                evt.preventDefault();
+                window.location.href = hit.u;
+            }
+        } else {
+            window.location.href = hit.u;
+        }
+    }
+
+    function openSearch(prefill) {
+        backdrop.classList.add('open');
+        if (typeof prefill === 'string' && prefill) {
+            input.value = prefill;
+        }
+        setTimeout(() => {
+            input.focus();
+            input.select();
+        }, 20);
+        ensureIndexLoaded().then(() => {
+            runQuery();
+        }).catch(() => {
+            resultsEl.innerHTML = '<div class="gsearch-empty">Não foi possível carregar o índice de busca local.</div>';
+        });
+    }
+
+    function closeSearch() {
+        backdrop.classList.remove('open');
+    }
+
+    window.aleniaOpenSearch = openSearch;
+
+    document.querySelectorAll('.js-open-global-search').forEach(btn => {
+        btn.addEventListener('click', () => openSearch());
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', runQuery);
+
+    backdrop.querySelectorAll('.gsearch-cat').forEach(btn => {
+        btn.addEventListener('click', () => {
+            activeCat = btn.dataset.cat || 'ALL';
+            backdrop.querySelectorAll('.gsearch-cat').forEach(b => b.classList.toggle('active', b === btn));
+            runQuery();
+            input.focus();
+        });
+    });
+
+    resultsEl.addEventListener('click', (e) => {
+        const a = e.target.closest('.gsearch-item');
+        if (!a) return;
+        const idx = parseInt(a.dataset.idx || '0', 10);
+        navigateToHit(currentHits[idx], e);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        const isOpen = backdrop.classList.contains('open');
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (isOpen) closeSearch();
+            else openSearch();
+            return;
+        }
+        if (!isOpen) return;
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            closeSearch();
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            updateSelection(selectedIdx + 1);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            updateSelection(selectedIdx - 1);
+        } else if (e.key === 'Enter' && currentHits[selectedIdx]) {
+            navigateToHit(currentHits[selectedIdx], e);
+        }
     });
 })();
 </script>

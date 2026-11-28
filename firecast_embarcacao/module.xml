@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module sdkVersion="3.7b">
+    <id>br.com.alenia.embarcacao_naval</id>
+    <version>1.0</version>
+    <info lang="pt-BR">
+        <name>Alenia RPG — Ficha de Embarcação &amp; Tripulação Naval (Tomo XIV)</name>
+        <description>Ficha oficial automatizada de Embarcações, Artilharia Sem Pólvora, Tripulação e Combate Naval por Postos de Convés para Alenia RPG (Tomo XIV — Mares, Frotas e Navegação), desenvolvida por Carlos Leandro Santos (Mestre Carlos): seletor das 12 classes navais (E01–E12), estaleiros do Ano 418, 8 melhorias de casco (incluindo Madeira Negra de Kalis e Anteparas de Yõketsu), bateria de engenhos de Stoneforge (M13–M18) com rolagem no chat, 5 Postos de Convés, cálculo automático de Limiar Estrutural (LE) e Avarias Críticas (1d6), folha salarial, provisões de travessia e calculadora da Lei dos Recifes (Partilha de Corso).</description>
+        <author>Carlos Leandro Santos (Mestre Carlos)</author>
+        <site>https://alenia-rpg.onrender.com/14_Mares_Frotas_e_Navegacao.html</site>
+        <contact>Carlos Leandro Santos (Mestre Carlos)</contact>
+    </info>
+</module>
