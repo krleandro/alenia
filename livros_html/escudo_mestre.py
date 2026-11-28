@@ -584,6 +584,7 @@ GM_SCREEN_HTML = """
         <p class="gms-sub">Painel unificado de sessão para Alenia RPG (v2.0): rolador d20 com Múltiplas Ações e Golpe Devastador, rastreador tático de iniciativa, forja onomástica de PNJs, clima/viagem e tabelas oficiais.</p>
     </div>
     <div class="gms-header-actions">
+        <a class="gms-btn primary" href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Escudo_Mestre.rpk">⬇ Baixar Escudo p/ Firecast (v1.0 .rpk)</a>
         <button class="gms-btn teal js-open-global-search" type="button">Buscar nos 18 Tomos (Ctrl+K)</button>
         <button id="gms-export-btn" class="gms-btn" type="button">Exportar Mesa (.json)</button>
         <label class="gms-btn" style="cursor:pointer; margin:0;">

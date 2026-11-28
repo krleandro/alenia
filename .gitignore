@@ -15,9 +15,12 @@ Thumbs.db
 !plugins/Alenia_Token_Studio.rdk
 !plugins/Alenia_Embarcacao_Naval.rpk
 !plugins/Alenia_Embarcacao_Naval.rdk
+!plugins/Alenia_Escudo_Mestre.rpk
+!plugins/Alenia_Escudo_Mestre.rdk
 *.pdf
 mapas/*.png
 mapas/regionais/*.png
 firecast_alenia_ficha/output/
 firecast_casa_nobre/output/
 firecast_embarcacao/output/
+firecast_escudo_mestre/output/

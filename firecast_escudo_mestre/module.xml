@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module sdkVersion="3.7b">
+    <id>br.com.alenia.escudo_mestre</id>
+    <version>1.0</version>
+    <info lang="pt-BR">
+        <name>Alenia RPG — Escudo do Mestre &amp; Controle de Sessão</name>
+        <description>Escudo do Mestre oficial em formato de ficha interativa para o RRPG Firecast (SDK 3.7b), desenvolvido por Carlos Leandro Santos (Mestre Carlos): controle completo da sessão com chave de Rolagem Pública/Oculta, mesa d20 com Múltiplas Ações e Golpe Devastador, megafone narrativo, rastreador tático de 8 combatentes com ataque/dano no chat e 18 modelos prontos do Bestiário/Lendários, Forja Onomástica de PNJs (apresentação sem spoilers no chat), gerador de clima/encontros/intrigas (418 EF), 4 relógios de campanha, calculadora de XP nos 5 pilares e 6 tabelas de regras com envio rápido ao chat.</description>
+        <author>Carlos Leandro Santos (Mestre Carlos)</author>
+        <site>https://alenia-rpg.onrender.com/escudo_mestre.html</site>
+        <contact>Carlos Leandro Santos (Mestre Carlos)</contact>
+    </info>
+</module>
