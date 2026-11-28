@@ -10,7 +10,7 @@
 
 Este volume reúne **100 acontecimentos e processos históricos**, seguidos de um atlas de fundações, um registro de nomes de águas, relações entre passado e presente e um caderno reservado ao mestre. A história abrange natureza, povoamento, navegação, trabalho, religião, instituições, guerras, comércio, doenças e conhecimento.
 
-**Estatuto editorial:** as datas identificadas como **Marco estabelecido** vêm dos livros existentes. As demais datas, personagens históricos, nomes de afluentes e episódios são **propostas novas deste volume**. Uma entrada pode reunir um marco estabelecido e detalhes novos; nesse caso, o texto distingue ambos. Os documentos anteriores não foram alterados por esta expansão.
+**Estatuto editorial:** as datas identificadas como **Marco estabelecido** vêm dos volumes fundamentais do cenário (**Tomos I a X**), articuladas aqui com a arquitetura naval, feudal, biográfica e naturalista consolidada nos **Tomos XII a XVIII**. As demais datas, afluentes e episódios intermediários são **propostas históricas deste volume**. Uma entrada pode reunir um marco estabelecido e desdobramentos propostos; nesse caso, o texto distingue ambos.
 
 ## Como ler esta história
 
@@ -65,7 +65,7 @@ Mudanças lentas de relevo, erosão e nível do mar estabelecem os canais e baix
 
 Geleiras recuam em parte das terras hoje habitáveis. Torrentes transportam pedras, escavam vales e deixam depressões onde a água se acumula. O extremo norte permanece severo; o degelo não torna Incognito uma extensão hospitaleira de Aurora.
 
-**Herança em 418:** rochas riscadas, blocos isolados e lagos de montanha sustentam teorias rivais em Sellene. Guias conhecem as encostas instáveis sem precisar compartilhar essas teorias. Passagens que parecem estradas naturais devem sua forma ao gelo, mas sua segurança depende de manutenção humana.
+**Herança em 418:** rochas riscadas, blocos isolados e lagos de montanha sustentam teorias rivais em Sellene — assim como a sobrevivência isolada, em vales minerais e gargantas remotas, dos últimos exemplares gigantes da megafauna antiga (**Tomo XVIII**, como o *Cervo-de-Escória* **X01**, o *Velho Kragh* **X02**, o *Cão-Rei* **X05** e a *Águia-Quebra-Ossos* **X06**). Passagens que parecem estradas naturais devem sua forma ao gelo, mas sua segurança depende de manutenção humana.
 
 ### T004 — Cerca de 8000–5000 AF: o rio procura o estuário
 
@@ -105,7 +105,7 @@ Recifes, barras de areia e sedimentos formam enseadas protegidas, lagoas e canai
 
 Monumentos, alicerces e estruturas anteriores aos calendários conhecidos sobrevivem sob ocupações posteriores. Não há motivo para atribuir todas as ruínas de Alenia a um único povo ou a um único desastre. Semelhança de material pode indicar comércio, imitação ou coincidência técnica.
 
-**Herança em 418:** cada escavação oferece peças incompletas. A cronologia pública registra apenas a antiguidade incerta dos vestígios; a relação entre algumas estruturas, o adamante e o norte fica no caderno do mestre. As civilizações vivas do cenário continuam exclusivamente humanas.
+**Herança em 418:** cada escavação oferece peças incompletas — e cisternas alagadas sob sítios como Vetarx e Ferraur abrigam fauna cega adaptada à escuridão secular, como a *Salamandra-de-Furna* (**X11**). A cronologia pública registra apenas a antiguidade incerta dos vestígios; a relação entre algumas estruturas, o adamante e o norte fica no caderno do mestre. As civilizações vivas do cenário continuam exclusivamente humanas.
 
 ## II — Os caminhos anteriores à Coroa
 
@@ -149,7 +149,7 @@ Comunidades elevam depósitos, passarelas e abrigos para proteger alimentos de c
 
 Marinheiros registram em tábuas e cordões combinações de vento, fases lunares e altura da água. Não inventam a observação do mar: organizam conhecimentos acumulados por pescadores e mergulhadores. Cópias permitem que certas rotas sejam repetidas por tripulações diferentes.
 
-**Herança em 418:** corporações de práticos reivindicam antigas linhagens de conhecimento. Algumas guardam registros familiares; outras fabricam genealogias profissionais. A disputa entre Alineus e Baldbella terá raízes nessa pergunta: quem mantém uma passagem tem o direito de cobrar por ela?
+**Herança em 418:** corporações de práticos reivindicam antigas linhagens de conhecimento e preservam tabus náuticos ancestrais — acima de todos a proibição absoluta de ferir a *Manta-Fantasma* (**X10**), venerada desde esses primeiros cadernos como guia viva entre recifes, ao lado de avisos seculares sobre o *Encouraçado do Recife* (**X09**). A disputa entre Alineus (**L09**) e Baldbella (**L10**) terá raízes nessa pergunta: quem mantém uma passagem tem o direito de cobrar por ela?
 
 ### T014 — Cerca de 330 AF: OX, o encontro dos currais
 
@@ -181,7 +181,7 @@ Um centro antigo de entreposto, hoje chamado Qadim-Shahr, perde gradualmente sua
 
 Um conjunto de embarcações orientais alcança a costa e negocia permanência com comunidades locais. Os recém-chegados trazem técnicas, vocabulário, cerimônias e tradições marciais; também dependem de alimento, materiais e conhecimento regional para sobreviver. O enclave de Yõketsu nasce de adaptação e alianças.
 
-**Herança em 418:** a origem marítima ancestral é conhecida, mas os detalhes da terra de partida são fragmentários ou protegidos. Situar a chegada aproximadamente 567 anos antes do presente respeita a referência do Acervo a mais de cinco séculos. O motivo oculto da migração não entra na história pública.
+**Herança em 418:** a carpintaria naval de encaixes sem cravos e anteparas estanques dos *Corta-Vagas* (**E06**, **Tomo XIV**) descende diretamente dessa travessia. Séculos mais tarde, o *Foral das Garças* integrará o território diretamente à Coroa como o **Feudo de Yõketsu** (**L05**, governado pela Casa Tsurumaru e respondendo sem intermediários a **Altavanne L01**), cuja fronteira sul choca-se hoje com **Vaarsa** (**L04**) pelo controle de **Voernock** (**Z01**). Situar a chegada cerca de 567 anos antes do presente respeita a referência do Acervo a mais de cinco séculos.
 
 ### T018 — Cerca de 130 AF: a cheia que abriu dois caminhos
 
@@ -197,7 +197,7 @@ Uma cheia excepcional amplia um canal do estuário e reduz a utilidade de outro.
 
 Oficinas locais ampliam a extração de pedra para muros, cais e moinhos. Em Lavroga, a pedreira favorece um povoado de trabalhadores e condutores; em Pedramar, oficinas perto de afloramentos aproveitam água e desníveis. Redes distintas trocam técnicas sem constituir ainda um Estado unificado.
 
-**Herança em 418:** sinais de pedreiro atravessam fronteiras políticas e podem aparecer em edifícios de épocas diferentes. As marcas servem à investigação de equipes e oficinas, mas não identificam com certeza um único indivíduo.
+**Herança em 418:** sinais de pedreiro atravessam fronteiras políticas e aparecem em obras de épocas diferentes. Quando a Coroa organizou os grandes celeiros do vale, a antiga Lavroga acabou juridicamente subordinada como castelania vassala do **Feudo de Dahrma** (**L03**, Casa Montavalle) — origem direta do ressentimento fiscal de seus canteiros quanto às taxas sobre mós de moinho e cantaria aparelhada (**Z02**, **Tomo XVII**).
 
 ### T020 — Cerca de 60 AF: o nome dourado do rio
 
@@ -233,7 +233,7 @@ Abrigos de prospecção, fornos e depósitos recebem administração permanente,
 
 A Coroa manda registrar campos e capacidade de armazenagem para garantir alimento à capital e às minas. A contagem facilita algumas obras de irrigação, mas converte obrigações locais negociadas em tributos escritos. Povoados sem representantes reconhecidos aparecem como terras “sem senhor”.
 
-**Herança em 418:** comunidades guardam cópias incompatíveis dos primeiros limites. Um documento pode provar que certa obrigação nasceu como contribuição temporária, embora famílias nobres a cobrem há gerações como direito permanente.
+**Herança em 418:** comunidades guardam cópias incompatíveis dos primeiros limites. É também dessa integração entre trigo e moagem que nasce a dependência administrativa de **Lavroga** perante o **Feudo de Dahrma** (**L03**): quem controla as mós da garganta sudoeste controla a farinha que abastece **Altavanne** (**L01**), alimentando o litígio interno hoje vivo em **Z02**.
 
 ### T024 — Ano 14: o fechamento das galerias fundas
 
@@ -249,7 +249,7 @@ Registros de trabalho assinalam o fechamento de um conjunto de escavações e a 
 
 Uma travessia de barcos e estruturas de madeira é reorganizada como passagem permanente com manutenção, vigias e cobrança regular. O nome **Pontáuria**, formado pelas raízes já registradas no atlas, se consolida. A ponte de pedra atual resulta de fases posteriores, não de uma obra intacta desde 19.
 
-**Herança em 418:** quem deve pagar a travessia, quem tem isenção e quem financia reparos tornam-se disputas recorrentes. A tradição jurídica local cresce da necessidade de arbitrar passagem, carga danificada, cheias e responsabilidade por acidentes.
+**Herança em 418:** por sua importância vital para a capital, **Pontáuria** permanece vinculada como castelania vassala direta do **Domínio Régio de Altavanne** (**L01**, confiada à Casa de Pontáuria de **N018** e **N020**). Quem paga a travessia, quem tem isenção e quem financia reparos formam a base da tradição jurídica prebostal.
 
 ### T026 — Ano 26: o foral dos cais de Merlinport
 
@@ -313,7 +313,7 @@ Altavanne concede direitos de corte e prospecção em territórios apresentados 
 
 Neve persistente fecha passagens e o degelo danifica pontes. Casas ricas compram estoques, enquanto aldeias afastadas trocam ferramentas por alimento. Redes de hospitalidade religiosa ganham prestígio ao distribuir grão e acolher viajantes.
 
-**Herança em 418:** comunidades atribuem a esse inverno a expansão de celeiros e abrigos que mais tarde se vinculam à Lareira e ao Pão. Isso não fixa a fundação inteira da ordem numa data única, mas dá origem social a algumas de suas instituições.
+**Herança em 418:** comunidades atribuem a esse inverno a expansão de celeiros e abrigos ligados à *Semeadora* e à *Anfitriã*, consolidando na cultura auroriana o princípio de que a **Fé Verdadeira** (**V01–V05**, **Tomo XVI**) jamais se prova por prodígios explosivos, mas pela sustentação concreta de votos, asilo e partilha sob risco real.
 
 ### T034 — Ano 91: a fortificação de Altrax
 
@@ -345,7 +345,9 @@ Intermediários estabelecem dias de troca em terreno aceito pelos lados em confl
 
 O tratado encerra as guerras florestais e reconhece a autonomia da Cidade Suspensa. A Coroa aceita limites à sua autoridade; o comércio fornece uma alternativa à ocupação. As tradições do Círculo das Raízes passam a ter proteção reconhecida dentro desse acordo.
 
-**Detalhe proposto:** uma cópia textual e uma memória de limites mantida pelas comunidades coexistem, criando discussões sobre traduções. **Herança em 418:** defender o tratado é defender uma restrição antiga ao poder real. Promessas posteriores de terras florestais não o anulam automaticamente.
+Uma cópia textual na Chancelaria e uma memória oral de limites mantida pelas comunidades coexistem, criando discussões permanentes sobre traduções e marcos de vertente.
+
+**Herança em 418:** na arquitetura constitucional de Aurora (**Tomo XVII**), o Tratado e o Foral de Vergod conferem às **Cidades Suspensas e Vergod** (**L08**, representadas pela Senhora-Guardiã **Aerwen ferch Taldor N024**) o estatuto de **sétimo grande feudo de Aurora**, respondendo diretamente a **Altavanne** (**L01**). Essa fórmula impede que senhores vizinhos declarem a mata “terra sem dono” e sustenta hoje a contestação silvana contra **Aeraneas** (**L07**) pelos **Montes Ferraur** (**Z03**).
 
 ## IV — A idade dos pactos e dos portos
 
@@ -373,7 +375,7 @@ Depois de uma série de perdas, uma carta comercial populariza a expressão **Ma
 
 Oficinas de pedra, metal e mecanismos se unem numa administração urbana capaz de manter canais de força, depósitos e contratos. Stoneforge consolida seu nome de cidade de ofício; o assentamento e a extração local são mais antigos.
 
-**Herança em 418:** mestres defendem que conhecimento prático merece financiamento semelhante ao dos eruditos. A tensão com Sellene terá uma história anterior à Academia: medir, construir e reparar já eram formas de investigação antes de receberem reconhecimento institucional.
+**Herança em 418:** num mundo sem pólvora, é das oficinas de **Stoneforge** (**L11**) que saem as balistas pesadas de torção (**M15**), os escorpiões giratórios (**M13**) e os lança-arpões navais de catraca (**M14**, **Tomo XIV**) — projetados em parte após relatos de embarcações atacadas à noite nas águas frias pela *Imperatriz Vermelha* (**X08**). A tensão com Sellene (**L13**) nasce dessa precedência prática.
 
 ### T041 — Ano 147: o farol de Claramar
 
@@ -405,7 +407,7 @@ Pescadores e transportadores de mercadorias do sul estabelecem depósitos perman
 
 Representantes de núcleos urbanos aceitam um intermediário confirmado por Altavanne para negociar circulação, sal e fornecimento de metal. Esse acordo é um antecedente da Regência das Dunas. Tribos que não participaram não se consideram sujeitas a ele.
 
-**Herança em 418:** a proposta explica como já podia haver um regente de Gaddra na coroação de 356, antes da consolidação econômica de 380. Os poços de Naasar ampliarão e reorganizarão um poder anterior; não criarão retrospectivamente toda relação política com Aurora.
+**Herança em 418:** estabelece-se a matriz da **dupla cadeia de vassalagem** em Gaddra (**Tomo XVII**): os senhores dos feudos internos — **OX** (**L15**), **Qal-Zahar** (**L16**) e **Vargheim** (**L17**) — respondem ao **Regente das Dunas** em **Naasar** (**L14**, hoje **Qasir Zaharid N022**), que por sua vez responde diretamente a **Altavanne** (**L01**), enquanto clãs livres do deserto profundo seguem fora do pacto.
 
 ### T045 — Ano 180: o Conselho das Medidas de Pedra
 
@@ -437,7 +439,9 @@ Tempestades e assoreamento pioram o acesso a um ancoradouro antigo. Obras mantê
 
 A Liga Talassocrática de Corallis e a Academia de Sellene são formalmente fundadas. A cooperação liga grandes cidades, saberes de navegação, ofícios, arquivos e interesses mercantis. O comércio com Merlinport se expande. A instituição acadêmica recebe conhecimentos que já circulavam havia séculos.
 
-**Detalhe proposto:** o ato de fundação resulta de patronos e corpos de ofício, sem atribuir neste volume um fundador individual não confirmado pelos outros livros. **Herança em 418:** disputas sobre financiamento nascem do pacto original entre utilidade comercial, prestígio e investigação.
+O ato de fundação resulta de patronos mercantis e corpos de ofício, articulando autonomia municipal com o reconhecimento da suserania imperial.
+
+**Herança em 418:** sob o pacto regencial da Liga (**Tomo XVII**), os feudos patrícios de **Baldbella** (**L10**), **Stoneforge** (**L11**), **Biemont e Portocala** (**L12**) e o claustro de **Sellene** (**L13**) respondem ao **Arconte-Regente** sediado em **Alineus** (**L09**, **Corardo della Rocca N021**), que responde a **Altavanne** (**L01**) — arranjo que permite às cidades insatisfeitas ameaçar apelar diretamente à Coroa.
 
 ### T049 — Ano 207: o observatório no alto
 
@@ -473,7 +477,7 @@ Um concílio condena um texto atribuído a Frei Lucian de Silvaria. A versão p�
 
 Chuvas e obstrução de canais elevam água em áreas já pantanosas. Novas poças persistem após o recuo da cheia. Famílias transferem casas e começam a relacionar certos locais de pernoite a crises de febre, embora muitas ainda culpem a névoa.
 
-**Herança em 418:** o Pântano de Voernock é anterior ao episódio, mas sua configuração humana muda. Guias preservam listas de terrenos adequados a acampamento. A memória de uma inundação útil ao campo pode coexistir com a de uma tragédia sanitária.
+**Herança em 418:** situado exatamente entre a encosta militar de **Vaarsa** (**L04**) e a baixada costeira de **Yõketsu** (**L05**), o **Pântano de Voernock** (**Z01**) guarda turfeiras, pesca, a febrífuga *Casca-amarga* (**H17**) e, nas raízes submersas de seu coração alagado, a lendária *Serpente-de-Âmbar* (**X12**). Mudanças de canal somadas a forais régios incompatíveis transformaram Voernock na mais tensa disputa de divisa do leste de Aurora.
 
 ### T053 — Ano 232: o vão de pedra de Pontáuria
 
@@ -505,7 +509,7 @@ Tripulações organizam sinais de abrigo e redes de informação entre enseadas.
 
 Viagens repetidas ampliam as cartas ao norte. Cinza vulcânica, areia escura e relatos de nevoeiro ajudam a consolidar **Mar das Cinzas** como nome de uma região marítima. Syleth e Lystra recebem registros de ancoragem mais confiáveis; não são descobertas pela primeira vez pelos cartógrafos.
 
-**Herança em 418:** mapas distinguem águas visitadas com regularidade de costas apenas vistas ao longe. O nome **Incognito** será usado como indicação de desconhecimento, e não como tradução comprovada do nome dado pelos antigos habitantes.
+**Herança em 418:** estaleiros setentrionais desenvolvem as *Baleeiras Quebra-Gelo* (**E07**, **Tomo XIV**) para enfrentar essas correntes, onde três gerações de arpoadores deixaram pontas de ferro cravadas na fronte do *Velho Quilha-Branca* (**X07**). Mapas distinguem águas visitadas com regularidade de costas apenas avistadas ao longe, mantendo **Incognito** como designação de desconhecimento.
 
 ### T057 — Ano 266: as cartas que viajam sem prata
 
@@ -513,7 +517,7 @@ Viagens repetidas ampliam as cartas ao norte. Cinza vulcânica, areia escura e r
 
 Casas mercantis ampliam acordos que permitem receber valores em outra cidade mediante documento reconhecido. Selos, testemunhas e correspondência entre agentes importam tanto quanto cofres. Fraudes e falências acompanham a inovação.
 
-**Herança em 418:** antecedentes das letras de crédito reduzem transporte de moeda e fortalecem quem controla redes de confiança. O poder financeiro de Corallis se desenvolve sem exigir bancos modernos, transferências instantâneas ou autoridade política uniforme em cada porto.
+**Herança em 418:** nascem aqui as **Letras em Cera Azul** (`5%` de taxa, consolidadas pela **Casa Falcenzo N086** em **Biemont L12**) e os contratos de *Letra de Quilha* que financiam embarcações (**Tomo XIV**) e hipotecas senhoriais (**Tomos XV e XVI**), exigindo **Status S02+** ou fiador patrício reconhecido.
 
 ### T058 — Ano 274: a extinção de uma antiga Casa nobre
 
@@ -545,7 +549,9 @@ Uma campanha prolongada fracassa em alimentar seus próprios apoiadores. Negocia
 
 Após as guerras internas, o Despotado se consolida e Kalgard organiza rotas cifradas. A soberania nominal da Coroa de Aurora convive com forte autonomia local. Consolidação não significa eliminar todos os clãs, contrabandistas e povos da floresta.
 
-**Detalhe proposto:** cartas de confirmação preservam concessões a aliados e deixam obrigações diferentes entre cidades. **Herança em 418:** Ulscold, von Kragstad e Hrafngard dependem de um equilíbrio institucional que não desaparece por vontade isolada do déspota.
+Cartas de confirmação preservam concessões a praças aliadas, formalizando o modelo regencial kalita perante o continente e consolidando também o sistema discreto das **Talhas Cifradas** (`8%` de taxa, acessíveis via **Dobalbek L21** e redes de **Submundo U03**).
+
+**Herança em 418:** os feudos de **Kragstad** (**L19**, **N083**), **Drakenhall** (**L20**, **N082**), **Dobalbek** (**L21**, **N084**) e **Fugong & Kalima** (**L22**) respondem ao **Déspota-Regente** na **Cidadela de Kalgard** (**L18**, **Grimrik Ulscold N023**), que responde a **Altavanne** (**L01**) mediante remessa pontual de madeira negra naval (**E11**).
 
 ### T062 — Ano 300: o Posto Frio e a Vigia de Syleth
 
@@ -585,7 +591,7 @@ Doenças em alojamentos e navios levam cuidadores a insistir em troca de roupa, 
 
 Uma estação de naufrágios amplia um conjunto de cascos já encalhados. Salvadores, mergulhadores e comerciantes montam plataformas e depósitos duradouros. Famílias passam a viver do que retiram dos destroços, e acordos próprios regulam passagem e posse de achados.
 
-**Herança em 418:** O Ferro Velho não surge de um único naufrágio nem reconhece automaticamente a jurisdição de todos os armadores. Disputas de salvamento carregam duas perguntas: quem perdeu o navio e quem arriscou a vida para recuperar sua carga?
+**Herança em 418:** sob liderança de figuras como **Fioresca Coral** (**N026**), *O Ferro Velho* reforma cascos por `-25%` e apoia-se na **Lei dos Recifes** (**Tomo XIV**), que garante ao salvador **`50%` do valor** de qualquer carga recuperada sem vigia vivo a bordo (além do sistema do *Quinto do Porto* nas Cartas de Corso) — combustível jurídico direto da crise marítima em **Z06**.
 
 ### T067 — Ano 330: as histórias de Eldgard e da Água-Velada
 
@@ -601,7 +607,7 @@ Uma carta reúne testemunhos sobre as Ruínas de Eldgard e registra **Água-Vela
 
 Casas de acolhimento registram que pessoas com placas claras na pele convivem durante anos com cuidadores sem lhes transmitir o mesmo mal. A observação não explica a causa da Cinza da Pele, mas enfraquece justificativas para expulsão automática.
 
-**Herança em 418:** a Brasa Velada pode apoiar sua defesa dos doentes em história de cuidado, enquanto pregadores radicais selecionam outros testemunhos. A resistência ao estigma não é consenso moderno transplantado: nasce de experiência, dever religioso e conflito dentro das instituições do mundo.
+**Herança em 418:** irmãos como **Severin da Brasa Velada** (**N039**) sustentam nessa memória suas provações de **Fé Verdadeira** (**V01–V05**, **Tomo XVI**), contrapondo o cuidado concreto dos leprosários às exigências punitivas dos inquisidores da Chama Branca.
 
 ### T069 — Ano 343: o imposto que antecedeu as cinzas
 
@@ -609,7 +615,7 @@ Casas de acolhimento registram que pessoas com placas claras na pele convivem du
 
 Despesas militares, obras e ostentação pressionam arrecadação. Agentes do ramo antigo dos Valerion ampliam cobranças e compram apoio por isenções. O ressentimento rural antecede a chegada do dragão, embora a catástrofe futura o transforme em rejeição aberta.
 
-**Herança em 418:** Aemilius IV não perde legitimidade apenas porque uma criatura aparece. Sua reação à calamidade se soma a relações já desgastadas. Isso dá profundidade à mudança de 356 e impede que toda a história política dependa de uma única fera.
+**Herança em 418:** para levantar prata rápida no Padrão Prata, a chancelaria de **Aemilius IV** (**N005**) vendeu isenções e cartas de divisa mal medidas nas bordas de **Voernock** (**Z01**) e **Ferraur** (**Z03**) — deixando a primeira camada de **forais régios sobrepostos** que senhores rivais ainda exibem com selos verdadeiros nos tribunais de `418 EF`.
 
 ## VI — Os Anos do Eclipse
 
@@ -669,7 +675,7 @@ Darian d'Altrax e seus guias comparam pousos, caminhos e intervalos de alimenta�
 
 Severor reúne sobreviventes e dissidentes. Darian contribui com rastreamento; Vespera Scutauria, com correntes, arpões e abastecimento; Orlan Ferraris forja Fende-Bruma; Octavian Leonastis leva sessenta infantes e morre protegendo a retirada; Corvus Montavalle fornece grãos e cavalos. A campanha exige meses de preparação.
 
-**Herança em 418:** Severor desfere de fato o golpe mortal. A cooperação não diminui sua coragem, e sua coragem não apaga os demais. A cronologia posiciona o combate antes da coroação no solstício, preservando a sequência já estabelecida.
+**Herança em 418:** as pesadas lanças-arpão com guia de corrente (**M03**) e catracas de contenção (**M14**, **Tomo XIV**) consagradas por **Vespera Scutauria** (**N009**) tornam-se referência militar nos rios e mares. **Severor I** (**N001**) desfere de fato o golpe mortal antes do solstício, mas cada Casa participante cobrará sua parte na memória e nos forais do novo reinado.
 
 ### T077 — Ano 356, Solstício do Dia Claro: a coroa da haste partida
 
@@ -677,7 +683,7 @@ Severor reúne sobreviventes e dissidentes. Darian contribui com rastreamento; V
 
 Aemilius IV abdica diante da perda de apoio; Severor I é coroado sem massacre nas ruas da capital. Regentes de Corallis, Gaddra e Kalis renovam juramentos. A haste partida de Fende-Bruma e o crânio da Sombra tornam-se símbolos materiais da nova legitimidade.
 
-**Herança em 418:** o ramo antigo da Casa Valerion é substituído por outro ramo da mesma casa, não por uma família inteiramente nova. A faixa negra conserva memória dos mortos. O destino monástico de Aemilius IV não exige inventar aqui uma data de morte que os livros ainda não fixam.
+**Herança em 418:** consolida-se na coroação o pacto imperial de dois escalões (**Tomo XVII**): os **7 Grandes Feudos de Aurora** (**L02–L08**) prestam homenagem direta a **Altavanne** (**L01**), enquanto nos outros três reinos os feudos regionais (**L09–L22**) respondem ao seu **Regente** (*Corallis, Gaddra e Kalis*), e cada Regente responde ao Alto Rei.
 
 ## VII — A Coroa da Faixa Negra
 
@@ -689,7 +695,7 @@ Aemilius IV abdica diante da perda de apoio; Severor I é coroado sem massacre n
 
 Recompensas da caçada são registradas e disputadas. Ferraris recebe o título hereditário ligado ao adamante; os privilégios de Merlinport e a posição dos Scutauria são reforçados. Promessas que invadem direitos protegidos por Vergod não podem ser cumpridas sem provocar outra crise.
 
-**Herança em 418:** gratidão, propriedade e ressentimento se misturam. A concessão a uma casa não resolve o que cada veterano ou trabalhador considera devido. O conteúdo das cartas secretas da caçada continua separado da versão pública.
+**Herança em 418:** este acerto fixa o mapa senhorial auroriano em **sete feudos diretos a Altavanne**: **Merlinport** (**L02**, Scutauria), **Dahrma** (**L03**, Montavalle, confirmada na suserania sobre **Lavroga Z02**), **Vaarsa** (**L04**, Leonastis), **Yõketsu** (**L05**, Tsurumaru sob o *Foral das Garças*), **Altrax** (**L06**, d'Altrax), **Aeraneas** (**L07**, Ferraris) e o **Feudo das Cidades Suspensas** (**L08**, protegido por Vergod). O recuo régio diante das terras prometidas aos d'Altrax e a imprecisão dos limites entre Vaarsa e Yõketsu em **Voernock** (**Z01**) plantam rancores duradouros.
 
 ### T079 — Ano 361: a aldeia que voltou ao campo
 
@@ -713,7 +719,7 @@ Secas pressionam acordos entre fontes, caravanas e povoações. Naasar ainda dep
 
 Uma fase de reparos torna a Torre de Specula mais útil como posto de abrigo, água e observação. Pedras de construções danificadas são reaproveitadas. A torre não nasce necessariamente nesse ano; a cronologia fixa uma reconstrução após o período da Sombra.
 
-**Herança em 418:** marcas de incêndio e peças deslocadas confundem investigadores. Um símbolo antigo na parede pode ter vindo de outro edifício. O espinho-de-Sombra cresce em áreas queimadas, mas sua presença não prova que o dragão tocou aquele ponto exato.
+**Herança em 418:** a reforma de Specula (**F04**) consagra o instrumento jurídico da **Concessão de Ruínas** (**Tomo XV** — reerguer fortificações antigas por `45%` do preço novo e metade do tempo, ou `40%` sob **Altrax L06**, exigindo **Status S02–S03**). Pedras reaproveitadas e *espinho-de-Sombra* confundem investigadores na Estrada da Bruma (**Z04**).
 
 ### T082 — Ano 376: o projeto das brocas e dos poços
 
@@ -737,7 +743,9 @@ A grande obra alcança o aquífero artesiano profundo. O controle das cisternas 
 
 Termina o reinado do Matador da Sombra e começa o de seu filho, Severor II. A geração que participou da caçada envelhece; testemunhos pessoais passam a competir com monumentos, canções e versões patrocinadas por casas nobres.
 
-**Detalhe proposto:** copistas recolhem relatos de veteranos, mas selecionam quais entram nas crônicas oficiais. **Herança em 418:** documentos modestos podem contradizer obras prestigiosas. O reinado de Severor I dura de 356 a 384, sem deslocar sua vitória para uma geração anterior.
+Copistas recolhem relatos de veteranos, mas selecionam quais feitos entram nas crônicas oficiais da corte.
+
+**Herança em 418:** documentos modestos de campanha contradizem genealogias prestigiosas. O reinado de **Severor I** (**N001**) dura de 356 a 384, deixando ao filho **Severor II** (**N002**) a tarefa de transformar pactos de guerra em administração estável.
 
 ### T085 — Ano 389: o reinado das pontes
 
@@ -745,7 +753,7 @@ Termina o reinado do Matador da Sombra e começa o de seu filho, Severor II. A g
 
 Severor II prioriza reconstrução de estradas, pontes e depósitos, coerente com sua caracterização de administrador pacífico. Pontáuria recebe manutenção, caminhos de Dahrma são recuperados e o transporte volta a sustentar mercados mais regulares.
 
-**Herança em 418:** quem chama o rei de fraco percorre obras feitas durante seu governo. A prosperidade resultante é desigual: novas rotas favorecem algumas vilas e deixam antigas estalagens sem movimento. A ausência de grandes campanhas não significa ausência de escolhas difíceis.
+**Herança em 418:** as comissões viárias e hidráulicas de **Severor II** (**N002**) redesenham aterros na borda de **Voernock** (**Z01**) e cotas de pedra entre **Lavroga** e **Dahrma** (**Z02**), produzindo a terceira camada de documentos oficiais que hoje permite a dois senhores rivais reivindicar a mesma ponte com selos régios legítimos.
 
 ### T086 — Ano 394: as terras que o rio levou
 
@@ -789,7 +797,7 @@ Cuidadores e famílias organizam registros de tosse, afastamento e morte entre t
 
 Um acordo temporário organiza parte das taxas de pilotagem e salvamento. Cada cidade guarda sua própria interpretação sobre áreas, embarcações e destroços abrangidos. O Ferro Velho e tripulações independentes não aceitam todas as cláusulas.
 
-**Herança em 418:** esta proposta dá uma data recente à trégua cuja quebra o cenário já estabelece. O conflito atual não exige ódio ancestral inevitável: interesses antes conciliados tornam-se incompatíveis diante de perdas, novas receitas e acusações de fraude.
+**Herança em 418:** a trégua expõe a tensão da dupla camada regencial em Corallis (**Z06**): o Síndico de **Baldbella** (**L10**) acusa **Alineus** (**L09**) de usar o cargo de **Arconte-Regente** (**Corardo della Rocca N021**) em benefício próprio e ameaça peticionar diretamente a **Altavanne** (**L01**).
 
 ### T091 — Ano 411: o censo dos depósitos kalitas
 
@@ -797,7 +805,7 @@ Um acordo temporário organiza parte das taxas de pilotagem e salvamento. Cada c
 
 Agentes registram estoques de madeira, vidro, tinta e embarcações. Comerciantes de Fugong e Dobalbek resistem à fiscalização e ao custo de serviços compulsórios. Algumas informações são omitidas; outras seguem por canais cifrados.
 
-**Herança em 418:** a oposição mercantil tem causas próprias, sem precisar ser explicada por conspirações ocultas. Registros sigilosos desse mesmo ano permanecem no caderno reservado ao mestre.
+**Herança em 418:** alimenta o atrito silencioso da frente **Z08** entre a **Cidadela de Kalgard** (**L18**, **Grimrik Ulscold N023**) e os feudos mercantis do sul kalita — **Dobalbek** (**L21**, **Freydis Drakenvorn N084**) e **Fugong & Kalima** (**L22**). Registros sigilosos desse mesmo ano permanecem no caderno reservado ao mestre.
 
 ### T092 — Ano 413: a sangria represada de Altrax
 
@@ -813,7 +821,7 @@ Uma intervenção destinada a drenar ou organizar caminhos deixa água parada em
 
 Intermediários reúnem cartas antigas para justificar novas pesquisas de adamante. Algumas concessões antecedem Vergod; outras reproduzem promessas cuja validade é discutida. Guias encontram marcas de corte e acampamentos recentes fora das áreas permitidas.
 
-**Herança em 418:** o desaparecimento do emissário silvano terá antecedentes verificáveis. A investigação pode seguir contratos, pagamentos, ferramentas e testemunhos, em vez de depender de uma confissão conveniente do responsável.
+**Herança em 418:** abre-se o litígio direto dos **Montes Ferraur** (**Z03**): pressionado pela queda de rendimento das galerias fundas, o **Feudo de Aeraneas** (**L07**, **Aurelian Ferraris N015**) expande carvoarias e prospecções rasas sobre vertentes que alimentam as nascentes do **Feudo das Cidades Suspensas** (**L08**, **Aerwen N024**).
 
 ### T094 — Ano 416: as caixas de raízes vivas
 
@@ -845,7 +853,7 @@ Um desabamento mata quarenta mineradores. Sobreviventes paralisam a extração, 
 
 Severor III entra em crise grave sem herdeiro indiscutível. Valora Valerion e Lucian Leonastis disputam caminhos para a regência e o futuro da Coroa. Casas menores negociam apoio; comerciantes temem impostos de guerra e interrupção das rotas.
 
-**Herança em 418:** a doença manifesta a fragilidade de uma ordem sustentada por acordos antigos. Sua causa definitiva permanece escolha do mestre. A cronologia não transforma uma hipótese de conspiração em verdade obrigatória nem decide antecipadamente quem governará.
+**Herança em 418:** a ameaça de um **Grande Concílio** (**Z05**) transforma cada um dos **7 Feudos de Aurora** (**L02–L08**) e os **3 Regentes** num voto decisivo: enquanto **Lucian Leonastis** (**N006**, **Vaarsa L04**) pressiona as divisas de **Voernock** (**Z01**) contra **Yõketsu** (**L05**) e corteja descontentes em **Lavroga** (**Z02**), **Valora Valerion** (**N004**) busca segurar **Merlinport** (**L02**), **Dahrma** (**L03**), **Altrax** (**L06**), **Aeraneas** (**L07**) e **Cidades Suspensas** (**L08**).
 
 ### T098 — Ano 418: a trégua dos recifes se desfaz
 
@@ -861,7 +869,7 @@ Alineus e Baldbella contestam cobrança por pilotagem e salvamento. Armadores in
 
 Cadwyn ap Merion, emissário da Cidade Suspensa, abandona a rota habitual para reunir provas de prospecção ilegal e desaparece nos Pântanos Nebulosos. O Conselho das Copas precisa decidir quanto esperar e em quem confiar.
 
-**Herança em 418:** um indivíduo liga documentos antigos, fronteiras, água e interesses atuais. O fechamento de Vergod e ataques a caravanas continuam consequências possíveis da inação, não resultados já escritos. O destino de Cadwyn deve permanecer disponível à campanha.
+**Herança em 418:** **Cadwyn** (**N025**) conecta num só fio a disputa de **Ferraur** (**Z03**, entre **Aeraneas L07** e **Cidades Suspensas L08**) e a jurisdição pantanosa de **Altrax** (**L06**, **Z04**). O fechamento de Vergod e ataques a caravanas continuam consequências possíveis da inação, mantendo o destino do emissário aberto à campanha.
 
 ### T100 — Ano 418, presente de campanha: sal, mortos e livros abertos
 
@@ -877,20 +885,21 @@ O assassinato de um Árbitro do Sangue em Naasar ameaça a Rota do Sal. Um navio
 
 | Lugar | Camadas de formação | O que se pode encontrar em 418 |
 | :--- | :--- | :--- |
-| Altavanne | Ocupação do vale anterior à Forja; fundação formal como capital no Ano 1. | Fundações sob edifícios reais, documentos do pacto, monumentos de governos rivais. |
-| Aeraneas | Extração anterior; organização urbana proposta em 4; galerias fechadas em 14. | Bairros de ofício, mapas técnicos contraditórios, paredes de fases diferentes. |
-| Dahrma | Agricultura antiga; registro fiscal proposto em 9; perdas de 348–356 e reconstrução. | Leitos abandonados, marcos de campo, direitos de famílias deslocadas. |
-| Merlinport | Ancoradouros pré-Forja; mudança de canal em cerca de 130 AF; foral proposto em 26. | Cais secos, privilégios antigos e concessões posteriores aos Scutauria. |
-| Pontáuria | Travessia anterior; administração em 19; grande fase de pedra em 232. | Pilares antigos, arquivos de pedágio e marcas de cheia. |
-| Vaarsa | Vigia de passagem; fortificação proposta em 59; expansão posterior. | Celeiros, trilhas de abastecimento e dívidas de serviço militar. |
-| Altrax | Postos anteriores; fortificação proposta em 91. | Cartas de fronteira, rotas de caçadores e concessões contestadas. |
-| Lavroga | Extração pré-Forja; crescimento de povoado e posto ao longo dos séculos. | Pedreiras antigas, marcas de trabalhadores, pedras reutilizadas. |
-| Vergod | Lugar de troca de origem silvestre; feira protegida em 106; tratado em 112. | Limites em duas tradições, casas de intérpretes e registros de prata pesada. |
-| Cidade Suspensa | Desenvolvimento gradual desde cerca de 510 AF; autonomia reconhecida em 112. | Árvores-mestras, plataformas reconstruídas, memórias comunitárias de incêndios. |
-| Yõketsu | Chegada proposta cerca de 150 AF; origem navegadora ancestral estabelecida. | Arquivos familiares, termos marítimos, pactos de convivência e fragmentos de cartas. |
-| Silvaria | Ocupação anterior a 219, sem data de fundação fixada; ampliação proposta em 361. | Tradições do frei condenado, casas de refugiados e registros de reconstrução. |
-| Torre de Specula | Construção original ainda sem data; reconstrução proposta em 371. | Abrigo, cisterna e blocos reaproveitados que não datam toda a torre. |
-| Vetarx | Ruínas de cronologia aberta; não identificadas como obra de um único povo. | Camadas de reutilização, caminhos de coleta e materiais deslocados. |
+| Altavanne (`L01`) | Ocupação pré-Forja; capital imperial fundada no Ano 1; suserana direta dos 7 Feudos (`L02–L08`) e dos 3 Regentes. | Fundações sob edifícios reais, arquivos de forais conflitantes e intrigas do Concílio (`Z05`). |
+| Aeraneas (`L07`) | Extração anterior; organização urbana em 4; galerias seladas em 14; Feudo da Casa Ferraris direto a Altavanne. | Greve dos mineiros, mapas apagados e disputa com as Cidades Suspensas pelos Montes Ferraur (`Z03`). |
+| Dahrma (`L03`) | Agricultura pré-Forja; registro em 9; Feudo da Casa Montavalle direto a Altavanne e **suserano de Lavroga**. | Leitos antigos, celeiros reais e cobrança sobre as pedreiras e mós de Lavroga (`Z02`). |
+| Merlinport (`L02`) | Ancoradouros pré-Forja; canal de 130 AF; foral em 26; Feudo da Casa Scutauria direto a Altavanne. | Estaleiros fluviais, Torre da Corrente, cais velhos e tensão alfandegária (`Z04`). |
+| Pontáuria *(sob `L01`)* | Travessia em 19; ponte monumental de pedra em 232; castelania vassala direta da Coroa (`L01`). | Pilares reaproveitados, tribunais do Preboste (`N018`) e arquivos de pedágio. |
+| Vaarsa (`L04`) | Vigia em 59; praça-forte alpina da Casa Leonastis direta a Altavanne. | Trabucos de garganta, bloqueio no Passo de Rubecina (`Z07`) e avanço sobre Voernock (`Z01`). |
+| Altrax (`L06`) | Fortificação em 91; Feudo da Casa d'Altrax direto a Altavanne na borda dos Pântanos Nebulosos. | Diques da Sangria (`T092`), promessas frustradas de 357 e busca por Cadwyn (`Z04`). |
+| Lavroga *(sob `L03`)* | Pedreiras pré-Forja (`110 AF`); subordinada como sub-castelania vassala do **Feudo de Dahrma (`L03`)**. | Mós de moinho, marcas antigas de canteiros e conflito fiscal contra Dahrma (`Z02`). |
+| Vergod *(em `L08`)* | Entreposto `Aber-coed` (`106 EF`); Tratado de 112; porta comercial do Feudo das Cidades Suspensas (`L08`). | Limites bilíngues, prata pesada e risco de fechamento após o sumiço de Cadwyn (`N025`). |
+| Cidades Suspensas (`L08`) | Plataformas desde `510 AF`; Tratado de 112; 7º Feudo de Aurora direto a Altavanne sob o Conselho das Copas (`N024`). | Árvores-mestras, pontes destacáveis e litígio contra Aeraneas pelas nascentes de Ferraur (`Z03`). |
+| Yõketsu (`L05`) | Navegadores de `150 AF`; investido pelo *Foral das Garças* como Feudo da Casa Tsurumaru direto a Altavanne. | Estaleiros de *Corta-Vagas* (`E06`), arquivos orientais e disputa contra Vaarsa por Voernock (`Z01`). |
+| Pântano de Voernock (`Z01`) | Baixada alagada ampliada na cheia de `225 EF` (`T052`) entre as divisas de Vaarsa (`L04`) e Yõketsu (`L05`). | Forais régios sobrepostos, canais de turfa, *Casca-amarga* (`H17`) e a *Serpente-de-Âmbar* (`X12`). |
+| Silvaria | Ocupação anterior a 219; ampliação com refugiados em 361. | Memória do frei condenado (`N038`), oficinas rurais e títulos de reconstrução contestados. |
+| Torre de Specula (`F04`) | Fundação antiga sem data; reconstrução em 371 sob regime de Concessão de Ruína (**Tomo XV**). | Cisterna, blocos reaproveitados e vigilância na Estrada da Bruma (`Z04`). |
+| Vetarx | Ruínas de cronologia aberta e galerias subterrâneas inundadas. | Camadas de reutilização, relíquias pré-Forja e covil da *Salamandra-de-Furna* (`X11`). |
 | Derwlyn | Lugar sagrado anterior ao reconhecimento escrito de Vergod. | Memórias de peregrinação, acordos de proteção e nomes locais preservados. |
 
 ### Corallis e os mares ocidentais
@@ -987,12 +996,13 @@ O **Rio Aurélio** permanece a grande artéria já estabelecida. Os cursos abaix
 | :--- | :--- | :--- |
 | Formação de vales e fertilidade do Aurélio | Agricultura, tributação e crescimento de Altavanne | Quem controla Dahrma pode alimentar ou pressionar a capital. |
 | Adamante e pacto do Ano 1 | Minas, instrumentos, contratos e títulos | Greve de Ferraur afeta guerra, cirurgia, navegação e crédito. |
-| Comunidades florestais anteriores à Coroa | Guerras, negociações e Tratado de Vergod | Prospecção ilegal reabre concessões que o tratado limitou. |
-| Conhecimento de marés dos pescadores | Práticos, forais e Liga de Corallis | Disputa por taxas de pilotagem e salvamento. |
-| Aridez e hospitalidade de Gaddra | Árbitros, rotas e controle das cisternas | Assassinato de um árbitro ameaça cooperação entre grupos autônomos. |
-| Redes de madeira de Kalis | Guerras e centralização em 295 | Regência forte depende de comerciantes que a contestam. |
-| Migração e comércio de Yõketsu | Preservação de língua, arquivos e técnicas | Conhecimento de rotas pode desafiar o monopólio dos mapas oficiais. |
-| Devastação da Sombra | Coalizão e nova linha reinante | Casas disputam o significado das dívidas da caçada. |
+| Comunidades florestais anteriores à Coroa | Tratado de Vergod (`112`) e Feudo das Cidades Suspensas (`L08`) | Choque direto com Aeraneas (`L07`) pelos Montes Ferraur (`Z03`) e sumiço de Cadwyn (`Z04`). |
+| Pedreiras antigas de Lavroga (`110 AF`) | Subordinação feudal ao celeiro de Dahrma (`L03`) | Canteiros e castelão de Lavroga contestam tributos de mós e falta de escolta (`Z02`). |
+| Conhecimento de marés e naufrágios | Liga de Corallis (`L09–L13`), Cera Azul e Lei dos Recifes | Baldbella (`L10`) e *O Ferro Velho* enfrentam o Regente de Alineus (`L09`) e miram Altavanne (`Z06`). |
+| Aridez e hospitalidade de Gaddra | Regência em Naasar (`L14`) sobre `L15–L17` e tribos livres | Assassinato do Árbitro (`N068`) ameaça fechar a Rota do Sal e o Passo de Rubecina (`Z07`). |
+| Redes de madeira negra de Kalis | Regência em Kalgard (`L18`) sobre `L19–L22` e Talhas Cifradas | Mercadores de Dobalbek (`L21`) e Fugong (`L22`) resistem ao controle de Ulscold (`Z08`). |
+| Migração de Yõketsu e cheias de Voernock | *Foral das Garças* (`L05`) e forais contraditórios (`343–389`) | Vaarsa (`L04`) e Yõketsu (`L05`) disputam pontes, turfa e pesqueiros em Voernock (`Z01`). |
+| Devastação da Sombra (`348–356`) | Sete Feudos de Aurora e três Regências sob a Faixa Negra | Doença de Severor III abre corrida de votos para um possível Grande Concílio (`Z05`). |
 | Água profunda de Naasar | Crescimento urbano e Senhores da Água | Saúde pública, preço da água e legitimidade política tornam-se inseparáveis. |
 | Tradições locais de cuidado | Hospícios, cirurgia e Herbário de Seleni | Conhecimento pode salvar vidas ou ser monopolizado por editores e autoridades. |
 
@@ -1050,7 +1060,7 @@ O cenário estabelece uma civilização perdida do norte, o organismo simbionte,
 | Ano 14 | Relatório de Marcus Ferraris é confiscado; estruturas artificiais em Ferraur são emparedadas por ordem real. | O mapa de uma parede pode ser mais importante que o mapa de um veio de minério. |
 | Ano 219 | Original do Cântico da Sétima Brasa é preservado em segredo após condenação. | A ausência de cópias públicas não significa destruição total. |
 | Ano 274 | Investigação da Casa Bellaroc revela a influência de um ancestral vampírico. | Algumas dívidas e propriedades podem derivar de pessoas ainda atuantes nas sombras. |
-| Ano 312 | Sandro Corvella testemunha um retornado em Thanatos e fenômenos de Incognito; entrega diário e morre semanas depois. | Há evidência de retornos anterior ao acidente recente de Ferraur. |
+| Ano 312 | Sandro Corvella (`N037`) testemunha um retornado em Thanatos e fenômenos de Incognito; entrega diário e morre semanas depois. Baleeiros perdidos na mesma rota deixam ferros antigos no *Velho Quilha-Branca* (`X07`), hoje poupado pelos Despertos de Marella (`N041`). | Conecta num mesmo arco histórico as expedições boreais, o Acervo e os presságios navais do **Tomo XVIII**. |
 | Antes de 348 | A Sombra já sofre feridas antigas. O relatório de 356 atribui pelo menos uma década à cicatrização de parte delas. | O agente que a feriu permanece desconhecido; a cronologia não escolhe uma das hipóteses. |
 | Verão de 356 | Orlan Ferraris e Arquimestre Lorenzo Seleni examinam o cadáver. | A causa das cicatrizes não reduz a realidade do golpe mortal de Severor. |
 | Antes da coroação de 356 | Severor promete terras e registra circunstâncias da campanha em cartas privadas. | Promessa não equivale a transferência legal de terras protegidas desde 112. |
@@ -1060,11 +1070,13 @@ O cenário estabelece uma civilização perdida do norte, o organismo simbionte,
 | Ano 418 | Amostras da galeria chegam ao rei; sintomas começam dez dias depois, segundo o dossiê. | Proximidade temporal é pista, não prova definitiva da causa escolhida pelo mestre. |
 | Ano 418 | Matteo envia cópia cifrada; duas semanas depois o rei adoece; a carta não chega às mãos do soberano. | Interceptação e trajeto da remessa são investigáveis. |
 
-### Duas decisões de continuidade já necessárias
+### Decisões de continuidade consolidadas nos Tomos XIII a XVIII
 
-**A autoria do dossiê Bellaroc.** O Acervo associa o episódio de 274 a Cassian de Pontáuria, avô do preboste atual. São 144 anos até 418. A solução editorial recomendada é distinguir o investigador original de um compilador posterior: Cassian pode ser autor de uma revisão baseada em documentos de 274. Esta é uma proposta de conciliação, não uma alteração silenciosa do Tomo VIII. Outra solução seria rever o parentesco; escolher uma antes de fixar idades.
+**A autoria do dossiê Bellaroc (`274 EF`).** Conforme consolidado no **Tomo XIII**, separa-se o investigador original de `274 EF` — nomeado como **Valerio Sarn (`N099`)**, diante dos últimos senhores **Aldren Bellaroc (`N097`)** e **Ulvar Bellaroc (`N098`)** — dos compiladores posteriores **Cassian de Pontáuria (`N040`)**, avô do preboste atual (`N018`), e **Severin da Brasa Velada (`N039`)**, preservando intacta a cronologia biológica humana sem alterar o texto do Tomo VIII.
 
-**Loreo, Lorenzo e a fundação de Sellene.** O Acervo identifica **Lorenzo Seleni** na autópsia de 356; a abertura atual do Herbário menciona um fundador histórico **Lorenzo de Sellene**. Este volume não os funde e não atribui a fundação de 204 a nenhum deles. Loreo Seleni continua o boticário de cerca de sessenta anos em 418. A identidade do eventual fundador precisa de decisão editorial própria.
+**Os Seleni, Sellene e as duas Lorenza.** Permanecem rigorosamente distintos: **Loreo Seleni (`N032`)**, boticário autor da edição de `418 EF` do Herbário; **Lorenzo Seleni (`N033`)**, arquimestre presente na autópsia da Sombra em `356 EF`; e **Lorenzo de Sellene (`N034`)**, figura histórica anterior citada na tradição do Herbário. Da mesma forma, **Lorenza dei Coralli (`N035`)**, médica investigadora dos hospícios em `417–418 EF`, não deve ser fundida com **Dama Lorenza Falcenzo (`N086`)**, senhora bancária de Biemont (`L12`). Os quatro copistas juramentados da clausura de Sellene são identificados em `418 EF` como **Rufino (`N093`)**, **Corina (`N094`)**, **Neris (`N095`)** e **Aster (`N096`)**.
+
+**Exemplares Lendários Únicos e Sítios Selados (`Tomo XVIII`).** Os doze soberanos animais (`X01–X12`) são indivíduos singulares e irrepetíveis na história do continente: o *Encouraçado do Recife* (`X09`) guarda em seu bucho o anel de sinete de um emissário desaparecido entre Corallis e Kalis; a *Salamandra-de-Furna* (`X11`) repousa sobre uma arca chumbada pré-Forja nas cisternas de Vetarx/Ferraur; e o abate definitivo de qualquer exemplar altera permanentemente o equilíbrio político local sem reposição.
 
 ### Como conciliar o passado remoto com a expansão atual
 
@@ -1122,10 +1134,14 @@ Esses espaços são perguntas de campanha. A história deve fornecer testemunhos
 
 ## Fontes e uso editorial
 
-- [Tomo II — Guia de Cenário](02_Guia_de_Cenario_Alenia.md): geografia, cronologia, instituições, casas, religião e crises.
-- [Tomo V — Onomástica e Toponímia](05_Onomastica_e_Toponimia_Alenia.md): formação dos nomes e tradições regionais.
-- [Tomo VIII — Acervo Oculto](08_Acervo_Oculto_de_Sellene.md): documentos datados sigilosos reservados ao Mestre *(criptografados)*.
-- [Tomo X — Herbário de Seleni](10_Herbario_de_Seleni.md): conhecimentos locais, plantas, conservação e pesquisa contemporânea.
+- [Tomo II — Guia de Cenário](02_Guia_de_Cenario_Alenia.md): geografia, cronologia de base, instituições, religiões e seis crises ativas.
+- [Tomo IV — Bestiário de Alenia](04_Bestiario_Alenia.md) & [Tomo XVIII — Animais Lendários](18_Animais_Lendarios_de_Alenia.md): fauna comum, anomalias e os doze soberanos únicos (`X01–X12`).
+- [Tomo V — Onomástica e Toponímia](05_Onomastica_e_Toponimia_Alenia.md): matrizes fonéticas, patronímicos e etimologia dos topônimos.
+- [Tomo VIII — Acervo Oculto](08_Acervo_Oculto_de_Sellene.md): dossiês sigilosos reservados ao Mestre *(criptografados)*.
+- [Tomo IX — Empório e Ofícios](09_Catalogo_de_Equipamentos_e_Oficios.md), [Tomo X — Herbário de Seleni](10_Herbario_de_Seleni.md) & [Tomo XII — Cozinhas de Alenia](12_Cozinhas_de_Alenia.md): economia no Padrão Prata, botânica e cultura material.
+- [Tomo XIII — Grandes Nomes e Feitos](13_Grandes_Nomes_e_Feitos_de_Alenia.md): genealogias, homônimos e cem biografias (`N001–N100`).
+- [Tomo XIV — Mares, Frotas e Navegação](14_Mares_Frotas_e_Navegacao_de_Alenia.md): estaleiros, embarcações (`E01–E12`), artilharia sem pólvora (`M13–M18`) e Lei dos Recifes.
+- [Tomo XV — Casas Nobres e Fortificações](15_Casas_Nobres_Feudos_e_Fortificacoes.md), [Tomo XVI — Feitos de Fé, Status e Submundo](16_Feitos_de_Fe_Status_e_Submundo.md) & [Tomo XVII — Atlas Feudal, Regências e Intrigas](17_Feudos_Regencias_e_Intrigas_de_Alenia.md): concessão de ruínas, graus `1–5`, os 7 Feudos de Aurora, as 3 Regências (`L01–L22`) e as 8 frentes de litígio (`Z01–Z08`).
 
 Este volume integra oficialmente a coleção de **Alenia RPG** como **Tomo XI — Crônica das Terras e das Marés**, com seu **Caderno Reservado ao Mestre** protegido por criptografia AES-256-GCM na edição online.
 
