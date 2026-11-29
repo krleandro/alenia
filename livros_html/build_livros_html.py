@@ -5199,7 +5199,7 @@ def main():
         <div class="cover-author" style="font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-bottom:6px;">Desenvolvido por Carlos Leandro Santos</div>
         <div class="cover-rule"></div>
         <h1 class="cover-title" style="font-size:38px;">ALENIA RPG</h1>
-        <div class="cover-subtitle">18 Tomos Ilustrados • Atlas Regional • 36 Kits • Herbário • Crônica • Cozinhas • Grandes Nomes • Navegação • Casas &amp; Feudos • Feitos (1–5) • Feudos &amp; Regências • Animais Lendários • Firecast v2.7</div>
+        <div class="cover-subtitle">18 Tomos Ilustrados • Atlas Regional • 36 Kits • Herbário • Crônica • Cozinhas • Grandes Nomes • Navegação • Casas &amp; Feudos • Feitos (1–5) • Feudos &amp; Regências • Animais Lendários • Firecast v2.8</div>
         <div class="cover-rule"></div>
         <button class="portal-search-trigger js-open-global-search" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -5207,7 +5207,7 @@ def main():
             <kbd>Ctrl + K</kbd>
         </button>
         <div style="margin: 8px 0 4px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
-            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_RPG_Ficha.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#7a1f1d; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Ficha Personagem (v2.7 .rpk)</a>
+            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_RPG_Ficha.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#7a1f1d; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Ficha Personagem (v2.8 .rpk)</a>
             <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Escudo_Mestre.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#3b1c2e; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Escudo do Mestre (v1.0 .rpk)</a>
             <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Casa_Nobre.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#5c3d1e; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Ficha Casa Nobre (v1.1 .rpk)</a>
             <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Embarcacao_Naval.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#194458; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Ficha Embarcação (v1.0 .rpk)</a>
