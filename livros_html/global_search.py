@@ -341,11 +341,11 @@ GLOBAL_SEARCH_CSS = r"""
     align-items: center;
     gap: 7px;
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 10.5px;
+    font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 5px 10px;
+    padding: 6px 11px;
     border-radius: 3px;
     border: 1px solid rgba(205, 176, 110, 0.5);
     background: rgba(154, 123, 59, 0.14);
@@ -371,9 +371,9 @@ GLOBAL_SEARCH_CSS = r"""
 }
 .btn-global-search kbd {
     font-family: Consolas, 'Courier New', monospace;
-    font-size: 9.5px;
+    font-size: 11px;
     letter-spacing: 0.02em;
-    padding: 1px 5px;
+    padding: 2px 5px;
     border-radius: 2px;
     background: rgba(12, 10, 8, 0.72);
     border: 1px solid rgba(154, 123, 59, 0.42);
@@ -384,11 +384,11 @@ GLOBAL_SEARCH_CSS = r"""
     align-items: center;
     gap: 5px;
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 10.5px;
-    letter-spacing: 0.07em;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     text-decoration: none !important;
-    padding: 5px 10px;
+    padding: 6px 11px;
     border-radius: 3px;
     border: 1px solid rgba(154, 123, 59, 0.38);
     color: var(--gold-light) !important;
@@ -509,14 +509,14 @@ GLOBAL_SEARCH_CSS = r"""
 }
 .gsearch-close {
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 10px;
-    letter-spacing: 0.08em;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 5px 9px;
+    padding: 5px 10px;
     border-radius: 3px;
     background: #2c241c;
-    color: #d7ccb8;
-    border: 1px solid rgba(154, 123, 59, 0.4);
+    color: #e4d9c5;
+    border: 1px solid rgba(154, 123, 59, 0.45);
     cursor: pointer;
 }
 .gsearch-close:hover {
@@ -533,14 +533,14 @@ GLOBAL_SEARCH_CSS = r"""
 }
 .gsearch-cat {
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 10px;
-    letter-spacing: 0.06em;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    padding: 4px 9px;
+    padding: 5px 10px;
     border-radius: 3px;
-    border: 1px solid rgba(154, 123, 59, 0.34);
+    border: 1px solid rgba(154, 123, 59, 0.38);
     background: rgba(255, 255, 255, 0.03);
-    color: #d3c7b2;
+    color: #dfd3be;
     cursor: pointer;
 }
 .gsearch-cat:hover {
@@ -585,7 +585,7 @@ GLOBAL_SEARCH_CSS = r"""
 }
 .gsearch-item-title {
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
     color: #fbf3e2;
     line-height: 1.28;
@@ -593,7 +593,7 @@ GLOBAL_SEARCH_CSS = r"""
 .gsearch-code-pill {
     display: inline-block;
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 10px;
+    font-size: 11.5px;
     font-weight: 700;
     padding: 1px 6px;
     margin-right: 6px;
@@ -605,8 +605,8 @@ GLOBAL_SEARCH_CSS = r"""
 }
 .gsearch-item-book {
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 10px;
-    letter-spacing: 0.06em;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--gold-light);
     white-space: nowrap;
@@ -637,19 +637,19 @@ GLOBAL_SEARCH_CSS = r"""
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 8px 16px;
+    padding: 9px 16px;
     background: #14100c;
     border-top: 1px solid rgba(154, 123, 59, 0.3);
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    color: #b7ab96;
+    font-family: var(--font-ui, 'Source Sans 3', sans-serif);
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    color: #c9beaa;
     font-variant-numeric: tabular-nums;
 }
 .gsearch-foot kbd {
     font-family: Consolas, monospace;
-    font-size: 10px;
-    padding: 1px 5px;
+    font-size: 11.5px;
+    padding: 2px 6px;
     background: #241e17;
     border: 1px solid rgba(154, 123, 59, 0.4);
     border-radius: 2px;

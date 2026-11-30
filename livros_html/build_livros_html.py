@@ -26,6 +26,18 @@ from lendarios_renderer import LENDARIOS_CSS, LENDARIOS_JS, render_lendarios_pag
 from global_search import GLOBAL_SEARCH_CSS, GLOBAL_SEARCH_JS, GLOBAL_SEARCH_MODAL_HTML, build_search_index_js
 from escudo_mestre import GM_SCREEN_CSS, GM_SCREEN_HTML, GM_SCREEN_JS
 from codex_linker import CODEX_CSS, build_codex_registry, link_codex_html
+from site_portal import (
+    FILE_TO_PILLAR,
+    ICONS,
+    SITE_CSS,
+    SITE_JS,
+    build_left_rail,
+    build_portal_home_html,
+    build_right_toc_rail,
+    build_site_footer,
+    build_site_header,
+    build_web_hero,
+)
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -81,11 +93,11 @@ BOOKS = [
         "src": "04_Bestiario_Alenia.md",
         "out": "04_Bestiario_de_Alenia.html",
         "num": "TOMO IV • MESTRE",
-        "short": "🔒 Bestiário",
+        "short": "Bestiário",
         "title": "Bestiário & Ameaças",
         "subtitle": "Acesso Restrito ao Mestre • 31 Ameaças Auditadas & 31 Pinturas Exclusivas",
         "epigraph": "“A maioria das feras que matam viajantes usa botas de couro e fala sua própria língua.”",
-        "desc": "🔒 Área Restrita ao Mestre: 31 fichas completas (humanos, megafauna, terrores marítimos, folclore sombrio, alquimia e agentes ocultos), todas ilustradas com pintura exclusiva e protegidas por criptografia AES-256.",
+        "desc": "Área Restrita ao Mestre: 31 fichas completas (humanos, megafauna, terrores marítimos, folclore sombrio, alquimia e agentes ocultos), todas ilustradas com pintura exclusiva e protegidas por criptografia AES-256.",
         "cover_map": "assets/capa_04_bestiario.jpg",
         "gm_only": True,
     },
@@ -117,11 +129,11 @@ BOOKS = [
         "src": "07_Aventura_Inicial_Cinzas_no_Estuario.md",
         "out": "07_Aventura_Inicial.html",
         "num": "TOMO VII • MESTRE",
-        "short": "🔒 Aventura",
+        "short": "Aventura",
         "title": "Aventura Inicial",
         "subtitle": "Acesso Restrito ao Mestre • Bastidores, Cenas & Segredos",
         "epigraph": "“Nem tudo o que a bruma devolve deveria ser encontrado.”",
-        "desc": "🔒 Área Restrita ao Mestre: aventura introdutória completa, bastidores da trama, encontros e desfechos protegidos por criptografia AES-256.",
+        "desc": "Área Restrita ao Mestre: aventura introdutória completa, bastidores da trama, encontros e desfechos protegidos por criptografia AES-256.",
         "cover_map": "assets/capa_07_aventura.jpg",
         "gm_only": True,
     },
@@ -129,11 +141,11 @@ BOOKS = [
         "src": "08_Acervo_Oculto_de_Sellene.md",
         "out": "08_Acervo_Oculto_de_Sellene.html",
         "num": "TOMO VIII • MESTRE",
-        "short": "🔒 Acervo Sellene",
+        "short": "Acervo Sellene",
         "title": "O Acervo Oculto de Sellene",
         "subtitle": "Domínio Absoluto do Alto Rei • Segredos Proibidos & Névoa Ácida",
         "epigraph": "“Há verdades que não iluminam um reino — apenas o incendeiam.”",
-        "desc": "🔒 Área Restrita ao Mestre: câmara subterrânea sob a Academia de Sellene protegida por névoa ácida — 9 dossiês proibidos sobre A Sombra, Ferraur, Incognito, Thanatos, rumores proibidos e os segredos da Coroa (AES-256).",
+        "desc": "Área Restrita ao Mestre: câmara subterrânea sob a Academia de Sellene protegida por névoa ácida — 9 dossiês proibidos sobre A Sombra, Ferraur, Incognito, Thanatos, rumores proibidos e os segredos da Coroa (AES-256).",
         "cover_map": "assets/capa_08_acervo_sellene.jpg",
         "gm_only": True,
     },
@@ -366,8 +378,7 @@ def make_gm_gate_block(label: str, subtitle: str, encrypted_body_html: str, encr
     <div class="gm-vault" data-locked="true">
         <script type="application/json" class="gm-cipher">{safe_cipher}</script>
         <div class="gm-gate-box">
-            <div class="gm-seal-icon">🔒</div>
-            <div class="gm-gate-kicker">SELO DO MESTRE • CONTEÚDO CRIPTOGRAFADO</div>
+            <div class="gm-seal-badge">{ICONS["lock"]}</div>
             <h2 class="gm-gate-title">{html.escape(label)}</h2>
             <p class="gm-gate-desc">{html.escape(subtitle)}</p>
             <form class="gm-unlock-form">
@@ -3132,18 +3143,18 @@ def build_sidebar(active_file: str, toc_items, has_toc: bool) -> str:
 
 
 def build_cover(num: str, title: str, subtitle: str, epigraph: str, cover_map: str = None) -> str:
-    img_html = f'<img class="cover-thumb" src="{cover_map}" alt="Ilustração de capa — {html.escape(title)}"/>' if cover_map else ""
+    thumb_cls = "" if cover_map else " no-thumb"
+    img_html = f'<img class="web-hero-thumb" src="{cover_map}" alt="Ilustração — {html.escape(title)}" loading="lazy" decoding="async"/>' if cover_map else ""
+    epi_html = f'<blockquote class="web-hero-epigraph">{html.escape(epigraph)}</blockquote>' if epigraph else ""
     return f"""
-    <section class="cover-page">
-        <div class="cover-kicker">ALENIA RPG • {html.escape(num)}</div>
-        <div class="cover-rule"></div>
-        <h1 class="cover-title">{html.escape(title)}</h1>
-        <div class="cover-subtitle">{html.escape(subtitle)}</div>
-        <div class="cover-rule"></div>
+    <header class="web-page-hero{thumb_cls}">
         {img_html}
-        <p class="cover-epigraph">{html.escape(epigraph)}</p>
-        <div class="cover-edition">{EDITION_LABEL}</div>
-    </section>
+        <div class="web-hero-body">
+            <h1>{html.escape(title)}</h1>
+            <p class="web-hero-sub">{html.escape(subtitle)}</p>
+            {epi_html}
+        </div>
+    </header>
     """
 
 
@@ -4602,76 +4613,80 @@ def render_chronicle_timeline_page(bk: dict, md_content: str):
     return full_body, toc_items
 
 
-def wrap_html_doc(page_title: str, active_file: str, body_html: str, toc_items=None, force_sidebar: bool = False, enable_book_reader: bool = True, extra_css: str = "", extra_js: str = "", body_extra_class: str = "") -> str:
-    has_toc = force_sidebar or (toc_items is not None and len(toc_items) > 0)
-    sidebar_html = build_sidebar(active_file, toc_items, has_toc)
-    shell_cls = "book-shell"
+def _build_breadcrumbs_only(title: str, active_file: str) -> str:
+    pillar_lbl = FILE_TO_PILLAR.get(active_file, ("", "Códice"))[1]
+    return (
+        '<nav class="breadcrumbs" aria-label="Trilha de navegação">'
+        '<a href="index.html">Início</a><span>/</span>'
+        f'<span>{html.escape(pillar_lbl)}</span><span>/</span>'
+        f'<span aria-current="page">{html.escape(title)}</span>'
+        '</nav>'
+    )
 
-    reader_ui = ""
-    classes = []
-    if enable_book_reader:
-        classes.extend(["book-mode", "sidebar-hidden"])
-        reader_ui = """
-    <section id="reader-stage" class="reader-stage" aria-label="Leitor em Formato de Livro">
-        <button class="side-turn-btn side-turn-prev btn-prev-page" type="button" title="Página Anterior (←)">‹</button>
-        <div class="hardcover-wrap">
-            <div id="book-spread" class="book-spread"></div>
-        </div>
-        <button class="side-turn-btn side-turn-next btn-next-page" type="button" title="Próxima Página (→)">›</button>
-    </section>
-    <footer class="reader-footer-bar">
-        <div class="view-mode-group" title="Modo de visualização">
-            <button class="mode-btn active" data-mode="spread" type="button">📖 2 Páginas</button>
-            <button class="mode-btn" data-mode="single" type="button">📄 1 Página</button>
-            <button class="mode-btn" data-mode="scroll" type="button">📜 Contínuo</button>
-        </div>
-        <div class="pager-controls">
-            <button class="pager-btn btn-prev-page" type="button">‹ Anterior</button>
-            <span id="pager-status" class="pager-status">Carregando...</span>
-            <input id="pager-jump" class="pager-jump" type="number" min="1" value="1" title="Ir para página" aria-label="Número da página"/>
-            <button class="pager-btn btn-next-page" type="button">Próxima ›</button>
-        </div>
-        <div class="font-scale-group" title="Tamanho da letra do livro">
-            <button id="btn-font-down" class="mode-btn" type="button" title="Diminuir fonte">A−</button>
-            <span id="font-scale-label" class="font-scale-label">100%</span>
-            <button id="btn-font-up" class="mode-btn" type="button" title="Aumentar fonte">A+</button>
-        </div>
-    </footer>
-        """
-    if body_extra_class:
-        classes.extend(body_extra_class.split())
+
+def wrap_html_doc(page_title: str, active_file: str, body_html: str, toc_items=None, force_sidebar: bool = False, enable_book_reader: bool = False, extra_css: str = "", extra_js: str = "", body_extra_class: str = "", page_hero_html: str = "") -> str:
+    has_toc = force_sidebar or (toc_items is not None and len(toc_items) > 0)
+    classes = [c for c in (body_extra_class or "").split() if c not in ("book-mode", "sidebar-hidden")]
     body_cls = f' class="{" ".join(classes)}"' if classes else ""
     extra_style_tag = f"\n    <style>{extra_css}</style>" if extra_css else ""
     extra_script_tag = f"\n    <script>{extra_js}</script>" if extra_js else ""
-    body_html = link_codex_html(
-        body_html,
-        active_file,
-        get_codex_registry(),
-        compendium_mode=(active_file == "Alenia_Compendio_Completo.html"),
-    )
+
+    if active_file != "index.html":
+        body_html = link_codex_html(
+            body_html,
+            active_file,
+            get_codex_registry(),
+            compendium_mode=(active_file == "Alenia_Compendio_Completo.html"),
+        )
+
+    header_html = build_site_header(active_file, show_print_btn=(active_file not in ("index.html", "gerador_tokens.html")))
+    footer_html = build_site_footer()
+
+    if active_file == "index.html":
+        workspace_html = f'<main class="site-workspace layout-full">{body_html}</main>'
+        mobile_toc_sheet = ""
+    elif active_file in ("escudo_mestre.html", "gerador_tokens.html"):
+        workspace_html = (
+            '<div class="site-workspace layout-full">'
+            '<main class="site-main">'
+            f'{_build_breadcrumbs_only(page_title, active_file)}'
+            f'<article class="site-article book-page">{body_html}</article>'
+            '</main>'
+            '</div>'
+        )
+        mobile_toc_sheet = ""
+    else:
+        left_rail = build_left_rail(active_file)
+        toc_li_html = render_toc_items(toc_items or [])
+        right_rail, mobile_toc_sheet = build_right_toc_rail(toc_li_html, has_toc)
+        ws_cls = "site-workspace" if has_toc else "site-workspace layout-wide"
+        workspace_html = (
+            f'<div class="{ws_cls}">'
+            f'{left_rail}'
+            f'<main class="site-main">'
+            f'{page_hero_html}'
+            f'<article class="site-article book-page">{body_html}</article>'
+            f'</main>'
+            f'{right_rail}'
+            f'</div>'
+        )
 
     return f"""<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="vigilia">
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>{html.escape(page_title)} — Alenia RPG</title>
-    <style>{SHARED_CSS}{CODEX_CSS}{GLOBAL_SEARCH_CSS}</style>{extra_style_tag}
+    <style>{SITE_CSS}{CODEX_CSS}{GLOBAL_SEARCH_CSS}</style>{extra_style_tag}
 </head>
 <body{body_cls} data-book-title="{html.escape(page_title)}">
-    {build_topbar(active_file, page_title, has_toc)}
-    {sidebar_html}
-    {reader_ui}
-    <main class="{shell_cls}">
-        <article class="book-page">
-            {body_html}
-        </article>
-    </main>
-    <div id="atlas-lightbox" class="lightbox" title="Clique ou pressione ESC para fechar">
-        <img id="atlas-lightbox-img" src="" alt="Ampliação do Mapa"/>
-    </div>
+    {header_html}
+    {workspace_html}
+    {mobile_toc_sheet}
+    {footer_html}
+    <div id="atlas-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Ampliação de Arte" title="Clique ou pressione ESC para fechar"></div>
 {GLOBAL_SEARCH_MODAL_HTML}
-    <script>{SHARED_JS}{GLOBAL_SEARCH_JS}</script>{extra_script_tag}
+    <script>{SITE_JS}{GLOBAL_SEARCH_JS}</script>{extra_script_tag}
 </body>
 </html>
 """
@@ -4682,17 +4697,9 @@ def main():
     if not GM_PASSWORD:
         print("[WARN] ALENIA_GM_PASSWORD nao definida — gerando sem criptografia!")
     else:
-        print("[OK] Criptografia AES-256-GCM (PBKDF2 120k) + Modo Livro Real ativos.")
+        print("[OK] Criptografia AES-256-GCM (PBKDF2 120k) + Portal Web Responsivo ativos.")
 
-    compendium_parts = [
-        build_cover(
-            "COMPÊNDIO INTEGRAL",
-            "ALENIA RPG",
-            "Regras, Cenário & Atlas, 36 Kits, Empório, Herbário, Crônica, Cozinhas, Grandes Nomes, Navegação, Casas & Feudos, Feitos (1–5) & Volumes Selados do Mestre",
-            "“Cinco terras, um único aço. O volume definitivo para mestres e exploradores de Alenia.”",
-            "assets/alenia_mapa_mundi_atualizado.jpg",
-        )
-    ]
+    compendium_parts = []
     compendium_toc = []
 
     for idx, bk in enumerate(BOOKS):
@@ -4703,7 +4710,8 @@ def main():
         card_h3 = bk["out"] in ("03_Catalogo_de_Kits.html", "04_Bestiario_de_Alenia.html")
         inject_maps = bk["out"] == "02_Livro_do_Cenario.html"
         inject_bestiary = bk["out"] == "04_Bestiario_de_Alenia.html"
-        cover_html = build_cover(bk["num"], bk["title"], bk["subtitle"], bk["epigraph"], bk["cover_map"])
+        web_hero_html = build_web_hero(bk["title"], bk["subtitle"], bk["epigraph"], bk["cover_map"], bk["out"])
+        bc_only_html = _build_breadcrumbs_only(bk["title"], bk["out"])
 
         if bk["gm_only"] and GM_PASSWORD:
             secret_html, secret_toc = md_to_html(md_content, id_prefix="", card_h3=card_h3, inject_maps=inject_maps, inject_bestiary_plates=inject_bestiary)
@@ -4721,18 +4729,18 @@ def main():
                 codex_file=bk["out"],
                 compendium_mode=False,
             )
-            full_doc = wrap_html_doc(bk["title"], bk["out"], cover_html + "\n" + gated, toc_items=[], force_sidebar=True, enable_book_reader=True)
+            full_doc = wrap_html_doc(bk["title"], bk["out"], gated, toc_items=[], force_sidebar=True, page_hero_html=web_hero_html)
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
-            print(f"[OK] {bk['out']:34s} (LIVRO + AES-256-GCM)")
+            print(f"[OK] {bk['out']:34s} (WEB PORTAL + AES-256-GCM)")
 
             c_secret_html, c_secret_toc = md_to_html(md_content, id_prefix=f"t{idx+1}-", card_h3=card_h3, inject_maps=inject_maps, inject_bestiary_plates=inject_bestiary)
             tome_anchor = f"tomo-{idx+1}"
-            compendium_toc.append((2, f"🔒 {bk['num']} — {bk['title']}", tome_anchor))
+            compendium_toc.append((2, f"[Mestre] {bk['title']}", tome_anchor))
             c_toc_only_h2 = [(3, lbl, hid) for lvl, lbl, hid in c_secret_toc if lvl == 2]
             c_gated = make_gm_gate_block(
-                f"{bk['num']} — {bk['title']}",
-                "Volume restrito ao Mestre dentro do Compêndio. Insira a senha para revelar.",
+                bk["title"],
+                "Seção restrita ao Mestre dentro do Compêndio. Insira a senha para revelar.",
                 c_secret_html,
                 render_toc_items(c_toc_only_h2),
                 codex_file="Alenia_Compendio_Completo.html",
@@ -4752,10 +4760,10 @@ def main():
                 chronicle_body,
                 chronicle_toc,
                 force_sidebar=True,
-                enable_book_reader=False,
                 extra_css=CHRONICLE_CSS,
                 extra_js=CHRONICLE_JS,
-                body_extra_class="chronicle-mode sidebar-hidden",
+                body_extra_class="chronicle-mode",
+                page_hero_html=bc_only_html,
             )
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
@@ -4793,7 +4801,8 @@ def main():
                 enable_book_reader=False,
                 extra_css=CULINARIA_CSS,
                 extra_js=CULINARIA_JS,
-                body_extra_class="culinaria-mode sidebar-hidden",
+                body_extra_class="culinaria-mode",
+                page_hero_html=bc_only_html,
             )
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
@@ -4832,7 +4841,8 @@ def main():
                 enable_book_reader=False,
                 extra_css=GRANDES_NOMES_CSS,
                 extra_js=GRANDES_NOMES_JS,
-                body_extra_class="names-mode sidebar-hidden",
+                body_extra_class="names-mode",
+                page_hero_html=bc_only_html,
             )
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
@@ -4898,7 +4908,8 @@ def main():
                 enable_book_reader=False,
                 extra_css=NAVEGACAO_CSS,
                 extra_js=NAVEGACAO_JS,
-                body_extra_class="navegacao-mode sidebar-hidden",
+                body_extra_class="navegacao-mode",
+                page_hero_html=bc_only_html,
             )
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
@@ -4944,7 +4955,8 @@ def main():
                 enable_book_reader=False,
                 extra_css=CASAS_NOBRES_CSS,
                 extra_js=CASAS_NOBRES_JS,
-                body_extra_class="casas-mode sidebar-hidden",
+                body_extra_class="casas-mode",
+                page_hero_html=bc_only_html,
             )
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
@@ -4990,7 +5002,8 @@ def main():
                 enable_book_reader=False,
                 extra_css=FEITOS_CSS,
                 extra_js=FEITOS_JS,
-                body_extra_class="feitos-mode sidebar-hidden",
+                body_extra_class="feitos-mode",
+                page_hero_html=bc_only_html,
             )
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
@@ -5036,7 +5049,8 @@ def main():
                 enable_book_reader=False,
                 extra_css=FEUDOS_CSS,
                 extra_js=FEUDOS_JS,
-                body_extra_class="feudos-mode sidebar-hidden",
+                body_extra_class="feudos-mode",
+                page_hero_html=bc_only_html,
             )
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
@@ -5082,7 +5096,8 @@ def main():
                 enable_book_reader=False,
                 extra_css=LENDARIOS_CSS,
                 extra_js=LENDARIOS_JS,
-                body_extra_class="lendarios-mode sidebar-hidden",
+                body_extra_class="lendarios-mode",
+                page_hero_html=bc_only_html,
             )
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
@@ -5109,14 +5124,14 @@ def main():
             )
         else:
             body_inner, pub_toc = render_public_doc_with_sealed_sections(md_content, id_prefix="", card_h3=card_h3, inject_maps=inject_maps, codex_file=bk["out"], compendium_mode=False)
-            full_doc = wrap_html_doc(bk["title"], bk["out"], cover_html + "\n" + body_inner, pub_toc, enable_book_reader=True)
+            full_doc = wrap_html_doc(bk["title"], bk["out"], body_inner, pub_toc, page_hero_html=web_hero_html)
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
-            print(f"[OK] {bk['out']:34s} (LIVRO • {len(pub_toc)} secoes publicas)")
+            print(f"[OK] {bk['out']:34s} (WEB PORTAL • {len(pub_toc)} secoes publicas)")
 
             c_inner, c_pub_toc = render_public_doc_with_sealed_sections(md_content, id_prefix=f"t{idx+1}-", card_h3=card_h3, inject_maps=inject_maps, codex_file="Alenia_Compendio_Completo.html", compendium_mode=True)
             tome_anchor = f"tomo-{idx+1}"
-            compendium_toc.append((2, f"{bk['num']} — {bk['title']}", tome_anchor))
+            compendium_toc.append((2, f"{bk['title']}", tome_anchor))
             for lvl, lbl, hid in c_pub_toc:
                 if lvl == 2:
                     compendium_toc.append((3, lbl, hid))
@@ -5127,117 +5142,23 @@ def main():
                 f'</section>'
             )
 
-    comp_html = wrap_html_doc("Compêndio Completo", "Alenia_Compendio_Completo.html", "\n".join(compendium_parts), compendium_toc, enable_book_reader=True)
+    comp_hero = build_web_hero(
+        "Compêndio Integral de Alenia",
+        "Todos os módulos reunidos em fluxo contínuo para consulta integrada e impressão A4",
+        "“Cinco terras, um único aço. O registro completo para mestres e exploradores.”",
+        "assets/alenia_mapa_mundi_atualizado.jpg",
+        "Alenia_Compendio_Completo.html",
+    )
+    comp_html = wrap_html_doc("Compêndio Completo", "Alenia_Compendio_Completo.html", "\n".join(compendium_parts), compendium_toc, page_hero_html=comp_hero)
     with open(os.path.join(OUT_DIR, "Alenia_Compendio_Completo.html"), "w", encoding="utf-8") as f:
         f.write(comp_html)
-    print(f"[OK] Alenia_Compendio_Completo.html    (LIVRO • {len(compendium_toc)} entradas publicas)")
+    print(f"[OK] Alenia_Compendio_Completo.html    (WEB COMPENDIO • {len(compendium_toc)} entradas publicas)")
 
-    cards = []
-    for bk in BOOKS:
-        cls = "portal-card gm-card" if bk["gm_only"] else "portal-card"
-        if bk["gm_only"]:
-            cta = "🔒 Destrancar Livro (Mestre) →"
-        elif bk["out"] == "11_Cronica_das_Terras_e_das_Mares.html":
-            cta = "📜 Abrir Linha do Tempo →"
-        elif bk["out"] == "12_Cozinhas_de_Alenia.html":
-            cta = "🍲 Abrir Guia de Culinária →"
-        elif bk["out"] == "13_Grandes_Nomes_e_Feitos_de_Alenia.html":
-            cta = "👤 Abrir Grandes Nomes →"
-        elif bk["out"] == "14_Mares_Frotas_e_Navegacao.html":
-            cta = "⚓ Abrir Manual de Navegação →"
-        elif bk["out"] == "15_Casas_Nobres_e_Fortificacoes.html":
-            cta = "🏰 Abrir Casas Nobres & Feudos →"
-        elif bk["out"] == "16_Feitos_de_Fe_Status_e_Submundo.html":
-            cta = "⚖ Abrir Feitos (Graus 1–5) →"
-        elif bk["out"] == "17_Feudos_Regencias_e_Intrigas.html":
-            cta = "👑 Abrir Atlas Feudal & Intrigas →"
-        elif bk["out"] == "18_Animais_Lendarios_de_Alenia.html":
-            cta = "🦌 Abrir Animais Lendários →"
-        else:
-            cta = "Abrir Livro →"
-        thumb = f'<img class="portal-cover" src="{bk["cover_map"]}" alt="Capa — {html.escape(bk["title"])}" decoding="async"/>' if bk["cover_map"] else ""
-        cards.append(f"""
-        <a class="{cls}" href="{bk['out']}">
-            {thumb}
-            <div class="portal-kicker">{html.escape(bk['num'])}</div>
-            <div class="portal-title">{html.escape(bk['title'])}</div>
-            <p class="portal-desc">{html.escape(bk['desc'])}</p>
-            <div class="portal-cta">{cta}</div>
-        </a>
-        """)
-    cards.append("""
-        <a class="portal-card" href="escudo_mestre.html" style="border-top-color:#7a1f1d; background:#efe5cf;">
-            <img class="portal-cover" src="assets/capa_06_guia_jogador.jpg" alt="Escudo do Mestre Interativo — Alenia RPG" decoding="async"/>
-            <div class="portal-kicker" style="color:#7a1f1d;">UTILITÁRIO DE SESSÃO • MESA AO VIVO</div>
-            <div class="portal-title">Escudo do Mestre Interativo</div>
-            <p class="portal-desc">Cockpit completo de sessão: rolador d20 com Múltiplas Ações e Golpe Devastador, rastreador tático de iniciativa/PV/condições, forja onomástica de PNJs nas 5 culturas, clima/encontros e tabelas rápidas.</p>
-            <div class="portal-cta" style="color:#7a1f1d;">Abrir Escudo de Sessão →</div>
-        </a>
-    """)
-    cards.append("""
-        <a class="portal-card" href="gerador_tokens.html" style="border-top-color:#1f5156; background:#ece7da;">
-            <img class="portal-cover" src="assets/mesa_firecast_alenia.jpg" alt="Gerador de Tokens — Alenia RPG &amp; Firecast" decoding="async"/>
-            <div class="portal-kicker" style="color:#1f5156;">FERRAMENTA VTT • 18 MOLDURAS HD</div>
-            <div class="portal-title">Gerador de Tokens</div>
-            <p class="portal-desc">Estúdio interativo para criar tokens PNG transparentes (512×512 e 1024×1024): 12 molduras esculpidas pintadas à mão + 6 clássicas/livres + upload de moldura própria.</p>
-            <div class="portal-cta" style="color:#1f5156;">⚔ Abrir Estúdio de Tokens →</div>
-        </a>
-    """)
-    cards.append("""
-        <a class="portal-card" href="Alenia_Compendio_Completo.html" style="border-top-color:#9a7b3b; background:#efe5cf;">
-            <img class="portal-cover" src="assets/alenia_mapa_mundi_atualizado.jpg" alt="Capa — Compêndio Completo" decoding="async"/>
-            <div class="portal-kicker">EDIÇÃO INTEGRAL (PDF MESTRE)</div>
-            <div class="portal-title">Compêndio Completo</div>
-            <p class="portal-desc">Todos os tomos reunidos em formato de livro folheável com os mapas embutidos — com as áreas do Mestre seladas por senha.</p>
-            <div class="portal-cta">Abrir Volume Único →</div>
-        </a>
-    """)
-
-    index_body = f"""
-    <section class="cover-page portal-hero" style="min-height:auto; page-break-after:auto; break-after:auto; margin-bottom:32px; padding:34px 30px;">
-        <div class="cover-kicker" style="margin-bottom:5px;">BIBLIOTECA OFICIAL • {EDITION_LABEL}</div>
-        <div class="cover-author" style="font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-bottom:6px;">Desenvolvido por Carlos Leandro Santos</div>
-        <div class="cover-rule"></div>
-        <h1 class="cover-title" style="font-size:38px;">ALENIA RPG</h1>
-        <div class="cover-subtitle">18 Tomos Ilustrados • Atlas Regional • 36 Kits • Herbário • Crônica • Cozinhas • Grandes Nomes • Navegação • Casas &amp; Feudos • Feitos (1–5) • Feudos &amp; Regências • Animais Lendários • Firecast v2.8</div>
-        <div class="cover-rule"></div>
-        <button class="portal-search-trigger js-open-global-search" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <span>Buscar em todos os 18 Tomos (talentos, armas, ervas, pratos, NPCs, navios, feudos, feras)...</span>
-            <kbd>Ctrl + K</kbd>
-        </button>
-        <div style="margin: 8px 0 4px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
-            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_RPG_Ficha.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#7a1f1d; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Ficha Personagem (v2.8 .rpk)</a>
-            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Escudo_Mestre.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#3b1c2e; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Escudo do Mestre (v1.0 .rpk)</a>
-            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Casa_Nobre.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#5c3d1e; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Ficha Casa Nobre (v1.1 .rpk)</a>
-            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Embarcacao_Naval.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#194458; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Ficha Embarcação (v1.0 .rpk)</a>
-            <a href="https://raw.githubusercontent.com/krleandro/alenia/main/plugins/Alenia_Token_Studio.rpk" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#1f5156; color:#f7f1e3; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">⬇ Token Studio (.rpk)</a>
-            <a href="escudo_mestre.html" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#2b1f17; color:#f1d592; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">Escudo Web</a>
-            <a href="gerador_tokens.html" style="display:inline-block; font-family:'Cinzel',Georgia,serif; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; background:#23201c; color:#e6cc8a; border:1px solid #9a7b3b; padding:9px 14px; border-radius:3px; font-weight:700;">Gerador de Tokens</a>
-        </div>
-        <figure class="atlas-plate" style="margin:14px 0 0; width:100%;">
-            <img src="assets/alenia_mapa_mundi_atualizado.jpg" alt="Mapa-Múndi de Alenia"/>
-            <figcaption class="atlas-caption">Clique em qualquer mapa para ampliar em tela cheia</figcaption>
-        </figure>
-    </section>
-
-    <h2>Estante Oficial (Jogadores &amp; 🔒 Área do Mestre)</h2>
-    <div class="portal-grid">{"".join(cards)}</div>
-
-    <h2>Galeria de Mapas Regionais</h2>
-    <div class="portal-grid">
-        <figure class="atlas-plate" style="margin:0;"><img src="assets/mapa_regional_aurora.jpg" alt="Aurora"/><figcaption class="atlas-caption">Reino de Aurora</figcaption></figure>
-        <figure class="atlas-plate" style="margin:0;"><img src="assets/mapa_regional_corallis.jpg" alt="Corallis"/><figcaption class="atlas-caption">Corallis &amp; Mar dos Corais</figcaption></figure>
-        <figure class="atlas-plate" style="margin:0;"><img src="assets/mapa_regional_gaddra.jpg" alt="Gaddra"/><figcaption class="atlas-caption">Confederação de Gaddra</figcaption></figure>
-        <figure class="atlas-plate" style="margin:0;"><img src="assets/mapa_regional_kalis.jpg" alt="Kalis"/><figcaption class="atlas-caption">Despotado de Kalis</figcaption></figure>
-        <figure class="atlas-plate" style="margin:0;"><img src="assets/mapa_regional_incognito.jpg" alt="Incognito"/><figcaption class="atlas-caption">Incognito &amp; Mar das Cinzas</figcaption></figure>
-    </div>
-    """
-
-    idx_html = wrap_html_doc("Biblioteca Oficial", "index.html", index_body, toc_items=None, enable_book_reader=False)
+    index_body = build_portal_home_html(BOOKS)
+    idx_html = wrap_html_doc("Portal Oficial do Mundo", "index.html", index_body, toc_items=None)
     with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(idx_html)
-    print("[OK] index.html atualizado.")
+    print("[OK] index.html                        (PORTAL WEB CINEMATOGRAFICO + ATLAS VIVO)")
 
     tok_html = wrap_html_doc(
         "Gerador de Tokens",
