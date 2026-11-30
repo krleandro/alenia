@@ -548,13 +548,14 @@ CULTURA_JS = r"""
 """
 
 
-def _inject_k_anchors(table_html: str) -> str:
-    """Injeta âncoras id='k01'..'k30' na primeira coluna da tabela do Catálogo K01–K30."""
+def _inject_k_anchors(table_html: str, id_prefix: str = "") -> str:
+    """Injeta âncoras id='k01'..'k30' (ou 't19-k01'..'t19-k30') na primeira coluna da tabela do Catálogo K01–K30."""
     def repl(m):
-        code = m.group(1).upper()
-        cid = code.lower()
-        return f'<tr><td id="{cid}"><span class="codex-anchor" id="codex-{cid}"></span><code>{code}</code></td>'
-    return re.sub(r"<tr><td><code>(K\d{2})</code></td>", repl, table_html)
+        td_attrs = m.group(1)
+        code = m.group(2).upper()
+        cid = f"{id_prefix}{code.lower()}"
+        return f'<tr><td id="{cid}"{td_attrs}><span class="codex-anchor" id="codex-{cid}"></span><code>{code}</code></td>'
+    return re.sub(r"<tr><td([^>]*)><code>(K\d{2})</code></td>", repl, table_html)
 
 
 def render_cultura_page(bk: dict, md_text: str, helpers: dict):

@@ -593,12 +593,20 @@ GRANDES_NOMES_JS = r"""
             if (img.dataset.lbBound) return;
             img.dataset.lbBound = '1';
             img.addEventListener('click', () => {
-                const lb = document.getElementById('atlas-lightbox');
-                const lbImg = document.getElementById('atlas-lightbox-img');
-                if (lb && lbImg) {
-                    lbImg.src = img.src;
-                    lb.classList.add('open');
+                if (typeof window.aleniaOpenLightbox === 'function') {
+                    window.aleniaOpenLightbox(img.src, img.alt || 'Retrato — Grandes Nomes de Alenia');
+                    return;
                 }
+                const lb = document.getElementById('atlas-lightbox');
+                if (!lb) return;
+                let lbImg = document.getElementById('atlas-lightbox-img');
+                if (!lbImg) {
+                    lbImg = document.createElement('img');
+                    lbImg.id = 'atlas-lightbox-img';
+                    lb.appendChild(lbImg);
+                }
+                lbImg.src = img.src;
+                lb.classList.add('open');
             });
         });
     }

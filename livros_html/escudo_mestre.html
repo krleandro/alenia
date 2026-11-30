@@ -777,6 +777,13 @@ html[data-theme="pergaminho"] .site-article code {
 .site-article tbody tr:nth-child(even) td { background: var(--site-table-stripe); }
 .site-article tbody tr:hover td { background: var(--site-surface-hover); }
 
+.site-article img:not(.no-zoom) {
+    cursor: zoom-in;
+}
+.site-article a img {
+    cursor: pointer;
+}
+
 /* PRANCHAS ILUSTRADAS E MAPAS */
 .atlas-plate {
     margin: 20px 0 24px;
@@ -1345,6 +1352,7 @@ html[data-theme="pergaminho"] .journey-panel h3 { color: var(--site-crimson); }
     display: block;
     width: 100%;
     height: auto;
+    cursor: zoom-in;
 }
 .map-pin {
     position: absolute;
@@ -3937,20 +3945,37 @@ body.gm-screen-mode ::selection {
         document.querySelectorAll('.js-close-overlays').forEach(b => b.addEventListener('click', closeOverlays));
         document.querySelectorAll('.mobile-toc-sheet a').forEach(a => a.addEventListener('click', closeOverlays));
 
-        // Lightbox de Mapas e Gravuras (cria <img> dinamicamente sem src vazio no DOM estático)
+        // Lightbox universal para TODAS as ilustrações, mapas, retratos, capas e pranchas do portal
         const lb = document.getElementById('atlas-lightbox');
-        let lbImg = null;
+        function openLightbox(src, alt) {
+            if (!lb || !src) return;
+            let lbImg = document.getElementById('atlas-lightbox-img');
+            if (!lbImg) {
+                lbImg = document.createElement('img');
+                lbImg.id = 'atlas-lightbox-img';
+                lb.appendChild(lbImg);
+            }
+            lbImg.src = src;
+            lbImg.alt = alt || 'Ilustração ampliada';
+            lb.classList.add('open');
+        }
+        window.aleniaOpenLightbox = openLightbox;
+
         document.addEventListener('click', (e) => {
-            const zoomTarget = e.target.closest('.atlas-plate img, .creature-plate img, .web-hero-thumb, .js-zoomable-img');
-            if (zoomTarget && lb) {
-                if (!lbImg) {
-                    lbImg = document.createElement('img');
-                    lbImg.id = 'atlas-lightbox-img';
-                    lb.appendChild(lbImg);
+            if (e.target.closest('.map-pin')) return;
+            const plateBtn = e.target.closest('.cul-plate-btn, .cul-food-photo');
+            if (plateBtn) {
+                const pSrc = plateBtn.dataset.plateSrc || plateBtn.querySelector('img')?.src;
+                if (pSrc) {
+                    openLightbox(pSrc, plateBtn.getAttribute('title') || 'Prancha ilustrada');
+                    return;
                 }
-                lbImg.src = zoomTarget.src;
-                lbImg.alt = zoomTarget.alt || 'Ilustração ampliada';
-                lb.classList.add('open');
+            }
+            const zoomTarget = e.target.closest(
+                '.atlas-plate img, .creature-plate img, .web-hero-thumb, .atlas-map-stage img, .atlas-reg-preview img, .js-zoomable-img, .site-article img'
+            );
+            if (zoomTarget && !zoomTarget.closest('a') && zoomTarget.id !== 'atlas-lightbox-img' && !zoomTarget.classList.contains('home-hero-bg') && !zoomTarget.classList.contains('no-zoom')) {
+                openLightbox(zoomTarget.src, zoomTarget.alt || 'Ilustração ampliada');
                 return;
             }
             const a = e.target.closest('a[href^="#"]');

@@ -23,7 +23,7 @@ from casas_nobres_renderer import CASAS_NOBRES_CSS, CASAS_NOBRES_JS, render_casa
 from feitos_renderer import FEITOS_CSS, FEITOS_JS, render_feitos_page
 from feudos_renderer import FEUDOS_CSS, FEUDOS_JS, render_feudos_page
 from lendarios_renderer import LENDARIOS_CSS, LENDARIOS_JS, render_lendarios_page
-from cultura_renderer import CULTURA_CSS, CULTURA_JS, render_cultura_page
+from cultura_renderer import CULTURA_CSS, CULTURA_JS, render_cultura_page, _inject_k_anchors
 from global_search import GLOBAL_SEARCH_CSS, GLOBAL_SEARCH_JS, GLOBAL_SEARCH_MODAL_HTML, build_search_index_js
 from escudo_mestre import GM_SCREEN_CSS, GM_SCREEN_HTML, GM_SCREEN_JS
 from codex_linker import CODEX_CSS, build_codex_registry, link_codex_html
@@ -4945,6 +4945,7 @@ def main():
                 codex_file="Alenia_Compendio_Completo.html",
                 compendium_mode=True,
             )
+            c_inner = _inject_k_anchors(c_inner, id_prefix=f"t{idx+1}-")
             tome_anchor = f"tomo-{idx+1}"
             compendium_toc.append((2, f"{bk['num']} — {bk['title']}", tome_anchor))
             for lvl, lbl, hid in c_pub_toc:
@@ -4992,6 +4993,7 @@ def main():
                 codex_file="Alenia_Compendio_Completo.html",
                 compendium_mode=True,
             )
+            c_inner = _inject_k_anchors(c_inner, id_prefix=f"t{idx+1}-")
             tome_anchor = f"tomo-{idx+1}"
             compendium_toc.append((2, f"{bk['num']} — {bk['title']}", tome_anchor))
             for lvl, lbl, hid in c_pub_toc:
@@ -5039,6 +5041,7 @@ def main():
                 codex_file="Alenia_Compendio_Completo.html",
                 compendium_mode=True,
             )
+            c_inner = _inject_k_anchors(c_inner, id_prefix=f"t{idx+1}-")
             tome_anchor = f"tomo-{idx+1}"
             compendium_toc.append((2, f"{bk['num']} — {bk['title']}", tome_anchor))
             for lvl, lbl, hid in c_pub_toc:
@@ -5086,6 +5089,7 @@ def main():
                 codex_file="Alenia_Compendio_Completo.html",
                 compendium_mode=True,
             )
+            c_inner = _inject_k_anchors(c_inner, id_prefix=f"t{idx+1}-")
             tome_anchor = f"tomo-{idx+1}"
             compendium_toc.append((2, f"{bk['num']} — {bk['title']}", tome_anchor))
             for lvl, lbl, hid in c_pub_toc:
@@ -5133,6 +5137,7 @@ def main():
                 codex_file="Alenia_Compendio_Completo.html",
                 compendium_mode=True,
             )
+            c_inner = _inject_k_anchors(c_inner, id_prefix=f"t{idx+1}-")
             tome_anchor = f"tomo-{idx+1}"
             compendium_toc.append((2, f"{bk['num']} — {bk['title']}", tome_anchor))
             for lvl, lbl, hid in c_pub_toc:
@@ -5179,6 +5184,7 @@ def main():
                 codex_file="Alenia_Compendio_Completo.html",
                 compendium_mode=True,
             )
+            c_inner = _inject_k_anchors(c_inner, id_prefix=f"t{idx+1}-")
             tome_anchor = f"tomo-{idx+1}"
             compendium_toc.append((2, f"{bk['num']} — {bk['title']}", tome_anchor))
             for lvl, lbl, hid in c_pub_toc:

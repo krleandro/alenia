@@ -657,12 +657,21 @@ CULINARIA_JS = r"""
 
     // Open full high-res 4-dish plate in Alenia's built-in lightbox when clicking any dish photo or plate button
     function openPlateLightbox(src) {
-        const lb = document.getElementById('atlas-lightbox');
-        const lbImg = document.getElementById('atlas-lightbox-img');
-        if (lb && lbImg && src) {
-            lbImg.src = src;
-            lb.classList.add('open');
+        if (!src) return;
+        if (typeof window.aleniaOpenLightbox === 'function') {
+            window.aleniaOpenLightbox(src, 'Prancha Ilustrada — Cozinhas de Alenia');
+            return;
         }
+        const lb = document.getElementById('atlas-lightbox');
+        if (!lb) return;
+        let lbImg = document.getElementById('atlas-lightbox-img');
+        if (!lbImg) {
+            lbImg = document.createElement('img');
+            lbImg.id = 'atlas-lightbox-img';
+            lb.appendChild(lbImg);
+        }
+        lbImg.src = src;
+        lb.classList.add('open');
     }
 
     document.querySelectorAll('.cul-food-photo, .cul-plate-btn').forEach(el => {
