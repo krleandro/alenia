@@ -1320,6 +1320,13 @@ body.lendarios-mode .site-article.book-page::before {
     align-items: center;
     background: #120f0d;
 }
+.home-hero-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
 .home-hero-bg {
     position: absolute;
     inset: 0;
@@ -2294,17 +2301,10 @@ SITE_JS = r"""
     /* 5b. ANIMAÇÃO ATMOSFÉRICA 60FPS DA SOMBRA (BRASAS, CINZAS & CONTROLE DE MOVIMENTO) */
     function initSombraHeroFx() {
         const canvas = document.getElementById('sombra-fx-canvas');
-        const video = document.getElementById('sombra-hero-video');
         if (!canvas) return;
 
         const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion) {
-            if (video) { try { video.pause(); } catch (_) {} }
-            return;
-        }
-        if (video) {
-            video.play().catch(() => {});
-        }
+        if (reduceMotion) return;
 
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
@@ -2352,10 +2352,6 @@ SITE_JS = r"""
             const io = new IntersectionObserver((entries) => {
                 const vis = entries[0] && entries[0].isIntersecting;
                 running = Boolean(vis);
-                if (video) {
-                    if (vis) video.play().catch(() => {});
-                    else video.pause();
-                }
                 if (running && !rafId) tick();
             }, { threshold: 0.05 });
             io.observe(canvas);
@@ -3045,10 +3041,10 @@ def build_portal_home_html(books: list) -> str:
 
     return f"""
     <section class="home-hero">
-        <video id="sombra-hero-video" class="home-hero-bg" autoplay loop muted playsinline preload="auto" poster="assets/a_sombra_sobre_altavanne.jpg" aria-hidden="true">
-            <source src="assets/a_sombra_sobre_altavanne.webm" type="video/webm"/>
-            <source src="assets/a_sombra_sobre_altavanne.mp4" type="video/mp4"/>
-        </video>
+        <picture class="home-hero-picture" aria-hidden="true">
+            <source srcset="assets/a_sombra_sobre_altavanne.webp?v=2" type="image/webp"/>
+            <img id="sombra-hero-img" class="home-hero-bg" src="assets/a_sombra_sobre_altavanne.gif?v=2" alt="" decoding="async" fetchpriority="high"/>
+        </picture>
         <div class="home-hero-scrim"></div>
         <canvas id="sombra-fx-canvas" class="home-hero-fx" aria-hidden="true"></canvas>
         <div class="home-hero-content">
