@@ -94,6 +94,7 @@
 ## Parte II — Feras Naturais, Megafauna & Terrores Marítimos
 
 ### 8. Lobo-das-Brumas *(Pântanos Nebulosos / Floresta Negra)*
+*Predador de pelagem cinza-úmida que ronda trilhas enevoadas em silêncio, surgindo em matilha apenas quando a visibilidade cai a poucos passos.*
 - **PV**: `18` *(Golpe Devastador: `13+`)* | **Iniciativa**: `+2` | **Deslocamento**: `12m`
 - **Atributos**: `FOR 14 (+2)`, `DES 15 (+2)`, `CON 13 (+1)`, `INT 3 (-4)`, `SAB 13 (+1)`, `CAR 6 (-2)`
 - **Defesa**: Aparar `12` / Esquiva `15` / Desprevenido `10` *(Treinado `+3` Esquiva)* | **RD Especial**: `0`
@@ -101,6 +102,7 @@
 - **Em Cena**: *Sinais*: uivos abafados na névoa, pegadas grandes na lama. *Motivação*: fome e defesa de território. *Fuga*: foge diante de fogo intenso ou após perder metade da matilha. *Interação*: pode ser distraído com carne fresca ou espantado com tochas e Intimidação CD 14.
 
 ### 9. Serpente-do-Pântano *(Pântano de Voernock)*
+*Réptil largo e silencioso de escamas cor de lodo, que aguarda submerso nas águas paradas dos canais esperando passos desatentos.*
 - **PV**: `28` *(Golpe Devastador: `19+`)* | **Iniciativa**: `+3` | **Deslocamento**: `9m` *(Natação `12m`)*
 - **Atributos**: `FOR 15 (+2)`, `DES 16 (+3)`, `CON 14 (+2)`, `INT 2 (-4)`, `SAB 12 (+1)`, `CAR 4 (-3)`
 - **Defesa**: Aparar `15` / Esquiva `18` / Desprevenido `12` *(Couro Escamoso `+2`, Treinado `+3` Esquiva)* | **RD Especial**: `0`
@@ -108,6 +110,7 @@
 - **Em Cena**: *Sinais*: água parada formando círculos lentos, sapos repentinamente mudos. *Motivação*: emboscar presas quentes na água rasa. *Fuga*: mergulha na lama profunda se sofrer mais de `12` de dano em um turno. *Interação*: contornável passando por terreno seco com Sobrevivência CD 15.
 
 ### 10. Escorpião-Gigante das Dunas *(Estepes Amaldiçoadas / Gaddra)*
+*Aracnídeo encouraçado do tamanho de um mastim grande, que dorme enterrado sob a areia quente e caça à noite pelas vibrações dos cascos.*
 - **PV**: `38` *(Golpe Devastador: `26+`)* | **Iniciativa**: `+1` | **Deslocamento**: `9m`
 - **Atributos**: `FOR 16 (+3)`, `DES 12 (+1)`, `CON 16 (+3)`, `INT 2 (-4)`, `SAB 10 (0)`, `CAR 3 (-4)`
 - **Defesa**: Aparar `16` / Esquiva `16` / Desprevenido `15` *(Carapaça Natural `+5`)* | **RD Especial**: `0`

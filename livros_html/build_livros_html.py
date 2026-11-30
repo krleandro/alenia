@@ -24,6 +24,7 @@ from feitos_renderer import FEITOS_CSS, FEITOS_JS, render_feitos_page
 from feudos_renderer import FEUDOS_CSS, FEUDOS_JS, render_feudos_page
 from lendarios_renderer import LENDARIOS_CSS, LENDARIOS_JS, render_lendarios_page
 from cultura_renderer import CULTURA_CSS, CULTURA_JS, render_cultura_page, _inject_k_anchors
+from bestiario_renderer import BESTIARIO_CSS, BESTIARIO_JS, render_bestiario_page
 from global_search import GLOBAL_SEARCH_CSS, GLOBAL_SEARCH_JS, GLOBAL_SEARCH_MODAL_HTML, build_search_index_js
 from escudo_mestre import GM_SCREEN_CSS, GM_SCREEN_HTML, GM_SCREEN_JS
 from codex_linker import CODEX_CSS, build_codex_registry, link_codex_html
@@ -96,9 +97,9 @@ BOOKS = [
         "num": "TOMO IV • MESTRE",
         "short": "Bestiário",
         "title": "Bestiário & Ameaças",
-        "subtitle": "Acesso Restrito ao Mestre • 49 Ameaças Auditadas & 49 Pinturas Exclusivas",
+        "subtitle": "Galeria Ilustrada Aberta (49 Pinturas) • Fichas de Combate Seladas em AES-256",
         "epigraph": "“A maioria das feras que matam viajantes usa botas de couro e fala sua própria língua.”",
-        "desc": "Área Restrita ao Mestre: 49 fichas completas e ilustradas (humanos, fauna perigosa genérica — lobo, leão, tigre, urso, águia, elefante, rinoceronte, crocodilo, tubarão e enxames — megafauna, folclore sombrio e agentes ocultos), protegidas por criptografia AES-256.",
+        "desc": "49 criaturas ilustradas em coluna única com pintura e descrição abertas para a mesa, e fichas de combate + notas Em Cena criptografadas em AES-256 para o Mestre (humanos, fauna genérica, feras de Alenia, folclore sombrio e agentes ocultos).",
         "cover_map": "assets/capa_04_bestiario.jpg",
         "gm_only": True,
     },
@@ -4753,7 +4754,56 @@ def main():
         web_hero_html = build_web_hero(bk["title"], bk["subtitle"], bk["epigraph"], bk["cover_map"], bk["out"])
         bc_only_html = _build_breadcrumbs_only(bk["title"], bk["out"])
 
-        if bk["gm_only"] and GM_PASSWORD:
+        if bk["out"] == "04_Bestiario_de_Alenia.html":
+            best_body, best_toc = render_bestiario_page(
+                bk,
+                md_content,
+                {
+                    "md_to_html": md_to_html,
+                    "inline_md": inline_md,
+                    "slugify": slugify,
+                    "encrypt_payload": encrypt_payload,
+                    "gm_password": GM_PASSWORD,
+                    "bestiary_plates": BESTIARY_PLATES,
+                    "link_codex_fn": lambda h: link_codex_html(h, bk["out"], get_codex_registry(), compendium_mode=False, allow_gm_names=True),
+                    "lock_svg": ICONS["lock"],
+                },
+            )
+            full_doc = wrap_html_doc(
+                bk["title"],
+                bk["out"],
+                best_body,
+                toc_items=best_toc,
+                force_sidebar=True,
+                enable_book_reader=False,
+                extra_css=BESTIARIO_CSS,
+                extra_js=BESTIARIO_JS,
+                body_extra_class="bestiario-mode",
+                page_hero_html=web_hero_html,
+            )
+            with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
+                f.write(full_doc)
+            print(f"[OK] {bk['out']:34s} (COLUNA UNICA • 49 PINTURAS ABERTAS + FICHAS AES-256)")
+
+            c_secret_html, c_secret_toc = md_to_html(md_content, id_prefix=f"t{idx+1}-", card_h3=False, inject_maps=False, inject_bestiary_plates=True)
+            tome_anchor = f"tomo-{idx+1}"
+            compendium_toc.append((2, f"[Mestre] {bk['title']}", tome_anchor))
+            c_toc_only_h2 = [(3, lbl, hid) for lvl, lbl, hid in c_secret_toc if lvl == 2]
+            c_gated = make_gm_gate_block(
+                bk["title"],
+                "Seção restrita ao Mestre dentro do Compêndio. Insira a senha para revelar.",
+                c_secret_html,
+                render_toc_items(c_toc_only_h2),
+                codex_file="Alenia_Compendio_Completo.html",
+                compendium_mode=True,
+            )
+            compendium_parts.append(
+                f'<section id="{tome_anchor}" class="tome-divider">'
+                f'{build_cover(bk["num"], bk["title"], bk["subtitle"], bk["epigraph"], bk["cover_map"])}'
+                f'{c_gated}'
+                f'</section>'
+            )
+        elif bk["gm_only"] and GM_PASSWORD:
             secret_html, secret_toc = md_to_html(md_content, id_prefix="", card_h3=card_h3, inject_maps=inject_maps, inject_bestiary_plates=inject_bestiary)
             if bk["out"] == "07_Aventura_Inicial.html":
                 secret_html = (
