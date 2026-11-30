@@ -224,6 +224,16 @@ a.codex-ref.codex-x:hover {
     border-color: #4d220e;
     color: #fff7e6;
 }
+a.codex-ref.codex-k {
+    background: rgba(132, 92, 34, 0.13);
+    border-color: rgba(166, 122, 48, 0.44);
+    color: #5b3c12;
+}
+a.codex-ref.codex-k:hover {
+    background: #7d5318;
+    border-color: #54370e;
+    color: #fff7e6;
+}
 a.codex-ref.codex-tome {
     font-family: inherit;
     font-size: inherit;
@@ -296,6 +306,7 @@ TOMO_ROMAN_MAP = {
     "XVI": ("16_Feitos_de_Fe_Status_e_Submundo.html", "Tomo XVI — O Peso do Nome, do Voto e da Sombra"),
     "XVII": ("17_Feudos_Regencias_e_Intrigas.html", "Tomo XVII — Atlas Feudal, Regências e Intrigas"),
     "XVIII": ("18_Animais_Lendarios_de_Alenia.html", "Tomo XVIII — Colossos, Presságios e Caças Lendárias"),
+    "XIX": ("19_Guia_Cultural_de_Alenia.html", "Tomo XIX — Guia Cultural das Cinco Terras"),
 }
 
 # Book index prefix inside Alenia_Compendio_Completo.html (matches id_prefix=f"t{idx+1}-")
@@ -318,6 +329,7 @@ COMPENDIUM_PREFIX = {
     "L": "t17-",
     "Z": "t17-",
     "X": "t18-",
+    "K": "t19-",
 }
 
 # Target HTML file for each codex family
@@ -340,6 +352,7 @@ FAMILY_FILE = {
     "L": "17_Feudos_Regencias_e_Intrigas.html",
     "Z": "17_Feudos_Regencias_e_Intrigas.html",
     "X": "18_Animais_Lendarios_de_Alenia.html",
+    "K": "19_Guia_Cultural_de_Alenia.html",
 }
 
 FAMILY_LABEL = {
@@ -361,12 +374,13 @@ FAMILY_LABEL = {
     "L": "Feudo e Senhorio de Alenia",
     "Z": "Frente de Litígio e Intriga",
     "X": "Animal Lendário Único",
+    "K": "Item Cultural & Prótese",
 }
 
 
 def build_codex_registry(root_dir: str) -> dict:
     """Scan canonical markdown books once to build {code: display_name} lookup tables."""
-    reg = {"H": {}, "C": {}, "A": {}, "B": {}, "T": {}, "N": {}, "E": {}, "M": {}, "F": {}, "D": {}, "G": {}, "S": {}, "V": {}, "U": {}, "P": {}, "L": {}, "Z": {}, "X": {}, "N_GM": set()}
+    reg = {"H": {}, "C": {}, "A": {}, "B": {}, "T": {}, "N": {}, "E": {}, "M": {}, "F": {}, "D": {}, "G": {}, "S": {}, "V": {}, "U": {}, "P": {}, "L": {}, "Z": {}, "X": {}, "K": {}, "N_GM": set()}
 
     # 1. Herbário H01–H64
     herb_path = os.path.join(root_dir, "10_Herbario_de_Seleni.md")
@@ -455,6 +469,13 @@ def build_codex_registry(root_dir: str) -> dict:
         for m in re.finditer(r"^###\s+(X(?:0[1-9]|1[0-2]))\s+[—–-]\s+(.+)$", txt, flags=re.M):
             reg["X"][m.group(1)] = re.sub(r"\*+|`", "", m.group(2)).strip()
 
+    # 10. Guia Cultural das Cinco Terras (K01–K30)
+    cult_path = os.path.join(root_dir, "19_Guia_Cultural_de_Alenia.md")
+    if os.path.exists(cult_path):
+        txt = open(cult_path, "r", encoding="utf-8").read()
+        for m in re.finditer(r"^\|\s*`?(K(?:0[1-9]|[12][0-9]|30))`?\s*\|\s*([^|]+?)\s*\|", txt, flags=re.M):
+            reg["K"][m.group(1)] = re.sub(r"\*+|`", "", m.group(2)).strip()
+
     return reg
 
 
@@ -478,7 +499,8 @@ _TOKEN_RE = re.compile(
     r"|L(?:0[1-9]|1[0-9]|2[0-2])"
     r"|Z0[1-8]"
     r"|X(?:0[1-9]|1[0-2])"
-    r"|Tomo\s+(?:XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)"
+    r"|K(?:0[1-9]|[12][0-9]|30)"
+    r"|Tomo\s+(?:XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)"
     r")\b"
 )
 
@@ -501,6 +523,8 @@ _SKIP_CLASSES = {
     "feudos-stat-pill",
     "lend-code",
     "lend-stat-pill",
+    "cult-pill",
+    "cult-kicker",
     "idx-code",
     "book-kicker",
     "cul-kicker",

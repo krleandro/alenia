@@ -26,10 +26,11 @@ BOOK_CATEGORY_MAP = {
     "16_Feitos_de_Fe_Status_e_Submundo.html": "regras",
     "17_Feudos_Regencias_e_Intrigas.html": "feudos",
     "18_Animais_Lendarios_de_Alenia.html": "bestiario",
+    "19_Guia_Cultural_de_Alenia.html": "cenario",
 }
 
 CODEX_CODE_RE = re.compile(
-    r"\b(H\d{2}|C\d{2}|A\d{2}|E\d{2}|M\d{2}|F\d{2}|D\d{2}|G\d{2}|S0[1-5]|V0[1-5]|U0[1-5]|P\d{2}|L\d{2}|Z0[1-8]|X(?:0[1-9]|1[0-2])|T\d{3}|N\d{3})\b"
+    r"\b(H\d{2}|C\d{2}|A\d{2}|E\d{2}|M\d{2}|F\d{2}|D\d{2}|G\d{2}|S0[1-5]|V0[1-5]|U0[1-5]|P\d{2}|L\d{2}|Z0[1-8]|X(?:0[1-9]|1[0-2])|K(?:0[1-9]|[12][0-9]|30)|T\d{3}|N\d{3})\b"
 )
 
 
@@ -70,7 +71,7 @@ class _BookSectionExtractor(HTMLParser):
     SKIP_CONTAINERS = {
         "lend-planner", "lend-toolbar", "feudos-explorer", "feudos-roller-bar", "feudos-toolbar",
         "feitos-inspector", "feitos-toolbar", "cn-simulator", "cn-toolbar", "nav-toolbar",
-        "gn-toolbar", "cul-toolbar", "chronicle-toolbar", "cover-page",
+        "gn-toolbar", "cul-toolbar", "chronicle-toolbar", "cult-toolbar", "cover-page",
     }
 
     def __init__(self):
@@ -267,6 +268,15 @@ def build_search_index_js(out_dir: str, books_meta: list) -> int:
             "u": "18_Animais_Lendarios_de_Alenia.html#planejador-cacada",
             "s": "Prepare rastreamento, isca, terreno, lança com travessa, redes lastradas e troféus políticos dos 12 soberanos únicos.",
             "kw": "cacada rastreio isca trofeu soberanos lendarios",
+        },
+        {
+            "t": "Guia Cultural das Cinco Terras (Higiene, Medicina, Próteses, Vestes & Festivais)",
+            "c": "CULTURA",
+            "b": "Tomo XIX • Guia Cultural",
+            "cat": "cenario",
+            "u": "19_Guia_Cultural_de_Alenia.html",
+            "s": "Explore costumes de 6 regiões com 26 pranchas ilustradas: higiene (pentes, escovas, estrígis, kohl), cirurgia e próteses improvisadas, trajes, festivais, ritos funerários e catálogo K01–K30.",
+            "kw": "higiene medicina proteses indumentaria calcados festivais ritos funerais etiqueta jogos musica",
         },
     ]
 

@@ -50,6 +50,7 @@ PILLARS = [
         "summary": "Geopolítica, mapas, feudos, linha do tempo e culturas humanas",
         "items": [
             ("02_Livro_do_Cenario.html", "Cenário & Atlas Continental", "Os 4 reinos, 6 crises de 418 EF e mapas regionais"),
+            ("19_Guia_Cultural_de_Alenia.html", "Guia Cultural & Costumes", "Higiene, medicina, próteses, vestes, festivais e ritos nas 6 regiões"),
             ("17_Feudos_Regencias_e_Intrigas.html", "Feudos, Regências & Intrigas", "22 domínios (L01–L22) e 8 frentes quentes (Z01–Z08)"),
             ("11_Cronica_das_Terras_e_das_Mares.html", "Crônica das Terras e das Marés", "Linha do tempo interativa com 100 marcos (T001–T100)"),
             ("16_Feitos_de_Fe_Status_e_Submundo.html", "Fé, Status & Submundo", "Progressão por Feitos nos graus 1 a 5 e tradições"),
@@ -2858,6 +2859,7 @@ def build_portal_home_html(books: list) -> str:
 
     mundo_cards = render_module_cards([
         "02_Livro_do_Cenario.html",
+        "19_Guia_Cultural_de_Alenia.html",
         "17_Feudos_Regencias_e_Intrigas.html",
         "11_Cronica_das_Terras_e_das_Mares.html",
         "16_Feitos_de_Fe_Status_e_Submundo.html",
@@ -2939,6 +2941,7 @@ def build_portal_home_html(books: list) -> str:
                     <p>Navegue pelos 22 feudos, 100 figuras históricas, estaleiros navais, botânica medicinal e tradições à mesa de 418 EF.</p>
                 </div>
                 <div class="journey-links">
+                    <a class="journey-pill" href="19_Guia_Cultural_de_Alenia.html">Guia Cultural</a>
                     <a class="journey-pill" href="17_Feudos_Regencias_e_Intrigas.html">22 Feudos</a>
                     <a class="journey-pill" href="13_Grandes_Nomes_e_Feitos_de_Alenia.html">100 Nomes</a>
                     <a class="journey-pill" href="11_Cronica_das_Terras_e_das_Mares.html">Linha do Tempo</a>

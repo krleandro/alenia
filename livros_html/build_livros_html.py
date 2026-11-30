@@ -23,6 +23,7 @@ from casas_nobres_renderer import CASAS_NOBRES_CSS, CASAS_NOBRES_JS, render_casa
 from feitos_renderer import FEITOS_CSS, FEITOS_JS, render_feitos_page
 from feudos_renderer import FEUDOS_CSS, FEUDOS_JS, render_feudos_page
 from lendarios_renderer import LENDARIOS_CSS, LENDARIOS_JS, render_lendarios_page
+from cultura_renderer import CULTURA_CSS, CULTURA_JS, render_cultura_page
 from global_search import GLOBAL_SEARCH_CSS, GLOBAL_SEARCH_JS, GLOBAL_SEARCH_MODAL_HTML, build_search_index_js
 from escudo_mestre import GM_SCREEN_CSS, GM_SCREEN_HTML, GM_SCREEN_JS
 from codex_linker import CODEX_CSS, build_codex_registry, link_codex_html
@@ -267,6 +268,18 @@ BOOKS = [
         "epigraph": "“Os bichos comuns correm da tocha e caem na primeira cova; estes doze sobreviveram aos reis que puseram preço nas suas cabeças porque aprenderam o cheiro do ferro, o alcance de uma besta e a pressa tola dos homens.”",
         "desc": "Tratado naturalista e guia de caça dos 12 Animais Lendários Únicos (X01–X12): Cervo-de-Escória, Velho Kragh, Sombra-Salobra, Javali-de-Muralha, Cão-Rei de Carniça, Águia-Quebra-Ossos, Velho Quilha-Branca, Imperatriz Vermelha, Encouraçado do Recife, Manta-Fantasma, Salamandra-de-Furna e Serpente-de-Âmbar — com 12 gravuras, Planejador Tático e Caderno do Mestre selado.",
         "cover_map": "assets/capa_18_lendarios_alenia.jpg",
+        "gm_only": False,
+    },
+    {
+        "src": "19_Guia_Cultural_de_Alenia.md",
+        "out": "19_Guia_Cultural_de_Alenia.html",
+        "num": "TOMO XIX",
+        "short": "Guia Cultural",
+        "title": "Guia Cultural das Cinco Terras",
+        "subtitle": "Higiene, Medicina & Próteses, Indumentária, Festivais, Ritos, Etiqueta & Jogos nas 6 Zonas Culturais",
+        "epigraph": "“Um mapa mostra o rio e a muralha; mas é o pente de osso no bolso, a forma como se lava o sal das mãos, o jeito de amarrar uma bota ou de enterrar um pai que revela de que terra um homem veio.”",
+        "desc": "Almanaque etnográfico com 26 pranchas ilustradas separadas por região (Aurora, Conselho das Copas, Corallis, Gaddra, Kalis e Fronteira & Gente do Mar): higiene, medicina realista e próteses improvisadas, vestes e calçados, festivais, ritos de passagem, etiqueta, jogos, catálogo K01–K30 e caderno selado do Mestre.",
+        "cover_map": "assets/capa_19_guia_cultural_alenia.jpg",
         "gm_only": False,
     },
 ]
@@ -2609,6 +2622,7 @@ def sync_assets():
         (os.path.join(ROOT_DIR, "capas", "capa_16_feitos_alenia.jpg"), "capa_16_feitos_alenia.jpg"),
         (os.path.join(ROOT_DIR, "capas", "capa_17_feudos_alenia.jpg"), "capa_17_feudos_alenia.jpg"),
         (os.path.join(ROOT_DIR, "capas", "capa_18_lendarios_alenia.jpg"), "capa_18_lendarios_alenia.jpg"),
+        (os.path.join(ROOT_DIR, "capas", "capa_19_guia_cultural_alenia.jpg"), "capa_19_guia_cultural_alenia.jpg"),
     ]
     for fn in sorted(os.listdir(os.path.join(ROOT_DIR, "ilustracoes"))) if os.path.isdir(os.path.join(ROOT_DIR, "ilustracoes")) else []:
         if fn.lower().endswith((".jpg", ".jpeg", ".png")):
@@ -2616,6 +2630,13 @@ def sync_assets():
     for src, dst_name in copies:
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(ASSETS_DIR, dst_name))
+    cult_src_dir = os.path.join(ROOT_DIR, "cultura")
+    if os.path.isdir(cult_src_dir):
+        cult_dst_dir = os.path.join(ASSETS_DIR, "cultura")
+        os.makedirs(cult_dst_dir, exist_ok=True)
+        for fn in sorted(os.listdir(cult_src_dir)):
+            if fn.lower().endswith((".jpg", ".jpeg", ".png")):
+                shutil.copy2(os.path.join(cult_src_dir, fn), os.path.join(cult_dst_dir, fn))
 
 
 def slugify(text: str) -> str:
@@ -2681,6 +2702,7 @@ def rewrite_link(url: str) -> str:
         "16_Feitos_de_Fe_Status_e_Submundo.md": "16_Feitos_de_Fe_Status_e_Submundo.html",
         "17_Feudos_Regencias_e_Intrigas_de_Alenia.md": "17_Feudos_Regencias_e_Intrigas.html",
         "18_Animais_Lendarios_de_Alenia.md": "18_Animais_Lendarios_de_Alenia.html",
+        "19_Guia_Cultural_de_Alenia.md": "19_Guia_Cultural_de_Alenia.html",
     }
     for k, v in mapping.items():
         if k in url:
@@ -2745,8 +2767,8 @@ def split_md_with_gm_sections(md_text: str):
             lvl = len(m_h.group(1))
             plain = re.sub(r"\*+|`", "", m_h.group(2).strip())
             starts_gm = (
-                (lvl == 2 and any(plain.startswith(p) for p in GM_SECTION_H2_PREFIXES)) or
-                (lvl == 3 and any(plain.startswith(p) for p in GM_SECTION_H3_PREFIXES))
+                (lvl == 2 and any(plain.lower().startswith(p.lower()) for p in GM_SECTION_H2_PREFIXES)) or
+                (lvl == 3 and any(plain.lower().startswith(p.lower()) for p in GM_SECTION_H3_PREFIXES))
             )
             if starts_gm:
                 flush()
@@ -5102,6 +5124,52 @@ def main():
             with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
                 f.write(full_doc)
             print(f"[OK] {bk['out']:34s} (12 LENDARIOS UNICOS + PLANEJADOR • {len(lend_toc)} secoes + CADERNO AES-256)")
+
+            c_inner, c_pub_toc = render_public_doc_with_sealed_sections(
+                md_content,
+                id_prefix=f"t{idx+1}-",
+                card_h3=False,
+                inject_maps=False,
+                codex_file="Alenia_Compendio_Completo.html",
+                compendium_mode=True,
+            )
+            tome_anchor = f"tomo-{idx+1}"
+            compendium_toc.append((2, f"{bk['num']} — {bk['title']}", tome_anchor))
+            for lvl, lbl, hid in c_pub_toc:
+                if lvl == 2:
+                    compendium_toc.append((3, lbl, hid))
+            compendium_parts.append(
+                f'<section id="{tome_anchor}" class="tome-divider">'
+                f'{build_cover(bk["num"], bk["title"], bk["subtitle"], bk["epigraph"], bk["cover_map"])}'
+                f'{c_inner}'
+                f'</section>'
+            )
+        elif bk["out"] == "19_Guia_Cultural_de_Alenia.html":
+            cult_body, cult_toc = render_cultura_page(
+                bk,
+                md_content,
+                {
+                    "inline_md": inline_md,
+                    "md_to_html": md_to_html,
+                    "make_gm_gate_block": make_gm_gate_block,
+                    "render_toc_items": render_toc_items,
+                },
+            )
+            full_doc = wrap_html_doc(
+                bk["title"],
+                bk["out"],
+                cult_body,
+                cult_toc,
+                force_sidebar=True,
+                enable_book_reader=False,
+                extra_css=CULTURA_CSS,
+                extra_js=CULTURA_JS,
+                body_extra_class="cultura-mode",
+                page_hero_html=bc_only_html,
+            )
+            with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
+                f.write(full_doc)
+            print(f"[OK] {bk['out']:34s} (GUIA CULTURAL • 26 PRANCHAS • {len(cult_toc)} secoes + CADERNO AES-256)")
 
             c_inner, c_pub_toc = render_public_doc_with_sealed_sections(
                 md_content,
