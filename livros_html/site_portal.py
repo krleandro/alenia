@@ -101,7 +101,7 @@ PILLARS = [
         "icon": "lock",
         "summary": "Dossiês criptografados em AES-256-GCM exclusivos para condução",
         "items": [
-            ("04_Bestiario_de_Alenia.html", "Bestiário & Ameaças do Mundo", "31 fichas auditadas e ilustradas de antagonistas e feras (Selado)"),
+            ("04_Bestiario_de_Alenia.html", "Bestiário & Ameaças do Mundo", "49 fichas auditadas e ilustradas de antagonistas, feras e fauna perigosa (Selado)"),
             ("07_Aventura_Inicial.html", "Aventura: Cinzas no Estuário", "Campanha introdutória completa entre Merlinport e Specula (Selado)"),
             ("08_Acervo_Oculto_de_Sellene.html", "O Acervo Oculto de Sellene", "Segredos da Coroa, A Sombra, Ferraur, Thanatos e Incognito (Selado)"),
         ],
@@ -2363,7 +2363,7 @@ SITE_JS = r"""
             </div>
             <span class="catalog-count">${cards.length} itens</span>
         `;
-        const firstH2 = article.querySelector('h2') || article.firstElementChild;
+        const firstH2 = article.querySelector('.gm-unlocked-content h2') || article.querySelector('h2:not(.gm-gate-title)') || article.firstElementChild;
         if (firstH2 && firstH2.parentNode) firstH2.parentNode.insertBefore(bar, firstH2);
         else article.prepend(bar);
 

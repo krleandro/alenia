@@ -326,3 +326,193 @@
   - *Lâmina da Coroa Partida (Adamante)*: `+17` (`3d8 + 6` [Maestria Épica + Adamante], `18–20 / ×2`; ignora até `3` de RD Especial; **Múltiplas Ações**: até **2 golpes com `+6`** ou **3 golpes com `+2`**)
   - *Chamado da Comunhão (Alcance 18m)*: força até 3 alvos a testarem **SAB CD 20** *(soma `Fé Verdadeira`)* ou sofrerem `3d6` de desgaste psíquico e `-2` em testes por 1 rodada, ouvindo a voz de pessoas amadas pedindo que baixem as armas.
 - **Em Cena**: *Sinais*: temperatura despenca, ecos de centenas de vozes sussurrando memórias gentis, cinzas subindo lentamente contra a gravidade. *Motivação*: abolir a morte e a solidão humana sob sua vontade unificada. *Fuga*: se o avatar for destruído enquanto o núcleo da colônia permanecer intacto, sua consciência recua para a rede. *Interação*: oferece acordos genuinamente tentadores aos PJs (devolver um aliado morto, curar uma cicatriz permanente ou poupar uma cidade inteira em troca de colaboração) — e dissidentes presos dentro da Comunhão podem ajudar os jogadores a enfraquecê-lo se forem ouvidos.
+
+---
+
+## Parte VI — Fauna Perigosa Genérica *(Animais Comuns de Campanha)*
+
+> [!NOTE]
+> Animais reais e perigosos prontos para uso imediato em estradas, caçadas, savanas, rios, mares e porões de qualquer região de Alenia. Todas as fichas respeitam rigorosamente `Defesa = 10 + Mod(DES) + Armadura Natural + Treino` e `RD Especial = 0` (animais comuns jamais têm armadura sobrenatural; couro grosso entra na Defesa e nos Pontos de Vida).
+
+### 32. Lobo Cinzento *(Matas de Aurora, Aeraneas e Fronteira Norte)*
+*Predador social astuto que raramente ataca sozinho, mas cerca viajantes feridos ou cavalos cansados ao anoitecer.*
+- **PV**: `14` *(Golpe Devastador: `10+`)* | **Iniciativa**: `+2` | **Deslocamento**: `12m`
+- **Atributos**: `FOR 12 (+1)`, `DES 15 (+2)`, `CON 12 (+1)`, `INT 3 (-4)`, `SAB 13 (+1)`, `CAR 6 (-2)`
+- **Defesa**: Aparar `12` / Esquiva `15` / Desprevenido `10` *(Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Mordida*: `+4` (`1d6 + 1`, `20 / ×2`; alvo faz Atletismo/FOR CD 12 ou cai derrubado)
+- **Habilidade — Tática de Matilha**: recebe `+2` no ataque quando outro lobo estiver adjacente ao mesmo alvo.
+- **Em Cena**: *Sinais*: uivos distantes em resposta uns aos outros, trilhas de patas em fila única na lama ou neve. *Motivação*: fome de inverno e proteção da toca. *Fuga*: foge se metade da matilha cair ou diante de fogo vivo agitado com firmeza. *Interação*: distráivel com carne crua ou afastável mantendo fogueira alta e Intimidação CD 13.
+
+### 33. Cão de Guerra / Mastim Treinado *(Guarnições, Cortes e Caravanas)*
+*Mastim pesado com coleira de ferro cravejada, treinado para imobilizar invasores, farejar fugitivos e proteger comboios.*
+- **PV**: `20` *(Golpe Devastador: `14+`)* | **Iniciativa**: `+2` | **Deslocamento**: `10,5m`
+- **Atributos**: `FOR 15 (+2)`, `DES 14 (+2)`, `CON 14 (+2)`, `INT 3 (-4)`, `SAB 12 (+1)`, `CAR 7 (-2)`
+- **Defesa**: Aparar `14` / Esquiva `17` / Desprevenido `12` *(Coleira/Peitoral de Couro `+2`, Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Mandíbula de Trava*: `+5` (`1d6 + 2`, `20 / ×2`; ao acertar, trava o braço ou perna — alvo fica **Agarrado** até vencer Atletismo CD 14 ou matar o cão)
+- **Habilidade — Faro Treinado**: recebe `+4` em Percepção/Sobrevivência para rastrear fugitivos ou detectar invasores ocultos contra o vento.
+- **Em Cena**: *Sinais*: latidos graves e ritmados, tilintar de corrente pesada no pátio. *Motivação*: obedecer ao adestrador e proteger o território designado. *Fuga*: recua apenas sob comando do mestre ou abaixo de `6 PV`. *Interação*: acalmável por quem domina Adestramento CD 15, conhece a voz do dono ou oferece carne temperada com sonífero do Herbário (`H31`).
+
+### 34. Javali Selvagem *(Bosques de Aurora, Conselho das Copas e Dahrma)*
+*Cachaço musculoso, temperamental e incrivelmente resistente; quando ferido, investe sem medo contra lanças.*
+- **PV**: `22` *(Golpe Devastador: `15+`)* | **Iniciativa**: `+1` | **Deslocamento**: `10,5m`
+- **Atributos**: `FOR 15 (+2)`, `DES 12 (+1)`, `CON 16 (+3)`, `INT 2 (-4)`, `SAB 11 (0)`, `CAR 5 (-3)`
+- **Defesa**: Aparar `13` / Esquiva `16` / Desprevenido `12` *(Couro Rijo `+2`, Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Presas Curvas*: `+5` (`1d8 + 2`, `19–20 / ×2`; em investida de `6m+`, soma `+1d6` e derruba o alvo com Atletismo CD 14)
+- **Habilidade — Fúria Teimosa**: uma vez por encontro, ao ser reduzido a `0 PV` por um golpe não crítico, permanece de pé com `1 PV` para realizar um último ataque furioso antes de tombar.
+- **Em Cena**: *Sinais*: solo profundamente revirado em busca de raízes, troncos esfregados com lama a meio metro do chão. *Motivação*: defender ninhada ou território de alimentação. *Fuga*: afasta-se se os viajantes subirem em árvores/pedras e deixarem rota livre. *Interação*: caçadores usam lanças com travessa para conter a investida e evitar que o animal deslize pela haste até o portador.
+
+### 35. Urso Pardo *(Serras Temperadas, Floresta Negra e Norte)*
+*Predador onívoro de `300 kg` capaz de correr mais rápido que um homem e partir escudos com um único golpe.*
+- **PV**: `42` *(Golpe Devastador: `29+`)* | **Iniciativa**: `+1` | **Deslocamento**: `10,5m`
+- **Atributos**: `FOR 18 (+4)`, `DES 12 (+1)`, `CON 17 (+3)`, `INT 2 (-4)`, `SAB 12 (+1)`, `CAR 6 (-2)`
+- **Defesa**: Aparar `14` / Esquiva `17` / Desprevenido `13` *(Couro e Pelagem Espessa `+3`, Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Patada*: `+7` (`1d8 + 4`, `20 / ×2`; alvo faz Atletismo CD 15 ou cai derrubado)
+  - *Mordida*: `+7` (`1d8 + 4`, `20 / ×2`)
+- **Habilidade — Abraço Esmagador**: se acertar um alvo derrubado ou agarrado, pode esmagá-lo automaticamente causando `1d8 + 4` no início de cada turno até o alvo escapar (Atletismo CD 16).
+- **Em Cena**: *Sinais*: marcas profundas de garras em troncos, fezes com frutos e espinhas de peixe perto de riachos. *Motivação*: proteger filhotes, defender carcaça ou buscar alimento antes do inverno. *Fuga*: recua para a mata fechada se ficar abaixo de `14 PV` ou diante de fogo e barulho coordenado. *Interação*: raramente caça humanos sem provocação; recuar devagar falando em tom baixo e firme (sem correr) evita o ataque.
+
+### 36. Leão *(Savanas Secas e Cânions ao Sul de Gaddra)*
+*Grande felino social que caça em coordenação ao crepúsculo; o macho defende o bando, as fêmeas fecham o cerco.*
+- **PV**: `34` *(Golpe Devastador: `23+`)* | **Iniciativa**: `+3` | **Deslocamento**: `13,5m`
+- **Atributos**: `FOR 17 (+3)`, `DES 16 (+3)`, `CON 15 (+2)`, `INT 3 (-4)`, `SAB 13 (+1)`, `CAR 10 (0)`
+- **Defesa**: Aparar `14` / Esquiva `17` / Desprevenido `11` *(Couro Firme `+1`, Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Garras em Salto*: `+6` (`1d8 + 3`, `20 / ×2`; se saltar `6m+`, tenta derrubar com Atletismo CD 15 e desfere mordida bônus com `+4`)
+  - *Mordida na Garganta*: `+6` (`1d10 + 3`, `19–20 / ×2`)
+- **Habilidade — Rugido Territorial**: uma vez por cena, solta um rugido grave que ecoa por quilômetros; montarias e criaturas a até `12m` fazem SAB CD 13 ou hesitam (`-2` em ataques por 1 rodada).
+- **Em Cena**: *Sinais*: capim alto achatado, antílopes fugindo em massa, rugido baixo ao pôr do sol. *Motivação*: caça de subsistência e domínio do território. *Fuga*: abandona a presa se sofrer `18+` de dano ou se o bando enfrentar formação fechada de lanças e tochas. *Interação*: guias de Gaddra erguem fogueiras em círculo com espinheiros secos e evitam caminhar ao crepúsculo perto de bebedouros.
+
+### 37. Tigre *(Matas Fechadas, Selvas Costeiras e Encostas Úmidas)*
+*Maior e mais silencioso dos felinos solitários; embosca pelas costas e arrasta presas mais pesadas que ele próprio.*
+- **PV**: `38` *(Golpe Devastador: `26+`)* | **Iniciativa**: `+4` | **Deslocamento**: `12m`
+- **Atributos**: `FOR 18 (+4)`, `DES 17 (+3)`, `CON 16 (+3)`, `INT 3 (-4)`, `SAB 14 (+2)`, `CAR 9 (-1)`
+- **Defesa**: Aparar `14` / Esquiva `17` / Desprevenido `11` *(Couro Firme `+1`, Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Salto Emboscado*: `+7` (`1d10 + 4`, `19–20 / ×2`; contra alvo surpreso soma `+1d8` e derruba com Atletismo CD 16)
+  - *Mordida Esmagadora*: `+7` (`1d10 + 4`, `19–20 / ×2`; agarra o pescoço de alvos derrubados, Atletismo CD 16)
+- **Habilidade — Predador Invisível**: recebe `+5` em Furtividade em vegetação densa ou penumbra.
+- **Em Cena**: *Sinais*: silêncio súbito de macacos e aves, pegadas largas sem marca de garra na margem do rio. *Motivação*: caça solitária — raramente ataca grupos grandes e atentos, exceto se velho/ferido (devorador de homens). *Fuga*: recua imediatamente se a emboscada falhar e receber dano severo (`15+`). *Interação*: lenhadores das fronteiras usam máscaras pintadas na nuca para desencorajar o bote pelas costas.
+
+### 38. Pantera / Leopardo Caçador *(Copas das Árvores, Colinas e Ruínas)*
+*Ágil, furtivo e capaz de escalar troncos verticais carregando sua presa inteira na boca.*
+- **PV**: `24` *(Golpe Devastador: `17+`)* | **Iniciativa**: `+4` | **Deslocamento**: `13,5m` *(Escalada `9m`)*
+- **Atributos**: `FOR 14 (+2)`, `DES 18 (+4)`, `CON 13 (+1)`, `INT 3 (-4)`, `SAB 14 (+2)`, `CAR 8 (-1)`
+- **Defesa**: Aparar `15` / Esquiva `18` / Desprevenido `11` *(Couro Ágil `+1`, Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Bote das Alturas*: `+7` (`1d6 + 2`, `19–20 / ×2`, ataque Ágil DES `+4` + Treinado `+3`, dano com FOR `+2`; `+1d6` se saltar de galho ou muro acima do alvo)
+  - *Mordida*: `+7` (`1d6 + 2`, `20 / ×2`)
+- **Em Cena**: *Sinais*: carcaça de cabra ou cervo pendurada em forquilha alta de árvore, ramos balançando sem vento. *Motivação*: emboscar presas isoladas à noite. *Fuga*: foge para o alto das copas assim que fica com metade do PV. *Interação*: facilmente afugentado por lanternas fortes erguidas para cima e cães de guarda alertas.
+
+### 39. Águia-Real *(Penhascos de Rubecina, Altas Torres e Costa)*
+*Ave de rapina majestosa de garras perfurantes, usada por falcoeiros nobres ou defendendo ninhos em escarpas.*
+- **PV**: `12` *(Golpe Devastador: `9+`)* | **Iniciativa**: `+4` | **Deslocamento**: `3m` *(Voo `21m`)*
+- **Atributos**: `FOR 11 (0)`, `DES 18 (+4)`, `CON 11 (0)`, `INT 3 (-4)`, `SAB 15 (+2)`, `CAR 9 (-1)`
+- **Defesa**: Aparar `14` / Esquiva `17` / Desprevenido `10` *(Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Garras em Rasante*: `+7` (`1d6`, `19–20 / ×2`, ataque Ágil DES `+4` + Treinado `+3`; em mergulho de `9m+`, soma `+1d4` e pode tentar ofuscar o rosto do alvo — DES CD 13 ou `-2` em ataques por 1 rodada)
+- **Habilidade — Visão de Rapina**: `+5` em Percepção visual à luz do dia; enxerga movimentos a mais de `1 km`.
+- **Em Cena**: *Sinais*: grito agudo acima das nuvens, sombra rápida cruzando o rochedo. *Motivação*: proteger filhotes no penhasco ou caçar presas pequenas (cordeiros, lebres). *Fuga*: sobe imediatamente fora de alcance se sofrer qualquer ferimento (`5+` dano). *Interação*: falcoeiros treinados podem acalmá-la ou atraí-la com isca fresca e luva grossa.
+
+### 40. Touro / Auroque Selvagem *(Planícies de Aurora e Pastagens Fronteiriças)*
+*Bovino selvagem maciço de chifres longos voltados para frente — temperamento explosivo quando encurralado.*
+- **PV**: `38` *(Golpe Devastador: `26+`)* | **Iniciativa**: `+0` | **Deslocamento**: `12m`
+- **Atributos**: `FOR 18 (+4)`, `DES 10 (0)`, `CON 17 (+3)`, `INT 2 (-4)`, `SAB 10 (0)`, `CAR 5 (-3)`
+- **Defesa**: Aparar `13` / Esquiva `13` / Desprevenido `13` *(Couro Espesso `+3`, Destreinado Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Chifrada em Investida*: `+7` (`1d10 + 4`, `20 / ×3`; após corrida de `6m+`, soma `+1d8`, arremessa o alvo `3m` e derruba com Atletismo CD 16)
+  - *Pisotear*: `+7` (`1d8 + 4`, `20 / ×2` contra alvos caídos)
+- **Em Cena**: *Sinais*: solo tremendo ao longe, poeira erguida, bufo grave raspando o casco na terra. *Motivação*: proteger o rebanho ou afastar intrusos do território. *Fuga*: segue em frente após dispersar a ameaça; raramente persegue quem sobe em muros ou árvores. *Interação*: contornável mantendo distância lateral (`30m+`) sem movimentos bruscos ou gritos.
+
+### 41. Cavalo de Guerra *(Corcel Treinado de Cavalaria)*
+*Montaria pesada condicionada a não entrar em pânico diante de lanças, tambores e cheiro de sangue.*
+- **PV**: `30` *(Golpe Devastador: `21+`)* | **Iniciativa**: `+2` | **Deslocamento**: `15m`
+- **Atributos**: `FOR 17 (+3)`, `DES 14 (+2)`, `CON 15 (+2)`, `INT 2 (-4)`, `SAB 12 (+1)`, `CAR 8 (-1)`
+- **Defesa**: Aparar `13` / Esquiva `16` / Desprevenido `11` *(Couro Firme `+1` [soma `+2` ou `+3` se usar barda de couro/malha], Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Cascos*: `+6` (`1d8 + 3`, `20 / ×2`; em galope de `9m+`, derruba infantaria a pé com Atletismo CD 15)
+- **Habilidade — Treino Marcial**: imune a pânico comum de batalha; concede ao cavaleiro treinado posição elevada e capacidade de investida montada.
+- **Em Cena**: *Sinais*: relincho forte, trote pesado e ritmado em estradas de terra. *Motivação*: lealdade ao cavaleiro e instinto de manada. *Fuga*: galopa para longe se ficar sem cavaleiro e abaixo de `10 PV`. *Interação*: um corcel sem dono vale `120–250 PP` e pode ser capturado com Adestramento CD 15.
+
+### 42. Rinoceronte *(Estepes Áridas e Fronteiras do Sul)*
+*Paquiderme blindado de visão curta e carga devastadora — capaz de partir uma carroça ao meio num único impacto.*
+- **PV**: `56` *(Golpe Devastador: `38+`)* | **Iniciativa**: `-1` | **Deslocamento**: `12m`
+- **Atributos**: `FOR 20 (+5)`, `DES 9 (-1)`, `CON 19 (+4)`, `INT 2 (-4)`, `SAB 10 (0)`, `CAR 4 (-3)`
+- **Defesa**: Aparar `14` / Esquiva `14` / Desprevenido `15` *(Couraça Natural Espessa `+5`, DES `-1`, Destreinado Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Chifre Aríete*: `+8` (`2d8 + 5`, `20 / ×2`; em investida de `6m+`, causa `+2d6` extras, derruba com Atletismo CD 18 e causa dano dobrado a carroças e cercas de madeira)
+- **Habilidade — Visão Curta**: sofre `-3` em Percepção visual além de `18m`, guiando-se sobretudo por faro e som; é relativamente fácil desviar de sua linha reta de carga se o alvo se mover lateralmente na última hora.
+- **Em Cena**: *Sinais*: pegadas circulares enormes de três dedos, arbustos esmagados em corredor reto. *Motivação*: territorialismo cego e defesa de filhotes. *Fuga*: interrompe a perseguição se perder o alvo de vista atrás de rochas ou sofrer fogo direto no focinho. *Interação*: guias permanecem imóveis a favor do vento até o animal passar.
+
+### 43. Elefante *(Selvagem & Elefante de Guerra)*
+*O maior animal terrestre conhecido fora das lendas; montado com torre de madeira por senhores ricos do Sul, esmaga formações inteiras de infantaria.*
+- **PV**: `72` *(Golpe Devastador: `49+`)* | **Iniciativa**: `-1` | **Deslocamento**: `12m`
+- **Atributos**: `FOR 22 (+6)`, `DES 9 (-1)`, `CON 20 (+5)`, `INT 4 (-3)`, `SAB 13 (+1)`, `CAR 8 (-1)`
+- **Defesa**: Aparar `14` / Esquiva `14` / Desprevenido `15` *(Couro Paquiderme `+5`, DES `-1`, Destreinado Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Presas de Marfim*: `+9` (`2d8 + 6`, `20 / ×2`; em investida de `6m+`, arremessa o alvo `4,5m` e derruba com Atletismo CD 19)
+  - *Pisotear Colossal*: `+9` (`2d10 + 6`, `20 / ×2` contra alvos caídos ou estruturas)
+  - *Tromba*: `+9` (`1d8 + 6` e agarra ou derruba com Atletismo CD 18)
+- **Habilidade — Pânico de Guerra *(Fraqueza Tática)***: embora imenso, um elefante ferido por fogo vivo intenso, fumaça densa ou guinchos súbitos (como porcos em pânico) faz SAB CD 14 ou entra em debandada cega, atropelando amigos e inimigos igualmente.
+- **Em Cena**: *Sinais*: árvores jovens partidas, trombeteio que faz vibrar o peito, rastro largo de galhos quebrados. *Motivação*: proteger a manada ou obedecer ao condutor (*mahout*). *Fuga*: foge se o condutor cair e sofrer fogo ou `35+` de dano. *Interação*: extremamente inteligente e memorioso — jamais esquece quem o maltratou ou o ajudou.
+
+### 44. Crocodilo de Rio *(Estuários, Mangues de Voernock e Rios Quentes)*
+*Tronco submerso que explode da água rasa num piscar de olhos, arrastando presas para o fundo no giro da morte.*
+- **PV**: `32` *(Golpe Devastador: `22+`)* | **Iniciativa**: `+1` | **Deslocamento**: `6m` *(Natação `12m`)*
+- **Atributos**: `FOR 17 (+3)`, `DES 11 (0)`, `CON 16 (+3)`, `INT 2 (-4)`, `SAB 11 (0)`, `CAR 4 (-3)`
+- **Defesa**: Aparar `14` / Esquiva `14` / Desprevenido `14` *(Placas Córneas `+4`, Destreinado Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Mandíbula de Emboscada*: `+6` (`1d10 + 3`, `19–20 / ×2`; ao acertar, **Agarra** o alvo com Atletismo CD 16 e tenta arrastá-lo para a água funda)
+- **Habilidade — Giro da Morte**: contra alvo já agarrado dentro d'água, causa automaticamente `2d6 + 3` por rodada enquanto o submerge (regras de afogamento). Em terra seca, cansa-se rápido após `3 rodadas` de corrida.
+- **Em Cena**: *Sinais*: dois olhos imóveis rente à superfície turva, margem de barro marcada por arrasto largo de cauda. *Motivação*: emboscar qualquer presa que se aproxime para beber água. *Fuga*: mergulha no leito fundo se ferido em terra firme ou atingido no focinho/olhos (`14+` dano). *Interação*: barqueiros batem remos na água e evitam atravessar vaus silenciosos ao amanhecer e anoitecer.
+
+### 45. Víbora / Serpente Peçonhenta *(Pedreiras, Ruínas, Dunas e Moitas)*
+*Pequena, camuflada e mortalmente silenciosa — o verdadeiro perigo não está na força da mordida, mas na peçonha.*
+- **PV**: `6` *(Golpe Devastador: `5+`)* | **Iniciativa**: `+4` | **Deslocamento**: `7,5m`
+- **Atributos**: `FOR 6 (-2)`, `DES 18 (+4)`, `CON 10 (0)`, `INT 1 (-5)`, `SAB 12 (+1)`, `CAR 3 (-4)`
+- **Defesa**: Aparar `14` / Esquiva `17` / Desprevenido `10` *(Tamanho Pequeno + Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Picada Peçonhenta*: `+7` (`1d3`, `20 / ×2`, ataque Ágil DES `+4` + Treinado `+3`). **Peçonha Hemotóxica**: CON CD 14 ou sofre `2d6` de dano imediato + náusea (`-2` em testes por `1 hora`; metade do dano e sem penalidade se passar; neutralizável com antídotos do Herbário `H22` ou `H35`).
+- **Em Cena**: *Sinais*: sibilo seco sob pedras quentes, pele translúcida trocada junto a rachaduras. *Motivação*: autodefesa ao ser pisada ou surpreendida. *Fuga*: desliza para fendas assim que tem saída livre. *Interação*: botas altas de couro grosso reduzem drasticamente a chance de picada acidental; bastões batidos no chão espantam o animal antes da passagem.
+
+### 46. Sucuri / Jiboia Constritora *(Rios Lentos, Selvas e Pântanos)*
+*Serpente não venenosa de `5` a `7 metros` que imobiliza presas inteiras em anéis musculares sufocantes.*
+- **PV**: `28` *(Golpe Devastador: `19+`)* | **Iniciativa**: `+2` | **Deslocamento**: `7,5m` *(Natação `10,5m`)*
+- **Atributos**: `FOR 17 (+3)`, `DES 14 (+2)`, `CON 15 (+2)`, `INT 2 (-4)`, `SAB 11 (0)`, `CAR 4 (-3)`
+- **Defesa**: Aparar `13` / Esquiva `16` / Desprevenido `11` *(Escamas Grossas `+1`, Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Bote & Enrolar*: `+6` (`1d6 + 3`, `20 / ×2`; ao acertar, envolve o alvo, deixando-o **Agarrado e Imobilizado** — exige Atletismo CD 16 para se soltar)
+- **Habilidade — Constrição Sufocante**: no início de cada turno em que mantém o alvo enrolado, esmaga-o automaticamente por `1d8 + 3` de dano e impede que respire ou saque armas grandes (apenas adagas/facas podem ser usadas pelo preso).
+- **Em Cena**: *Sinais*: galho baixo pesado demais sobre um riacho, cheiro adocicado de lama revolvida. *Motivação*: fome e caça de emboscada. *Fuga*: solta a presa e mergulha se sofrer `12+` de dano cortante ou fogo. *Interação*: quase indefesa logo após engolir uma presa grande; companheiros podem cortar os anéis musculares sem atingir o aliado com cuidado.
+
+### 47. Tubarão Caçador *(Mar dos Corais, Estreitos e Águas Profundas)*
+*Predador incansável atraído a quilômetros pelo cheiro de sangue na água — pesadelo de náufragos e mergulhadores.*
+- **PV**: `36` *(Golpe Devastador: `25+`)* | **Iniciativa**: `+3` | **Deslocamento**: `0m` *(Natação `15m`)*
+- **Atributos**: `FOR 17 (+3)`, `DES 16 (+3)`, `CON 16 (+3)`, `INT 2 (-4)`, `SAB 12 (+1)`, `CAR 4 (-3)`
+- **Defesa**: Aparar `15` / Esquiva `18` / Desprevenido `12` *(Pele Áspera `+2`, Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Mordida Serrilhada*: `+6` (`1d10 + 3`, `19–20 / ×2`; impõe **Sangramento** de `1d4`/rodada até estancado com Medicina CD 12)
+- **Habilidade — Frenesi de Sangue**: recebe `+2` nos ataques contra qualquer criatura ferida dentro d'água; detecta sangue na correnteza a até `1 km`.
+- **Em Cena**: *Sinais*: barbatana dorsal cortando a espuma em círculos cada vez mais fechados, cardumes saltando para fora d'água. *Motivação*: fome e investigação de vibrações irregulares (nadadores em pânico). *Fuga*: afasta-se se levar golpe firme no focinho ou guelras (`14+` dano) ou se não houver sangue. *Interação*: marinheiros içam feridos imediatamente ao convés e usam arpões (`M01`) para mantê-lo longe de botes.
+
+### 48. Enxame de Ratos de Porão *(Navios, Esgotos, Celeiros e Ruínas)*
+*Dezenas de roedores famintos agindo como uma massa frenética — perigoso sobretudo pelas doenças que carrega.*
+- **PV**: `20` *(Enxame: imune a Derrubar, Agarrar e Golpe Devastador único; recebe metade do dano de armas perfurantes e dano dobrado de fogo ou óleo ardente)* | **Iniciativa**: `+3` | **Deslocamento**: `9m` *(Escalada `6m`)*
+- **Atributos**: `FOR 8 (-1)`, `DES 16 (+3)`, `CON 10 (0)`, `INT 2 (-4)`, `SAB 11 (0)`, `CAR 3 (-4)`
+- **Defesa**: Aparar `13` / Esquiva `16` / Desprevenido `10` *(Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Centenas de Mordidas*: `+5` (`1d6` de dano, ou `1d4` quando o enxame estiver abaixo de metade do PV; ocupa o mesmo espaço do alvo). **Risco de Contágio**: após o encontro, quem sofreu dano faz CON CD 12 ou contrai *Febre das Cisternas* ou infecção de ferida.
+- **Em Cena**: *Sinais*: guinchos contínuos atrás de tábuas, cheiro acre de urina, sacos de grão rasgados. *Motivação*: fome desesperada ou fuga de incêndio/inundação no porão. *Fuga*: dispersa-se imediatamente diante de tochas lançadas ao chão ou quando reduzido a `6 PV`. *Interação*: gatos de bordo, fumaça de enxofre ou sacos de grão atirados para outro lado desviam o enxame.
+
+### 49. Enxame de Vespas / Abelhas Selvagens *(Bosques, Ruínas e Copas)*
+*Nuvem zunidora e furiosa quando a colmeia é perturbada — ignora armaduras abertas e derruba cavaleiros pelo pânico.*
+- **PV**: `16` *(Enxame aéreo: imune a Derrubar, Agarrar e armas perfurantes comuns; vulnerável a fogo e fumaça densa — sofre dano dobrado de fogo)* | **Iniciativa**: `+4` | **Deslocamento**: `1,5m` *(Voo `12m`)*
+- **Atributos**: `FOR 4 (-3)`, `DES 18 (+4)`, `CON 8 (-1)`, `INT 1 (-5)`, `SAB 10 (0)`, `CAR 2 (-4)`
+- **Defesa**: Aparar `14` / Esquiva `17` / Desprevenido `10` *(Treinado `+3` Esquiva)* | **RD Especial**: `0`
+- **Ataques**:
+  - *Nuvem de Ferroadas*: `+6` (`1d4` de dano automático contra alvos no espaço do enxame; ignora escudo e penaliza concentração — alvo faz CON CD 13 ou sofre `-2` em testes e ataques enquanto permanecer dentro da nuvem)
+- **Em Cena**: *Sinais*: zumbido grave crescente, colmeia de papel cinzento sob galho baixo ou beiral de ruína. *Motivação*: defender o ninho contra vibrações ou ataques. *Fuga*: nunca persegue além de `45m` da colmeia; acalma-se rapidamente sob fumaça densa de folhas verdes. *Interação*: mergulhar em água, correr `45m` para longe ou acender tocha fumegante encerra o perigo sem gastar aço.
+
