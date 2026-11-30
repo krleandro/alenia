@@ -1117,29 +1117,50 @@ body.lendarios-mode .site-article.book-page::before {
     align-items: center;
     background: #120f0d;
 }
+@keyframes sombraHeroBreathe {
+    0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
+    50% { transform: scale(1.055) translate3d(-0.6%, -0.8%, 0); }
+}
 .home-hero-bg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 32%;
-    opacity: 0.38;
-    filter: saturate(0.88) contrast(1.06);
+    object-position: 62% 28%;
+    opacity: 0.92;
+    filter: brightness(1.08) saturate(1.08) contrast(1.03);
+    animation: sombraHeroBreathe 14s ease-in-out infinite;
+    will-change: transform;
+}
+.home-hero-fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
 }
 .home-hero-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(95deg, rgba(14, 11, 9, 0.96) 0%, rgba(16, 13, 10, 0.84) 55%, rgba(16, 13, 10, 0.45) 100%);
+    z-index: 1;
+    background: linear-gradient(
+        96deg,
+        rgba(14, 11, 9, 0.88) 0%,
+        rgba(16, 13, 10, 0.66) 36%,
+        rgba(16, 13, 10, 0.22) 64%,
+        rgba(16, 13, 10, 0.05) 100%
+    );
 }
 .home-hero-content {
     position: relative;
     z-index: 2;
     width: 100%;
     min-width: 0;
-    max-width: 760px;
+    max-width: 720px;
     padding: 48px 46px;
-    color: #f5ede0;
+    color: #fbf5e8;
 }
 .home-hero-content h1 {
     font-family: var(--font-display);
@@ -1148,15 +1169,17 @@ body.lendarios-mode .site-article.book-page::before {
     letter-spacing: 0.03em;
     line-height: 1.05;
     margin: 0 0 14px 0;
-    color: #fbf5e8;
+    color: #fff9ec;
+    text-shadow: 0 3px 18px rgba(8, 6, 4, 0.85);
 }
 .home-hero-lead {
     font-family: var(--font-prose);
     font-size: clamp(1.08rem, 1.45vw, 1.26rem);
     line-height: 1.55;
-    color: #dfd3be;
+    color: #f0e6d2;
     margin: 0 0 22px 0;
-    max-width: 62ch;
+    max-width: 58ch;
+    text-shadow: 0 2px 12px rgba(8, 6, 4, 0.90);
 }
 .home-omni-bar {
     display: flex;
@@ -1802,6 +1825,9 @@ body.toc-sheet-open .mobile-toc-sheet { transform: translateY(0); }
     }
     .btn-search-omni { padding: 0 9px; }
     .home-hero { min-height: 390px; }
+    .home-hero-scrim {
+        background: linear-gradient(180deg, rgba(14, 11, 9, 0.72) 0%, rgba(14, 11, 9, 0.56) 55%, rgba(14, 11, 9, 0.78) 100%);
+    }
     .home-hero-content { padding: 28px 20px; }
     .home-hero-content h1 { font-size: clamp(1.78rem, 7.2vw, 2.35rem); }
     .home-omni-bar kbd { display: none; }
@@ -3460,7 +3486,7 @@ body.lendarios-mode .book-page::before {
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">Código &amp; Soberano Único</th><th style="text-align:left">Região / Feudo (<code>Tomo XVII</code>)</th><th style="text-align:center"><code>PV</code> / <code>Defesa</code> (<code>Esq.</code>)</th><th style="text-align:left">Contramedida / Preparo Chave</th><th style="text-align:left">Valor &amp; Destino Político Principal</th></tr></thead><tbody><tr><td style="text-align:left"><strong><code>X01</code> Cervo-de-Escória</strong></td><td style="text-align:left">Divisa Aurora–Gaddra (<code>L03/L04</code>)</td><td style="text-align:center"><code>118</code> / <code>25 Ap</code> (<code>20</code>)</td><td style="text-align:left">Sal + <code>H16</code>, estreito <code>&lt;3m</code>, lança c/ travessa ou maça</td><td style="text-align:left"><code>1.800 PP</code> • <code>2</code> Pavêses <code>Def +3</code> ou <code>+1 LE</code> portão • <code>Status S03</code></td></tr><tr><td style="text-align:left"><strong><code>X02</code> Urso-das-Cinzas (<em>Kragh</em>)</strong></td><td style="text-align:left">Escarpas de Gaddra (<code>L17/Z07</code>)</td><td style="text-align:center"><code>148</code> / <code>19</code></td><td style="text-align:left">Tomar a crista alta, isca de cordeiro e mel, lança firmada</td><td style="text-align:left"><code>2.200 PP</code> • Têmpera de Kragh (<code>6</code> armas <code>+1 dano</code>) • Paz em <code>Z07</code></td></tr><tr><td style="text-align:left"><strong><code>X03</code> Sombra-Salobra</strong></td><td style="text-align:left">Salares de Kalis (<code>L21/L22</code>)</td><td style="text-align:center"><code>96</code> / <code>25</code></td><td style="text-align:left">Lentes de vidro escuro (<code>N085</code>), isca c/ pó de tinturaria</td><td style="text-align:left"><code>1.600 PP</code> • Gibão Cor-de-Osso (<code>Def +2, +2 Furtiv.</code>) • <code>Status S03</code></td></tr><tr><td style="text-align:left"><strong><code>X04</code> Javali-de-Muralha</strong></td><td style="text-align:left">Matas de Aurora (<code>L01/L03</code>)</td><td style="text-align:center"><code>132</code> / <code>19</code> (<code>RD 4</code>)</td><td style="text-align:left"><strong>Lança c/ Travessa</strong> + <strong>Fosso Estacado</strong> (cuidado c/ <code>0 PV</code>!)</td><td style="text-align:left"><code>1.500 PP</code> • Couraça <code>Def +3</code> anti-sangramento + Banquete diplomático</td></tr><tr><td style="text-align:left"><strong><code>X05</code> Cão-Rei de Carniça</strong></td><td style="text-align:left">Frentes de Guerra (<code>Z01–Z08</code>)</td><td style="text-align:center"><code>108</code> / <code>23</code></td><td style="text-align:left">Fogo/óleo p/ separar matilha, paliçada de uma entrada</td><td style="text-align:left"><code>1.400 PP</code> • Estandarte <code>+2 Moral</code> permanente na guarnição (<code>Tomo XV</code>)</td></tr><tr><td style="text-align:left"><strong><code>X06</code> Águia-Quebra-Ossos</strong></td><td style="text-align:left">Ferraur &amp; Copas (<code>L07/L08/Z03</code>)</td><td style="text-align:center"><code>92</code> / <code>25</code></td><td style="text-align:left">Ancorar equipe c/ <strong>Pítons</strong>, rede/arpéu no rasante contra o sol</td><td style="text-align:left"><code>1.900 PP</code> • <code>24</code> Flechas Soberanas <code>+1</code> • Trégua entre <code>L07</code> e <code>L08</code></td></tr><tr><td style="text-align:left"><strong><code>X07</code> Velho Quilha-Branca</strong></td><td style="text-align:left">Alto-Mar (<code>Corallis / Norte</code>)</td><td style="text-align:center"><code>210</code> / <code>16</code> (<code>RD 4</code>)</td><td style="text-align:left">Navio <code>E06+</code>, <strong>Balista <code>M09</code></strong> + <code>4</code> barris-boia nos cabos</td><td style="text-align:left"><code>4.200 PP</code> • Espermacete + Âmbar-Cinza (paga uma Torre <code>F04</code>!) • <code>S04</code></td></tr><tr><td style="text-align:left"><strong><code>X08</code> Imperatriz Vermelha</strong></td><td style="text-align:left">Fossa Fria (<code>L13 / Cinzas</code>)</td><td style="text-align:center"><code>168</code> / <code>21–24</code></td><td style="text-align:left">Proteger o leme, machados preparados p/ decepar tentáculos (<code>28 PV</code>)</td><td style="text-align:left"><code>2.800 PP</code> • <code>3</code> Arpéus <code>+2</code> + Tinta de Tratados em Sellene • <code>S04</code></td></tr><tr><td style="text-align:left"><strong><code>X09</code> Encouraçado do Recife</strong></td><td style="text-align:left">Mangues &amp; Ferro Velho (<code>L12</code>)</td><td style="text-align:center"><code>156</code> / <code>18</code> (<code>RD 4</code>)</td><td style="text-align:left">Sondar bancos c/ vara, polias p/ virar e expor o ventre (<code>RD 1</code>)</td><td style="text-align:left"><code>2.500+ PP</code> • Couraça + Gastrólitos + <strong>Sinete Perdido (<code>Z06</code>)</strong></td></tr><tr><td style="text-align:left"><strong><code>X10</code> Manta-Fantasma</strong></td><td style="text-align:left">Mar dos Corais (<code>Santuário</code>)</td><td style="text-align:center"><code>135</code> / <code>24</code></td><td style="text-align:left"><strong>Não matar!</strong> Apagar luzes, nadar desarmado (<code>CD 16</code>) p/ muco frio</td><td style="text-align:left"><strong>Rota <code>+4</code> Navegação</strong> + <code>1d3</code> Lâmpadas Frias (<code>600 PP/un</code>) • <strong>Tabu</strong></td></tr><tr><td style="text-align:left"><strong><code>X11</code> Salamandra-de-Furna</strong></td><td style="text-align:left">Ruínas Alagadas (<code>Vetarx</code>)</td><td style="text-align:center"><code>114</code> / <code>23</code> (<code>RD 2</code>)</td><td style="text-align:left"><strong>Lanterna vedada / Luz fria</strong>, luvas, cal virgem e antídoto</td><td style="text-align:left"><code>1.800 PP</code> • <code>4</code> Bálsamos Cirúrgicos <code>+4</code> <strong>ou</strong> veneno <em>Água-Muda</em></td></tr><tr><td style="text-align:left"><strong><code>X12</code> Serpente-de-Âmbar</strong></td><td style="text-align:left">Pântano de Voernock (<code>Z01</code>)</td><td style="text-align:center"><code>138</code> / <code>20</code> (<code>RD 2</code>)</td><td style="text-align:left">Vigiar as copas! Sonífero + <code>H17</code> + maças/redes p/ <strong>zero furos</strong></td><td style="text-align:left"><strong><code>3.000 PP</code> sem furos</strong> • Couraça de Âmbar (<code>Def +3, +1 Corte</code>)</td></tr></tbody></table></div>
 <hr/></section><div class="lend-divider">
     <div class="gm-vault" data-locked="true">
-        <script type="application/json" class="gm-cipher">{"v":1,"it":120000,"s":"ySlyslzRmb14JXmijYKwPw==","i":"/qMiAA100B0cEIyG","c":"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"}</script>
+        <script type="application/json" class="gm-cipher">{"v":1,"it":120000,"s":"fTYn6DKElzjV5niNfoZmiA==","i":"g2gRhx7GB61P2xrk","c":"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"}</script>
         <div class="gm-gate-box">
             <div class="gm-seal-badge"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg></div>
             <h2 class="gm-gate-title">Caderno Reservado ao Mestre — Segredos dos 12 Soberanos e Consequências Sem Respawn</h2>
@@ -3742,6 +3768,116 @@ body.lendarios-mode .book-page::before {
             btn.addEventListener('click', () => selectRealm(btn.dataset.realm));
         });
         if (realms[0]) selectRealm(realms[0].id);
+    }
+
+    /* 5b. ANIMAÇÃO ATMOSFÉRICA 60FPS DA SOMBRA (BRASAS, CINZAS & CONTROLE DE MOVIMENTO) */
+    function initSombraHeroFx() {
+        const canvas = document.getElementById('sombra-fx-canvas');
+        const video = document.getElementById('sombra-hero-video');
+        if (!canvas) return;
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) {
+            if (video) { try { video.pause(); } catch (_) {} }
+            return;
+        }
+        if (video) {
+            video.play().catch(() => {});
+        }
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let w = 0, h = 0, running = true, rafId = 0;
+        const EMBER_COUNT = 54;
+        const ASH_COUNT = 26;
+        const particles = [];
+
+        function resize() {
+            const rect = canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = Math.max(300, Math.floor(rect.width));
+            h = Math.max(240, Math.floor(rect.height));
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function spawn(isEmber, randomY) {
+            // Concentra nascimento das brasas na metade direita/centro (incêndios de Altavanne)
+            const xBase = isEmber
+                ? (Math.random() < 0.72 ? (0.32 + Math.random() * 0.68) : Math.random()) * w
+                : Math.random() * w;
+            const yBase = randomY ? Math.random() * h : (h * (0.62 + Math.random() * 0.42));
+            return {
+                ember: isEmber,
+                x: xBase,
+                y: yBase,
+                vx: (isEmber ? -0.15 : 0.12) + (Math.random() - 0.5) * 0.55,
+                vy: -(isEmber ? (0.45 + Math.random() * 1.15) : (0.18 + Math.random() * 0.45)),
+                r: isEmber ? (1.1 + Math.random() * 2.1) : (1.2 + Math.random() * 2.2),
+                life: Math.random() * Math.PI * 2,
+                freq: 0.03 + Math.random() * 0.05,
+                alpha: isEmber ? (0.45 + Math.random() * 0.50) : (0.16 + Math.random() * 0.24),
+            };
+        }
+
+        resize();
+        for (let i = 0; i < EMBER_COUNT; i++) particles.push(spawn(true, true));
+        for (let i = 0; i < ASH_COUNT; i++) particles.push(spawn(false, true));
+        window.addEventListener('resize', resize, { passive: true });
+
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                const vis = entries[0] && entries[0].isIntersecting;
+                running = Boolean(vis);
+                if (video) {
+                    if (vis) video.play().catch(() => {});
+                    else video.pause();
+                }
+                if (running && !rafId) tick();
+            }, { threshold: 0.05 });
+            io.observe(canvas);
+        }
+
+        function tick() {
+            if (!running) { rafId = 0; return; }
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.life += p.freq;
+                p.x += p.vx + Math.sin(p.life) * (p.ember ? 0.42 : 0.28);
+                p.y += p.vy;
+
+                if (p.y < -12 || p.x < -16 || p.x > w + 16) {
+                    particles[i] = spawn(p.ember, false);
+                    continue;
+                }
+
+                const fadeTop = Math.min(1, p.y / (h * 0.24));
+                const fadeBot = Math.min(1, (h - p.y + 30) / (h * 0.18));
+                const flick = p.ember ? (0.65 + 0.35 * Math.sin(p.life * 2.7)) : 1;
+                const a = p.alpha * fadeTop * fadeBot * flick;
+
+                if (p.ember) {
+                    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.1);
+                    grad.addColorStop(0, `rgba(255, 232, 168, ${a.toFixed(3)})`);
+                    grad.addColorStop(0.4, `rgba(246, 134, 42, ${(a * 0.72).toFixed(3)})`);
+                    grad.addColorStop(1, 'rgba(210, 62, 18, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r * 3.1, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = `rgba(222, 210, 192, ${a.toFixed(3)})`;
+                    ctx.beginPath();
+                    ctx.ellipse(p.x, p.y, p.r * 1.4, p.r * 0.7, p.life * 0.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            rafId = requestAnimationFrame(tick);
+        }
+        tick();
     }
 
     /* 6. FILTRO INSTANTÂNEO EM CATÁLOGOS DE CARDS (KITS, BESTIÁRIO) E TABELAS (EMPÓRIO) */
@@ -4085,6 +4221,7 @@ body.lendarios-mode .book-page::before {
         } catch (_) {}
 
         initInteractiveHomeMap();
+        initSombraHeroFx();
         initCatalogEnhancers();
         initScrollSpy();
         initCodexPopover();

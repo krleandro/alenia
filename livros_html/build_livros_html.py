@@ -2644,7 +2644,7 @@ def sync_assets():
         (os.path.join(ROOT_DIR, "capas", "capa_19_guia_cultural_alenia.jpg"), "capa_19_guia_cultural_alenia.jpg"),
     ]
     for fn in sorted(os.listdir(os.path.join(ROOT_DIR, "ilustracoes"))) if os.path.isdir(os.path.join(ROOT_DIR, "ilustracoes")) else []:
-        if fn.lower().endswith((".jpg", ".jpeg", ".png")):
+        if fn.lower().endswith((".jpg", ".jpeg", ".png", ".mp4", ".webm")):
             copies.append((os.path.join(ROOT_DIR, "ilustracoes", fn), fn))
     for src, dst_name in copies:
         if os.path.exists(src):
