@@ -3041,12 +3041,8 @@ def build_portal_home_html(books: list) -> str:
 
     return f"""
     <section class="home-hero">
-        <picture class="home-hero-picture" aria-hidden="true">
-            <source srcset="assets/a_sombra_sobre_altavanne.webp?v=2" type="image/webp"/>
-            <img id="sombra-hero-img" class="home-hero-bg" src="assets/a_sombra_sobre_altavanne.gif?v=2" alt="" decoding="async" fetchpriority="high"/>
-        </picture>
+        <img id="sombra-hero-img" class="home-hero-bg" src="assets/a_sombra_sobre_altavanne.jpg?v=3" alt="" aria-hidden="true" decoding="async" fetchpriority="high"/>
         <div class="home-hero-scrim"></div>
-        <canvas id="sombra-fx-canvas" class="home-hero-fx" aria-hidden="true"></canvas>
         <div class="home-hero-content">
             <h1>O Mundo de Alenia</h1>
             <p class="home-hero-lead">
