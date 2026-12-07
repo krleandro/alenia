@@ -597,7 +597,8 @@ def render_bestiario_page(bk: dict, md_text: str, helpers: dict):
         </section>
         """)
 
-    # Pacote criptografado único AES-256-GCM contendo TODAS as 49 fichas de combate
+    # Pacote criptografado único AES-256-GCM contendo TODAS as fichas de combate
+    total_cards = len(secret_stats_map)
     cipher_tag = ""
     unlock_bar_html = ""
     if gm_password and secret_stats_map:
@@ -608,18 +609,18 @@ def render_bestiario_page(bk: dict, md_text: str, helpers: dict):
         <div id="best-unlock-bar" class="best-unlock-bar">
             <div class="best-unlock-info">
                 <div class="best-unlock-title">Galeria Pública &amp; Fichas Seladas do Mestre</div>
-                <p class="best-unlock-sub">Todas as 49 pinturas e descrições em itálico estão abertas. Insira a senha do Mestre para revelar todas as fichas de combate e notas <em>Em Cena</em> de uma só vez.</p>
+                <p class="best-unlock-sub">Todas as {total_cards} pinturas e descrições em itálico estão abertas. Insira a senha do Mestre para revelar todas as fichas de combate e notas <em>Em Cena</em> de uma só vez.</p>
             </div>
             <form id="best-unlock-form" class="best-unlock-form">
                 <input id="best-pwd-input" type="password" class="gm-pwd-input" placeholder="Senha do Mestre..." autocomplete="current-password" required/>
-                <button type="submit" class="gm-unlock-btn">Destrancar 49 Fichas</button>
+                <button type="submit" class="gm-unlock-btn">Destrancar {total_cards} Fichas</button>
             </form>
-            <div class="best-unlocked-badge">{lock_svg}<span>49 Fichas de Combate Destrancadas nesta Sessão</span></div>
+            <div class="best-unlocked-badge">{lock_svg}<span>{total_cards} Fichas de Combate Destrancadas nesta Sessão</span></div>
             <div id="best-unlock-err" class="best-unlock-err" aria-live="polite"></div>
         </div>
         """
 
-    part_chips = ['<button type="button" class="best-chip active" data-part="all">Todas (49)</button>']
+    part_chips = [f'<button type="button" class="best-chip active" data-part="all">Todas ({total_cards})</button>']
     for p_slug, _p_match, p_short in PARTS_META:
         part_chips.append(f'<button type="button" class="best-chip" data-part="{p_slug}">{html.escape(p_short)}</button>')
 
@@ -628,7 +629,7 @@ def render_bestiario_page(bk: dict, md_text: str, helpers: dict):
         <div class="best-chips">{"".join(part_chips)}</div>
         <div class="best-search-row">
             <input id="best-search" class="best-search-input" type="search" placeholder="Filtrar criatura por nome, região, ataque ou palavra-chave..." aria-label="Filtrar criaturas do Bestiário"/>
-            <span id="best-count" class="best-count">49 de 49 criaturas</span>
+            <span id="best-count" class="best-count">{total_cards} de {total_cards} criaturas</span>
         </div>
     </div>
     """
