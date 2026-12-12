@@ -33,6 +33,7 @@ BOOK_CATEGORY_MAP = {
     "23_Guia_de_Dahrma.html": "cenario",
     "24_Guia_de_Altavanne.html": "cenario",
     "25_Guia_de_Fugong.html": "cenario",
+    "26_Guia_das_Cidades_Suspensas.html": "cenario",
 }
 
 CODEX_CODE_RE = re.compile(
@@ -337,6 +338,15 @@ def build_search_index_js(out_dir: str, books_meta: list) -> int:
             "u": "25_Guia_de_Fugong.html",
             "s": "Suplemento urbano oficial do Feudo L22 em Kalis (Casa Skoldhavn): cidade portuária meio oriental em disputa cultural contra Kalgard (Z08), fornos de vidro negro, Floresta de Fugong (Vidraça e Toupeira-de-Pedra), Ragnar Skoldhavn, Alrun Vidreira (N085), Astrid Sombra (N064) e 3 battlemaps Firecast.",
             "kw": "fugong kalima kalis kalgard skoldhavn ragnar alrun vidreira astrid sombra vidro negro lanternas beirais orientais desorientalizacao vidraca toupeira pedra ilha safiras battlemap firecast",
+        },
+        {
+            "t": "Guia Urbano das Cidades Suspensas (Feudo L08) — Copas Milenares, Vergod & Derwlyn",
+            "c": "L08",
+            "b": "Tomo XXVI • Cidades Suspensas (L08)",
+            "cat": "cenario",
+            "u": "26_Guia_das_Cidades_Suspensas.html",
+            "s": "Suplemento urbano oficial do Feudo L08 (Conselho das Copas & Vergod): plataformas em árvores milenares, pontes destacáveis (N072), calhas pluviais (N076), Santuário de Derwlyn, Aerwen ferch Taldor (N024), Cadwyn (N025), Merion Bruma (N052) e 3 battlemaps Firecast.",
+            "kw": "cidades suspensas cidade suspensa conselho copas vergod derwlyn aerwen taldor aerdor gwaedlyn merion bruma cadwyn moriel calhas gwenlin finlas pontes destacaveis arvores silvano truta ferraur battlemap firecast",
         },
     ]
 

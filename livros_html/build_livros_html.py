@@ -374,6 +374,21 @@ BOOKS = [
         "renderer": "cidade",
         "gm_only": False,
     },
+    {
+        "src": "26_Guia_das_Cidades_Suspensas.md",
+        "out": "26_Guia_das_Cidades_Suspensas.html",
+        "num": "TOMO XXVI",
+        "short": "Cidades Suspensas (L08)",
+        "title": "Guia Urbano das Cidades Suspensas (Feudo L08)",
+        "subtitle": "O Reino Vertical nas Copas Milenares, o Conselho das Copas, o Entreposto de Vergod e a Vigília de Derwlyn",
+        "epigraph": "“Os senhores da pedra chamam nossas copas de esconderijo porque nunca olharam para cima sem medo de cair. Mas uma muralha racha no primeiro inverno duro; uma árvore milenar dobra ao vento, guarda a chuva na casca e enterra dez dinastias antes de perder um único galho.”",
+        "desc": "Suplemento urbano oficial do Feudo L08 (Conselho das Copas & Entreposto de Vergod): cidade vertical nas copas milenares do nordeste de Aurora com estética grandiosa de floresta antiga, pontes destacáveis, calhas pluviais, Santuário de Derwlyn, crise Z03 (Cadwyn N025), 5 anéis, 10 passarelas, rolador 1d6, fichas d20 de Aerwen ferch Taldor (N024), Aerdor Gwaedlyn (N072) e Merion Bruma (N052), 3 battlemaps Firecast, PDF oficial e caderno do Mestre selado em AES-256.",
+        "cover_map": "assets/capa_26_guia_cidades_suspensas.jpg",
+        "city_code": "Feudo L08",
+        "pdf_asset": "assets/Guia_das_Cidades_Suspensas.pdf",
+        "renderer": "cidade",
+        "gm_only": False,
+    },
 ]
 
 CHAPTER_MAPS = {
