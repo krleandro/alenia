@@ -307,6 +307,7 @@ TOMO_ROMAN_MAP = {
     "XVII": ("17_Feudos_Regencias_e_Intrigas.html", "Tomo XVII — Atlas Feudal, Regências e Intrigas"),
     "XVIII": ("18_Animais_Lendarios_de_Alenia.html", "Tomo XVIII — Colossos, Presságios e Caças Lendárias"),
     "XIX": ("19_Guia_Cultural_de_Alenia.html", "Tomo XIX — Guia Cultural das Cinco Terras"),
+    "XX": ("20_Guia_de_Yoketsu.html", "Tomo XX — Guia Urbano de Yõketsu (Feudo L05)"),
 }
 
 # Book index prefix inside Alenia_Compendio_Completo.html (matches id_prefix=f"t{idx+1}-")

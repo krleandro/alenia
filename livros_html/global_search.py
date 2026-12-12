@@ -27,6 +27,7 @@ BOOK_CATEGORY_MAP = {
     "17_Feudos_Regencias_e_Intrigas.html": "feudos",
     "18_Animais_Lendarios_de_Alenia.html": "bestiario",
     "19_Guia_Cultural_de_Alenia.html": "cenario",
+    "20_Guia_de_Yoketsu.html": "cenario",
 }
 
 CODEX_CODE_RE = re.compile(
@@ -71,7 +72,7 @@ class _BookSectionExtractor(HTMLParser):
     SKIP_CONTAINERS = {
         "lend-planner", "lend-toolbar", "feudos-explorer", "feudos-roller-bar", "feudos-toolbar",
         "feitos-inspector", "feitos-toolbar", "cn-simulator", "cn-toolbar", "nav-toolbar",
-        "gn-toolbar", "cul-toolbar", "chronicle-toolbar", "cult-toolbar", "cover-page",
+        "gn-toolbar", "cul-toolbar", "chronicle-toolbar", "cult-toolbar", "city-toolbar", "cover-page",
     }
 
     def __init__(self):
@@ -277,6 +278,15 @@ def build_search_index_js(out_dir: str, books_meta: list) -> int:
             "u": "19_Guia_Cultural_de_Alenia.html",
             "s": "Explore costumes de 6 regiões com 26 pranchas ilustradas: higiene (pentes, escovas, estrígis, kohl), cirurgia e próteses improvisadas, trajes, festivais, ritos funerários e catálogo K01–K30.",
             "kw": "higiene medicina proteses indumentaria calcados festivais ritos funerais etiqueta jogos musica",
+        },
+        {
+            "t": "Guia Urbano de Yõketsu (Feudo L05) — Mapa, Ruas 1d6, 10 Marcos & 3 Battlemaps",
+            "c": "L05",
+            "b": "Tomo XX • Yõketsu (L05)",
+            "cat": "cenario",
+            "u": "20_Guia_de_Yoketsu.html",
+            "s": "Suplemento urbano oficial da Casa Tsurumaru: mapa da enseada, 5 distritos, 10 ruas filtráveis, rolador 1d6, 10 marcos, Kenshin Tsurumaru, Tsunari Kose (N077), Aya Tsurin (N078) e 3 battlemaps Firecast.",
+            "kw": "yoketsu tsurumaru kenshin corta-vagas voernock fugong foral das garcas battlemap firecast estaleiro casa de cha",
         },
     ]
 

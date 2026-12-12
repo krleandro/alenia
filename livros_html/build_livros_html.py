@@ -24,6 +24,7 @@ from feitos_renderer import FEITOS_CSS, FEITOS_JS, render_feitos_page
 from feudos_renderer import FEUDOS_CSS, FEUDOS_JS, render_feudos_page
 from lendarios_renderer import LENDARIOS_CSS, LENDARIOS_JS, render_lendarios_page
 from cultura_renderer import CULTURA_CSS, CULTURA_JS, render_cultura_page, _inject_k_anchors
+from cidade_renderer import CIDADE_CSS, CIDADE_JS, render_cidade_page
 from bestiario_renderer import BESTIARIO_CSS, BESTIARIO_JS, render_bestiario_page
 from global_search import GLOBAL_SEARCH_CSS, GLOBAL_SEARCH_JS, GLOBAL_SEARCH_MODAL_HTML, build_search_index_js
 from escudo_mestre import GM_SCREEN_CSS, GM_SCREEN_HTML, GM_SCREEN_JS
@@ -281,6 +282,21 @@ BOOKS = [
         "epigraph": "“Um mapa mostra o rio e a muralha; mas é o pente de osso no bolso, a forma como se lava o sal das mãos, o jeito de amarrar uma bota ou de enterrar um pai que revela de que terra um homem veio.”",
         "desc": "Almanaque etnográfico com 26 pranchas ilustradas separadas por região (Aurora, Conselho das Copas, Corallis, Gaddra, Kalis e Fronteira & Gente do Mar): higiene, medicina realista e próteses improvisadas, vestes e calçados, festivais, ritos de passagem, etiqueta, jogos, catálogo K01–K30 e caderno selado do Mestre.",
         "cover_map": "assets/capa_19_guia_cultural_alenia.jpg",
+        "gm_only": False,
+    },
+    {
+        "src": "20_Guia_de_Yoketsu.md",
+        "out": "20_Guia_de_Yoketsu.html",
+        "num": "TOMO XX",
+        "short": "Yõketsu (L05)",
+        "title": "Guia Urbano de Yõketsu (Feudo L05)",
+        "subtitle": "A Enseada das Garças, os Terraços de Pedra Seca e a Vigília do Mar Intransponível",
+        "epigraph": "“Nós medimos nossa força pela água que entra e sai da enseada sem derrubar uma única pedra — e pela paciência de esperar a maré certa antes de sacar o aço.”",
+        "desc": "Suplemento urbano completo do Feudo L05 (Casa Tsurumaru): mapa urbano clicável, 5 distritos, 10 ruas com explorador e rolador 1d6 ao vivo, 10 marcos canônicos, 3 personalidades com fichas d20 auditadas, 3 battlemaps 16:9 prontos para Firecast (Zonas A–F), PDF editorial oficial e caderno do Mestre selado em AES-256.",
+        "cover_map": "assets/capa_20_guia_yoketsu.jpg",
+        "city_code": "Feudo L05",
+        "pdf_asset": "assets/Guia_de_Yoketsu.pdf",
+        "renderer": "cidade",
         "gm_only": False,
     },
 ]
@@ -2643,6 +2659,8 @@ def sync_assets():
         (os.path.join(ROOT_DIR, "capas", "capa_17_feudos_alenia.jpg"), "capa_17_feudos_alenia.jpg"),
         (os.path.join(ROOT_DIR, "capas", "capa_18_lendarios_alenia.jpg"), "capa_18_lendarios_alenia.jpg"),
         (os.path.join(ROOT_DIR, "capas", "capa_19_guia_cultural_alenia.jpg"), "capa_19_guia_cultural_alenia.jpg"),
+        (os.path.join(ROOT_DIR, "capas", "capa_20_guia_yoketsu.jpg"), "capa_20_guia_yoketsu.jpg"),
+        (os.path.join(ROOT_DIR, "Guia_de_Yoketsu.pdf"), "Guia_de_Yoketsu.pdf"),
     ]
     for fn in sorted(os.listdir(os.path.join(ROOT_DIR, "ilustracoes"))) if os.path.isdir(os.path.join(ROOT_DIR, "ilustracoes")) else []:
         if fn.lower().endswith((".jpg", ".jpeg", ".png", ".mp4", ".webm", ".gif", ".webp")):
@@ -2657,6 +2675,17 @@ def sync_assets():
         for fn in sorted(os.listdir(cult_src_dir)):
             if fn.lower().endswith((".jpg", ".jpeg", ".png")):
                 shutil.copy2(os.path.join(cult_src_dir, fn), os.path.join(cult_dst_dir, fn))
+    cidades_src_dir = os.path.join(ROOT_DIR, "cidades")
+    if os.path.isdir(cidades_src_dir):
+        for city_slug in sorted(os.listdir(cidades_src_dir)):
+            city_path = os.path.join(cidades_src_dir, city_slug)
+            if not os.path.isdir(city_path):
+                continue
+            city_dst = os.path.join(ASSETS_DIR, "cidades", city_slug)
+            os.makedirs(city_dst, exist_ok=True)
+            for fn in sorted(os.listdir(city_path)):
+                if fn.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                    shutil.copy2(os.path.join(city_path, fn), os.path.join(city_dst, fn))
 
 
 def slugify(text: str) -> str:
@@ -2703,6 +2732,9 @@ def rewrite_link(url: str) -> str:
     m_reg = re.search(r"(mapa_regional_[a-z]+)\.(?:png|jpg)", url)
     if m_reg:
         return "assets/" + m_reg.group(1) + ".jpg"
+    norm_u = url.replace("\\", "/")
+    if norm_u.startswith("cidades/"):
+        return "assets/" + norm_u
     mapping = {
         "01_Livro_de_Regras.md": "01_Livro_de_Regras.html",
         "02_Guia_de_Cenario_Alenia.md": "02_Livro_do_Cenario.html",
@@ -2723,6 +2755,7 @@ def rewrite_link(url: str) -> str:
         "17_Feudos_Regencias_e_Intrigas_de_Alenia.md": "17_Feudos_Regencias_e_Intrigas.html",
         "18_Animais_Lendarios_de_Alenia.md": "18_Animais_Lendarios_de_Alenia.html",
         "19_Guia_Cultural_de_Alenia.md": "19_Guia_Cultural_de_Alenia.html",
+        "20_Guia_de_Yoketsu.md": "20_Guia_de_Yoketsu.html",
     }
     for k, v in mapping.items():
         if k in url:
@@ -5254,6 +5287,54 @@ def main():
                 compendium_mode=True,
             )
             c_inner = _inject_k_anchors(c_inner, id_prefix=f"t{idx+1}-")
+            tome_anchor = f"tomo-{idx+1}"
+            compendium_toc.append((2, f"{bk['num']} — {bk['title']}", tome_anchor))
+            for lvl, lbl, hid in c_pub_toc:
+                if lvl == 2:
+                    compendium_toc.append((3, lbl, hid))
+            compendium_parts.append(
+                f'<section id="{tome_anchor}" class="tome-divider">'
+                f'{build_cover(bk["num"], bk["title"], bk["subtitle"], bk["epigraph"], bk["cover_map"])}'
+                f'{c_inner}'
+                f'</section>'
+            )
+        elif bk.get("renderer") == "cidade":
+            city_body, city_toc = render_cidade_page(
+                bk,
+                md_content,
+                {
+                    "inline_md": inline_md,
+                    "md_to_html": md_to_html,
+                    "slugify": slugify,
+                    "make_gm_gate_block": make_gm_gate_block,
+                    "render_toc_items": render_toc_items,
+                    "icons": ICONS,
+                },
+            )
+            full_doc = wrap_html_doc(
+                bk["title"],
+                bk["out"],
+                city_body,
+                city_toc,
+                force_sidebar=True,
+                enable_book_reader=False,
+                extra_css=CIDADE_CSS,
+                extra_js=CIDADE_JS,
+                body_extra_class="cidade-mode",
+                page_hero_html=bc_only_html,
+            )
+            with open(os.path.join(OUT_DIR, bk["out"]), "w", encoding="utf-8") as f:
+                f.write(full_doc)
+            print(f"[OK] {bk['out']:34s} (GUIA URBANO • {len(city_toc)} secoes + 3 BATTLEMAPS + CADERNO AES-256)")
+
+            c_inner, c_pub_toc = render_public_doc_with_sealed_sections(
+                md_content,
+                id_prefix=f"t{idx+1}-",
+                card_h3=False,
+                inject_maps=False,
+                codex_file="Alenia_Compendio_Completo.html",
+                compendium_mode=True,
+            )
             tome_anchor = f"tomo-{idx+1}"
             compendium_toc.append((2, f"{bk['num']} — {bk['title']}", tome_anchor))
             for lvl, lbl, hid in c_pub_toc:
