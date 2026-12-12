@@ -389,6 +389,21 @@ BOOKS = [
         "renderer": "cidade",
         "gm_only": False,
     },
+    {
+        "src": "27_Guia_de_Naasar.md",
+        "out": "27_Guia_de_Naasar.html",
+        "num": "TOMO XXVII",
+        "short": "Naasar (L14)",
+        "title": "Guia Urbano de Naasar (Feudo L14)",
+        "subtitle": "A Pérola do Aquífero, os Jardins das Dançarinas, as Salinas do Lago Bayd e os Mistérios Sob as Areias",
+        "epigraph": "“O deserto não perdoa quem entra gritando. Em Naasar, a água sobe das entranhas da terra em silêncio, as dançarinas contam segredos de clãs sem pronunciar uma palavra, e o mesmo sal que enriquece caravanas cega quem olha tempo demais para o sol.”",
+        "desc": "Suplemento urbano oficial do Emirado-Sede de Naasar (L14, Gaddra • Clã Zaharid): cidade-oásis de cúpulas turquesa e estilo Prince of Persia, Pátio das Dançarinas dos Véus, Grande Bazar do Sal & telhados, Cisternas Profundas e câmaras pré-380 EF, crise Z07 (Malid N068), 5 bairros, 10 vias, rolador 1d6, fichas d20 de Qasir Zaharid (N022), Zayra al-Hajar (N080) e Nadira bint Malid (N059), 3 battlemaps Firecast, PDF oficial e caderno do Mestre selado em AES-256.",
+        "cover_map": "assets/capa_27_guia_naasar.jpg",
+        "city_code": "Feudo L14",
+        "pdf_asset": "assets/Guia_de_Naasar.pdf",
+        "renderer": "cidade",
+        "gm_only": False,
+    },
 ]
 
 CHAPTER_MAPS = {

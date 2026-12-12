@@ -34,6 +34,7 @@ BOOK_CATEGORY_MAP = {
     "24_Guia_de_Altavanne.html": "cenario",
     "25_Guia_de_Fugong.html": "cenario",
     "26_Guia_das_Cidades_Suspensas.html": "cenario",
+    "27_Guia_de_Naasar.html": "cenario",
 }
 
 CODEX_CODE_RE = re.compile(
@@ -347,6 +348,15 @@ def build_search_index_js(out_dir: str, books_meta: list) -> int:
             "u": "26_Guia_das_Cidades_Suspensas.html",
             "s": "Suplemento urbano oficial do Feudo L08 (Conselho das Copas & Vergod): plataformas em árvores milenares, pontes destacáveis (N072), calhas pluviais (N076), Santuário de Derwlyn, Aerwen ferch Taldor (N024), Cadwyn (N025), Merion Bruma (N052) e 3 battlemaps Firecast.",
             "kw": "cidades suspensas cidade suspensa conselho copas vergod derwlyn aerwen taldor aerdor gwaedlyn merion bruma cadwyn moriel calhas gwenlin finlas pontes destacaveis arvores silvano truta ferraur battlemap firecast",
+        },
+        {
+            "t": "Guia Urbano de Naasar (Feudo L14) — Cidade-Oásis, Dançarinas, Lago Bayd & Cisternas",
+            "c": "L14",
+            "b": "Tomo XXVII • Naasar (L14)",
+            "cat": "cenario",
+            "u": "27_Guia_de_Naasar.html",
+            "s": "Suplemento urbano oficial de Naasar em Gaddra (Clã Zaharid): cidade-oásis de cúpulas turquesa, Pátio das Dançarinas, Bazar do Sal & telhados, Cisternas Profundas pré-380 EF, Qasir Zaharid (N022), Zayra al-Hajar (N080), Nadira bint Malid (N059) e 3 battlemaps Firecast.",
+            "kw": "naasar gaddra zaharid qasir zayra nadira malid bayd lago sal oasis dancarinas veus bazar badgir cisternas qadim-shahr punho pedra vargheim qal-zahar battlemap firecast",
         },
     ]
 

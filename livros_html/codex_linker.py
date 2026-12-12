@@ -314,6 +314,7 @@ TOMO_ROMAN_MAP = {
     "XXIV": ("24_Guia_de_Altavanne.html", "Tomo XXIV — Guia Urbano de Altavanne (Feudo L01)"),
     "XXV": ("25_Guia_de_Fugong.html", "Tomo XXV — Guia Urbano de Fugong (Feudo L22)"),
     "XXVI": ("26_Guia_das_Cidades_Suspensas.html", "Tomo XXVI — Guia Urbano das Cidades Suspensas (Feudo L08)"),
+    "XXVII": ("27_Guia_de_Naasar.html", "Tomo XXVII — Guia Urbano de Naasar (Feudo L14)"),
 }
 
 # Book index prefix inside Alenia_Compendio_Completo.html (matches id_prefix=f"t{idx+1}-")
