@@ -299,6 +299,21 @@ BOOKS = [
         "renderer": "cidade",
         "gm_only": False,
     },
+    {
+        "src": "21_Guia_de_Merlinport.md",
+        "out": "21_Guia_de_Merlinport.html",
+        "num": "TOMO XXI",
+        "short": "Merlinport (L02)",
+        "title": "Guia Urbano de Merlinport (Feudo L02)",
+        "subtitle": "A Porta das Brumas, o Estuário do Aurélio e o Cofre da Maré",
+        "epigraph": "“Altavanne cunha o rosto do Rei na prata, Aeraneas forja o ferro que a defende e Dahrma colhe o trigo que a alimenta. Mas feche a corrente do meu estuário por duas luas e pergunte aos Grandes Lordes quanto pesa uma coroa que não consegue navegar.”",
+        "desc": "Suplemento urbano oficial do Feudo L02 (Casa Scutauria): mapa ilustrado do estuário, 5 distritos, 10 ruas com explorador e rolador 1d6 ao vivo, 10 marcos canônicos, fichas d20 de Lorde Marcus Scutauria (N014) e Corina das Cordas (N069), 3 battlemaps prontos para Firecast, PDF oficial e caderno do Mestre selado em AES-256.",
+        "cover_map": "assets/capa_21_guia_merlinport.jpg",
+        "city_code": "Feudo L02",
+        "pdf_asset": "assets/Guia_de_Merlinport.pdf",
+        "renderer": "cidade",
+        "gm_only": False,
+    },
 ]
 
 CHAPTER_MAPS = {
@@ -2661,6 +2676,8 @@ def sync_assets():
         (os.path.join(ROOT_DIR, "capas", "capa_19_guia_cultural_alenia.jpg"), "capa_19_guia_cultural_alenia.jpg"),
         (os.path.join(ROOT_DIR, "capas", "capa_20_guia_yoketsu.jpg"), "capa_20_guia_yoketsu.jpg"),
         (os.path.join(ROOT_DIR, "Guia_de_Yoketsu.pdf"), "Guia_de_Yoketsu.pdf"),
+        (os.path.join(ROOT_DIR, "capas", "capa_21_guia_merlinport.jpg"), "capa_21_guia_merlinport.jpg"),
+        (os.path.join(ROOT_DIR, "Guia_de_Merlinport.pdf"), "Guia_de_Merlinport.pdf"),
     ]
     for fn in sorted(os.listdir(os.path.join(ROOT_DIR, "ilustracoes"))) if os.path.isdir(os.path.join(ROOT_DIR, "ilustracoes")) else []:
         if fn.lower().endswith((".jpg", ".jpeg", ".png", ".mp4", ".webm", ".gif", ".webp")):
@@ -2756,6 +2773,7 @@ def rewrite_link(url: str) -> str:
         "18_Animais_Lendarios_de_Alenia.md": "18_Animais_Lendarios_de_Alenia.html",
         "19_Guia_Cultural_de_Alenia.md": "19_Guia_Cultural_de_Alenia.html",
         "20_Guia_de_Yoketsu.md": "20_Guia_de_Yoketsu.html",
+        "21_Guia_de_Merlinport.md": "21_Guia_de_Merlinport.html",
     }
     for k, v in mapping.items():
         if k in url:

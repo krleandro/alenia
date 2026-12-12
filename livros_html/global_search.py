@@ -28,6 +28,7 @@ BOOK_CATEGORY_MAP = {
     "18_Animais_Lendarios_de_Alenia.html": "bestiario",
     "19_Guia_Cultural_de_Alenia.html": "cenario",
     "20_Guia_de_Yoketsu.html": "cenario",
+    "21_Guia_de_Merlinport.html": "cenario",
 }
 
 CODEX_CODE_RE = re.compile(
@@ -287,6 +288,15 @@ def build_search_index_js(out_dir: str, books_meta: list) -> int:
             "u": "20_Guia_de_Yoketsu.html",
             "s": "Suplemento urbano oficial da Casa Tsurumaru: mapa da enseada, 5 distritos, 10 ruas filtráveis, rolador 1d6, 10 marcos, Kenshin Tsurumaru, Tsunari Kose (N077), Aya Tsurin (N078) e 3 battlemaps Firecast.",
             "kw": "yoketsu tsurumaru kenshin corta-vagas voernock fugong foral das garcas battlemap firecast estaleiro casa de cha",
+        },
+        {
+            "t": "Guia Urbano de Merlinport (Feudo L02) — Mapa, Ruas 1d6, 10 Marcos & 3 Battlemaps",
+            "c": "L02",
+            "b": "Tomo XXI • Merlinport (L02)",
+            "cat": "cenario",
+            "u": "21_Guia_de_Merlinport.html",
+            "s": "Suplemento urbano oficial da Casa Scutauria: mapa da foz do Aurélio, 5 distritos, 10 ruas filtráveis, rolador 1d6, 10 marcos, Lorde Marcus Scutauria (N014), Corina das Cordas (N069) e 3 battlemaps Firecast.",
+            "kw": "merlinport scutauria marcus corina ancora de cinza torre da corrente estuario aurelio battlemap firecast beren neria cera azul",
         },
     ]
 
