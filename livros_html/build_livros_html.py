@@ -329,6 +329,21 @@ BOOKS = [
         "renderer": "cidade",
         "gm_only": False,
     },
+    {
+        "src": "23_Guia_de_Dahrma.md",
+        "out": "23_Guia_de_Dahrma.html",
+        "num": "TOMO XXIII",
+        "short": "Dahrma (L03)",
+        "title": "Guia Urbano de Dahrma (Feudo L03)",
+        "subtitle": "O Grande Celeiro de Aurora, as Várzeas do Várzea-Clara e o Jugo Sobre Lavroga",
+        "epigraph": "“A fome não espera o fim do concílio. Quem hoje grita por espadas em Altavanne esquece que, sem as mós de Lavroga girando no meu rio e sem as carroças de trigo cruzando a minha estrada, até o mais bravo exército vira bando de saqueadores antes da primeira geada.”",
+        "desc": "Suplemento urbano oficial do Feudo L03 (Casa Montavalle): mapa das várzeas e da Ponte Seca de 43 EF, 5 distritos, 10 ruas com explorador e rolador 1d6, 10 marcos canônicos, fichas d20 de Lorde Lorian Montavalle (N012), Sabina Forneira (N071) e Castelão Galeran de Lavroga, 3 battlemaps Firecast (Z02), PDF oficial e caderno do Mestre selado em AES-256.",
+        "cover_map": "assets/capa_23_guia_dahrma.jpg",
+        "city_code": "Feudo L03",
+        "pdf_asset": "assets/Guia_de_Dahrma.pdf",
+        "renderer": "cidade",
+        "gm_only": False,
+    },
 ]
 
 CHAPTER_MAPS = {
@@ -2695,6 +2710,8 @@ def sync_assets():
         (os.path.join(ROOT_DIR, "Guia_de_Merlinport.pdf"), "Guia_de_Merlinport.pdf"),
         (os.path.join(ROOT_DIR, "capas", "capa_22_guia_vaarsa.jpg"), "capa_22_guia_vaarsa.jpg"),
         (os.path.join(ROOT_DIR, "Guia_de_Vaarsa.pdf"), "Guia_de_Vaarsa.pdf"),
+        (os.path.join(ROOT_DIR, "capas", "capa_23_guia_dahrma.jpg"), "capa_23_guia_dahrma.jpg"),
+        (os.path.join(ROOT_DIR, "Guia_de_Dahrma.pdf"), "Guia_de_Dahrma.pdf"),
     ]
     for fn in sorted(os.listdir(os.path.join(ROOT_DIR, "ilustracoes"))) if os.path.isdir(os.path.join(ROOT_DIR, "ilustracoes")) else []:
         if fn.lower().endswith((".jpg", ".jpeg", ".png", ".mp4", ".webm", ".gif", ".webp")):
@@ -2792,6 +2809,7 @@ def rewrite_link(url: str) -> str:
         "20_Guia_de_Yoketsu.md": "20_Guia_de_Yoketsu.html",
         "21_Guia_de_Merlinport.md": "21_Guia_de_Merlinport.html",
         "22_Guia_de_Vaarsa.md": "22_Guia_de_Vaarsa.html",
+        "23_Guia_de_Dahrma.md": "23_Guia_de_Dahrma.html",
     }
     for k, v in mapping.items():
         if k in url:

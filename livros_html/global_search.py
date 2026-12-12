@@ -30,6 +30,7 @@ BOOK_CATEGORY_MAP = {
     "20_Guia_de_Yoketsu.html": "cenario",
     "21_Guia_de_Merlinport.html": "cenario",
     "22_Guia_de_Vaarsa.html": "cenario",
+    "23_Guia_de_Dahrma.html": "cenario",
 }
 
 CODEX_CODE_RE = re.compile(
@@ -307,6 +308,15 @@ def build_search_index_js(out_dir: str, books_meta: list) -> int:
             "u": "22_Guia_de_Vaarsa.html",
             "s": "Suplemento urbano oficial da Casa Leonastis: mapa de Rubecina, Praça-Forte F09, 5 distritos, 10 ruas filtráveis, rolador 1d6, Lucian Leonastis (N006), Castelã Helga, Caelen Cinza (N049) e 3 battlemaps Firecast (incluindo Ponte do Junco Negro Z01).",
             "kw": "vaarsa leonastis lucian rubecina helga caelen cinza ponte junco negro pedagio passo gaddra trabuco battlemap firecast",
+        },
+        {
+            "t": "Guia Urbano de Dahrma (Feudo L03) — Mapa, Ruas 1d6, 10 Marcos & 3 Battlemaps",
+            "c": "L03",
+            "b": "Tomo XXIII • Dahrma (L03)",
+            "cat": "cenario",
+            "u": "23_Guia_de_Dahrma.html",
+            "s": "Suplemento urbano oficial da Casa Montavalle: mapa das várzeas, Moinhos, Ponte Seca de 43 EF, 5 distritos, 10 ruas, rolador 1d6, Lorde Lorian Montavalle (N012), Sabina Forneira (N071), Castelão Galeran (Z02) e 3 battlemaps Firecast.",
+            "kw": "dahrma montavalle lorian corvus sabina forneira lavroga galeran varzea-clara ponte seca moinhos panela dourada trigo mos battlemap firecast",
         },
     ]
 
