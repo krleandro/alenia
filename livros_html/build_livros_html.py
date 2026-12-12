@@ -344,6 +344,21 @@ BOOKS = [
         "renderer": "cidade",
         "gm_only": False,
     },
+    {
+        "src": "24_Guia_de_Altavanne.md",
+        "out": "24_Guia_de_Altavanne.html",
+        "num": "TOMO XXIV",
+        "short": "Altavanne (L01)",
+        "title": "Guia Urbano de Altavanne (Feudo L01)",
+        "subtitle": "A Capital Imperial de Mármore, os Arcos do Aqueduto, o Paço do Rei e a Sombra da Subura",
+        "epigraph": "“Olhe para cima e verá travertino branco, cúpulas de bronze e o estandarte carmesim da Casa Valerion tocando as nuvens. Olhe para baixo, onde escorre a água morna das termas dos senadores, e verá por que nenhum trono em Alenia dura apenas com discursos.”",
+        "desc": "Suplemento urbano oficial da Capital Imperial L01 (Casa Valerion): arquitetura romana monumental, Paço Real (F10), Grande Catedral, Fórum Imperial e o contraste brutal da Subura da Várzea; mapa urbano, 5 distritos, 10 vias, rolador 1d6, fichas d20 de Valora Valerion (N004), Preboste Valen (N018) e Aurelia Cinza (N050), 3 battlemaps Firecast, PDF oficial e caderno do Mestre selado em AES-256.",
+        "cover_map": "assets/capa_24_guia_altavanne.jpg",
+        "city_code": "Feudo L01",
+        "pdf_asset": "assets/Guia_de_Altavanne.pdf",
+        "renderer": "cidade",
+        "gm_only": False,
+    },
 ]
 
 CHAPTER_MAPS = {

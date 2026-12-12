@@ -31,6 +31,7 @@ BOOK_CATEGORY_MAP = {
     "21_Guia_de_Merlinport.html": "cenario",
     "22_Guia_de_Vaarsa.html": "cenario",
     "23_Guia_de_Dahrma.html": "cenario",
+    "24_Guia_de_Altavanne.html": "cenario",
 }
 
 CODEX_CODE_RE = re.compile(
@@ -317,6 +318,15 @@ def build_search_index_js(out_dir: str, books_meta: list) -> int:
             "u": "23_Guia_de_Dahrma.html",
             "s": "Suplemento urbano oficial da Casa Montavalle: mapa das várzeas, Moinhos, Ponte Seca de 43 EF, 5 distritos, 10 ruas, rolador 1d6, Lorde Lorian Montavalle (N012), Sabina Forneira (N071), Castelão Galeran (Z02) e 3 battlemaps Firecast.",
             "kw": "dahrma montavalle lorian corvus sabina forneira lavroga galeran varzea-clara ponte seca moinhos panela dourada trigo mos battlemap firecast",
+        },
+        {
+            "t": "Guia Urbano de Altavanne (Feudo L01) — Capital Romana, Paço Real, Fórum & Subura",
+            "c": "L01",
+            "b": "Tomo XXIV • Altavanne (L01)",
+            "cat": "cenario",
+            "u": "24_Guia_de_Altavanne.html",
+            "s": "Suplemento urbano oficial da Capital Imperial (Casa Valerion): Paço Real (F10), Grande Catedral, Fórum Imperial, Aqueduto, Subura da Várzea, 5 distritos, 10 vias, rolador 1d6, Valora Valerion (N004), Preboste Valen (N018), Aurelia Cinza (N050) e 3 battlemaps Firecast.",
+            "kw": "altavanne valerion severor valora preboste valen aurelia cinza serena bastidores vittor sem-selo paco real catedral forum aqueduto subura viaduto cloaca moeda folhado battlemap firecast",
         },
     ]
 
