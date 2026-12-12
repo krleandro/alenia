@@ -314,6 +314,21 @@ BOOKS = [
         "renderer": "cidade",
         "gm_only": False,
     },
+    {
+        "src": "22_Guia_de_Vaarsa.md",
+        "out": "22_Guia_de_Vaarsa.html",
+        "num": "TOMO XXII",
+        "short": "Vaarsa (L04)",
+        "title": "Guia Urbano de Vaarsa (Feudo L04)",
+        "subtitle": "A Garganta do Ferro, os Picos de Rubecina e o Portão do Sul",
+        "epigraph": "“Não darei uma ordem que eu mesmo não suportaria. Enquanto um único estandarte do Leão de Ferro tremeluzir na garganta de Rubecina, nenhum saqueador das dunas nem nenhum traidor de corte entrará em Aurora sem pagar em aço cada passo.”",
+        "desc": "Suplemento urbano oficial do Feudo L04 (Casa Leonastis): mapa da garganta de Rubecina, 5 distritos, 10 ruas com explorador e rolador 1d6, 10 marcos canônicos, fichas d20 de Marechal Lucian Leonastis (N006), Castelã Helga e Caelen Cinza (N049), 3 battlemaps Firecast (incluindo a Ponte do Junco Negro Z01), PDF oficial e caderno do Mestre selado em AES-256.",
+        "cover_map": "assets/capa_22_guia_vaarsa.jpg",
+        "city_code": "Feudo L04",
+        "pdf_asset": "assets/Guia_de_Vaarsa.pdf",
+        "renderer": "cidade",
+        "gm_only": False,
+    },
 ]
 
 CHAPTER_MAPS = {
@@ -2678,6 +2693,8 @@ def sync_assets():
         (os.path.join(ROOT_DIR, "Guia_de_Yoketsu.pdf"), "Guia_de_Yoketsu.pdf"),
         (os.path.join(ROOT_DIR, "capas", "capa_21_guia_merlinport.jpg"), "capa_21_guia_merlinport.jpg"),
         (os.path.join(ROOT_DIR, "Guia_de_Merlinport.pdf"), "Guia_de_Merlinport.pdf"),
+        (os.path.join(ROOT_DIR, "capas", "capa_22_guia_vaarsa.jpg"), "capa_22_guia_vaarsa.jpg"),
+        (os.path.join(ROOT_DIR, "Guia_de_Vaarsa.pdf"), "Guia_de_Vaarsa.pdf"),
     ]
     for fn in sorted(os.listdir(os.path.join(ROOT_DIR, "ilustracoes"))) if os.path.isdir(os.path.join(ROOT_DIR, "ilustracoes")) else []:
         if fn.lower().endswith((".jpg", ".jpeg", ".png", ".mp4", ".webm", ".gif", ".webp")):
@@ -2774,6 +2791,7 @@ def rewrite_link(url: str) -> str:
         "19_Guia_Cultural_de_Alenia.md": "19_Guia_Cultural_de_Alenia.html",
         "20_Guia_de_Yoketsu.md": "20_Guia_de_Yoketsu.html",
         "21_Guia_de_Merlinport.md": "21_Guia_de_Merlinport.html",
+        "22_Guia_de_Vaarsa.md": "22_Guia_de_Vaarsa.html",
     }
     for k, v in mapping.items():
         if k in url:

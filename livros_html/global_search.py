@@ -29,6 +29,7 @@ BOOK_CATEGORY_MAP = {
     "19_Guia_Cultural_de_Alenia.html": "cenario",
     "20_Guia_de_Yoketsu.html": "cenario",
     "21_Guia_de_Merlinport.html": "cenario",
+    "22_Guia_de_Vaarsa.html": "cenario",
 }
 
 CODEX_CODE_RE = re.compile(
@@ -297,6 +298,15 @@ def build_search_index_js(out_dir: str, books_meta: list) -> int:
             "u": "21_Guia_de_Merlinport.html",
             "s": "Suplemento urbano oficial da Casa Scutauria: mapa da foz do Aurélio, 5 distritos, 10 ruas filtráveis, rolador 1d6, 10 marcos, Lorde Marcus Scutauria (N014), Corina das Cordas (N069) e 3 battlemaps Firecast.",
             "kw": "merlinport scutauria marcus corina ancora de cinza torre da corrente estuario aurelio battlemap firecast beren neria cera azul",
+        },
+        {
+            "t": "Guia Urbano de Vaarsa (Feudo L04) — Mapa, Ruas 1d6, 10 Marcos & 3 Battlemaps",
+            "c": "L04",
+            "b": "Tomo XXII • Vaarsa (L04)",
+            "cat": "cenario",
+            "u": "22_Guia_de_Vaarsa.html",
+            "s": "Suplemento urbano oficial da Casa Leonastis: mapa de Rubecina, Praça-Forte F09, 5 distritos, 10 ruas filtráveis, rolador 1d6, Lucian Leonastis (N006), Castelã Helga, Caelen Cinza (N049) e 3 battlemaps Firecast (incluindo Ponte do Junco Negro Z01).",
+            "kw": "vaarsa leonastis lucian rubecina helga caelen cinza ponte junco negro pedagio passo gaddra trabuco battlemap firecast",
         },
     ]
 

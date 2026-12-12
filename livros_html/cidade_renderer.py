@@ -1680,7 +1680,7 @@ def render_cidade_page(bk: dict, md_text: str, helpers: dict):
                 <span class="city-pill">5 Distritos</span>
                 <span class="city-pill">10 Ruas &amp; Tabela 1d6</span>
                 <span class="city-pill">10 Marcos Canônicos</span>
-                <span class="city-pill">3 Personalidades d20</span>
+                <span class="city-pill">{max(1, len(re.findall(r'####\s+Ficha d20', public_md)))} Personalidades d20</span>
                 <span class="city-pill">3 Battlemaps Firecast</span>
             </div>
             <div class="city-hero-actions">

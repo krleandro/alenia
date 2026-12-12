@@ -309,6 +309,7 @@ TOMO_ROMAN_MAP = {
     "XIX": ("19_Guia_Cultural_de_Alenia.html", "Tomo XIX — Guia Cultural das Cinco Terras"),
     "XX": ("20_Guia_de_Yoketsu.html", "Tomo XX — Guia Urbano de Yõketsu (Feudo L05)"),
     "XXI": ("21_Guia_de_Merlinport.html", "Tomo XXI — Guia Urbano de Merlinport (Feudo L02)"),
+    "XXII": ("22_Guia_de_Vaarsa.html", "Tomo XXII — Guia Urbano de Vaarsa (Feudo L04)"),
 }
 
 # Book index prefix inside Alenia_Compendio_Completo.html (matches id_prefix=f"t{idx+1}-")
