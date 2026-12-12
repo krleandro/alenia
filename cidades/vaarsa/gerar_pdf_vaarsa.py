@@ -224,10 +224,10 @@ def build_pdf_html(md_text: str) -> str:
         <div class="cover-frame">
             <div class="cover-top-bar">ALENIA RPG &nbsp;•&nbsp; SUPLEMENTO OFICIAL DE CIDADE &amp; DOSSIÊ DO MESTRE &nbsp;•&nbsp; EDIÇÃO v2.0</div>
             <div class="cover-art-wrap">
-                <img src="{cover_uri}" alt="Capa Oficial de Yõketsu"/>
+                <img src="{cover_uri}" alt="Capa Oficial de Vaarsa"/>
             </div>
             <div class="cover-title-block">
-                <div class="cover-code-pill">FEUDO L05 &nbsp;•&nbsp; REINO CAPITAL DE AURORA &nbsp;•&nbsp; CASA TSURUMARU</div>
+                <div class="cover-code-pill">FEUDO L04 &nbsp;•&nbsp; REINO CAPITAL DE AURORA &nbsp;•&nbsp; CASA LEONASTIS</div>
                 <h1 class="cover-main-title">VAARSA</h1>
                 <div class="cover-subtitle">{html.escape(subtitle)}</div>
                 <div class="cover-credit">Desenvolvido por Carlos Leandro Santos &nbsp;•&nbsp; Compatível com RRPG Firecast v2.8</div>
@@ -237,7 +237,7 @@ def build_pdf_html(md_text: str) -> str:
                 <span class="cover-epigraph-attr">{inline_md(epigraph_attr)}</span>
             </blockquote>
             <div class="cover-ficha-wrap">
-                <div class="cover-ficha-head">FICHA RÁPIDA DE VAARSA (L05) — REGISTRO OFICIAL DO ANO 418 EF</div>
+                <div class="cover-ficha-head">FICHA RÁPIDA DE VAARSA (L04) — REGISTRO OFICIAL DO ANO 418 EF</div>
                 <table class="ficha-table"><tbody>{ficha_trs}</tbody></table>
             </div>
             <div class="cover-seal-foot">
@@ -255,7 +255,7 @@ def build_pdf_html(md_text: str) -> str:
     ch1_html = f"""
     <section class="chapter-section">
         <div class="chapter-header">
-            <div class="chapter-kicker">FEUDO L05 • ENSEADA ORIENTAL DE AURORA • ANO 418 EF</div>
+            <div class="chapter-kicker">FEUDO L04 • ENSEADA ORIENTAL DE AURORA • ANO 418 EF</div>
             <h2>{inline_md(ch1_title)}</h2>
         </div>
         {ch1_body}
@@ -318,7 +318,7 @@ def build_pdf_html(md_text: str) -> str:
             <h2>{inline_md(ch2_title)}</h2>
         </div>
         <figure class="map-plate">
-            <img src="{map_uri}" alt="Mapa Urbano de Yõketsu"/>
+            <img src="{map_uri}" alt="Mapa Urbano de Vaarsa"/>
             <figcaption>Planta Urbana de Vaarsa (Feudo L04) — 5 Distritos Fortificados nos Picos de Rubecina</figcaption>
         </figure>
         {"".join(f"<p>{inline_md(p)}</p>" for p in ch2_intro_paras)}
