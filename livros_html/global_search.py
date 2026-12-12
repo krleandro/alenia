@@ -32,6 +32,7 @@ BOOK_CATEGORY_MAP = {
     "22_Guia_de_Vaarsa.html": "cenario",
     "23_Guia_de_Dahrma.html": "cenario",
     "24_Guia_de_Altavanne.html": "cenario",
+    "25_Guia_de_Fugong.html": "cenario",
 }
 
 CODEX_CODE_RE = re.compile(
@@ -327,6 +328,15 @@ def build_search_index_js(out_dir: str, books_meta: list) -> int:
             "u": "24_Guia_de_Altavanne.html",
             "s": "Suplemento urbano oficial da Capital Imperial (Casa Valerion): Paço Real (F10), Grande Catedral, Fórum Imperial, Aqueduto, Subura da Várzea, 5 distritos, 10 vias, rolador 1d6, Valora Valerion (N004), Preboste Valen (N018), Aurelia Cinza (N050) e 3 battlemaps Firecast.",
             "kw": "altavanne valerion severor valora preboste valen aurelia cinza serena bastidores vittor sem-selo paco real catedral forum aqueduto subura viaduto cloaca moeda folhado battlemap firecast",
+        },
+        {
+            "t": "Guia Urbano de Fugong (Feudo L22) — Vidro Negro, Raízes Orientais vs. Kalgard & Floresta",
+            "c": "L22",
+            "b": "Tomo XXV • Fugong (L22)",
+            "cat": "cenario",
+            "u": "25_Guia_de_Fugong.html",
+            "s": "Suplemento urbano oficial do Feudo L22 em Kalis (Casa Skoldhavn): cidade portuária meio oriental em disputa cultural contra Kalgard (Z08), fornos de vidro negro, Floresta de Fugong (Vidraça e Toupeira-de-Pedra), Ragnar Skoldhavn, Alrun Vidreira (N085), Astrid Sombra (N064) e 3 battlemaps Firecast.",
+            "kw": "fugong kalima kalis kalgard skoldhavn ragnar alrun vidreira astrid sombra vidro negro lanternas beirais orientais desorientalizacao vidraca toupeira pedra ilha safiras battlemap firecast",
         },
     ]
 

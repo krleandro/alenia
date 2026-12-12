@@ -55,6 +55,7 @@ PILLARS = [
             ("22_Guia_de_Vaarsa.html", "Guia Urbano de Vaarsa (L04)", "Garganta de Rubecina, Praça-Forte F09, Lucian Leonastis, Helga, Caelen e 3 battlemaps"),
             ("23_Guia_de_Dahrma.html", "Guia Urbano de Dahrma (L03)", "Celeiro de Aurora, Moinhos, Ponte Seca de 43 EF, Lorian, Sabina, Galeran (Z02) e 3 battlemaps"),
             ("24_Guia_de_Altavanne.html", "Guia Urbano de Altavanne (L01)", "Capital Romana, Paço Real (F10), Fórum Imperial, Subura da Várzea, Valora, Valen, Aurelia e 3 battlemaps"),
+            ("25_Guia_de_Fugong.html", "Guia Urbano de Fugong (L22)", "Baía do Vidro Negro em Kalis, choque oriental vs. Kalgard (Z08), Alrun, Astrid, Ragnar e 3 battlemaps"),
             ("19_Guia_Cultural_de_Alenia.html", "Guia Cultural & Costumes", "Higiene, medicina, próteses, vestes, festivais e ritos nas 6 regiões"),
             ("17_Feudos_Regencias_e_Intrigas.html", "Feudos, Regências & Intrigas", "22 domínios (L01–L22) e 8 frentes quentes (Z01–Z08)"),
             ("11_Cronica_das_Terras_e_das_Mares.html", "Crônica das Terras e das Marés", "Linha do tempo interativa com 100 marcos (T001–T100)"),
@@ -3020,6 +3021,7 @@ def build_portal_home_html(books: list) -> str:
         "22_Guia_de_Vaarsa.html",
         "23_Guia_de_Dahrma.html",
         "24_Guia_de_Altavanne.html",
+        "25_Guia_de_Fugong.html",
         "19_Guia_Cultural_de_Alenia.html",
         "17_Feudos_Regencias_e_Intrigas.html",
         "11_Cronica_das_Terras_e_das_Mares.html",
@@ -3107,6 +3109,7 @@ def build_portal_home_html(books: list) -> str:
                     <a class="journey-pill" href="22_Guia_de_Vaarsa.html">Guia de Vaarsa</a>
                     <a class="journey-pill" href="23_Guia_de_Dahrma.html">Guia de Dahrma</a>
                     <a class="journey-pill" href="24_Guia_de_Altavanne.html">Guia de Altavanne</a>
+                    <a class="journey-pill" href="25_Guia_de_Fugong.html">Guia de Fugong</a>
                     <a class="journey-pill" href="19_Guia_Cultural_de_Alenia.html">Guia Cultural</a>
                     <a class="journey-pill" href="17_Feudos_Regencias_e_Intrigas.html">22 Feudos</a>
                     <a class="journey-pill" href="13_Grandes_Nomes_e_Feitos_de_Alenia.html">100 Nomes</a>

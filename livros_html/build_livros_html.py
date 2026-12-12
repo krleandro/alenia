@@ -359,6 +359,21 @@ BOOKS = [
         "renderer": "cidade",
         "gm_only": False,
     },
+    {
+        "src": "25_Guia_de_Fugong.md",
+        "out": "25_Guia_de_Fugong.html",
+        "num": "TOMO XXV",
+        "short": "Fugong (L22)",
+        "title": "Guia Urbano de Fugong (Feudo L22)",
+        "subtitle": "A Baía do Vidro Negro, os Beirais Que Resistem e a Fronteira da Floresta de Fugong",
+        "epigraph": "“Kalgard quer trocar nossos nomes por selos de ferro, nossos beirais curvos por pedra cinzenta e nossas lanternas por registros de imposto. Podem erguer quantas alfândegas quiserem no cais — mas o vidro escuro que ilumina os navios de Kalis ainda nasce do sopro, da cinza e da paciência dos nossos avós.”",
+        "desc": "Suplemento urbano oficial do Feudo L22 em Kalis (Casa Skoldhavn): cidade portuária meio oriental em tensão cultural sob a pressão de Kalgard (Z08), fornos de vidro negro, Floresta de Fugong (Síndrome da Vidraça e Toupeira-de-Pedra), 5 distritos, 10 vias, rolador 1d6, fichas d20 de Ragnar Skoldhavn, Alrun Vidreira (N085) e Astrid Sombra (N064), 3 battlemaps Firecast, PDF oficial e caderno do Mestre selado em AES-256.",
+        "cover_map": "assets/capa_25_guia_fugong.jpg",
+        "city_code": "Feudo L22",
+        "pdf_asset": "assets/Guia_de_Fugong.pdf",
+        "renderer": "cidade",
+        "gm_only": False,
+    },
 ]
 
 CHAPTER_MAPS = {
