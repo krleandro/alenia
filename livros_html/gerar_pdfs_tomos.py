@@ -224,7 +224,7 @@ button, input, select, textarea {
 }
 
 /* Legibilidade editorial limpa do conteúdo */
-.site-article, .site-article p, .site-article li, .site-article td {
+.site-article, .site-article p, .site-article li {
   font-size: 9.6pt !important;
   line-height: 1.44 !important;
   color: #241b14 !important;
@@ -244,35 +244,124 @@ button, input, select, textarea {
 .site-article .cult-table-wrap,
 .site-article [class*="table-wrap"] {
   overflow: visible !important;
+  width: 100% !important;
   max-width: 100% !important;
+  margin: 2.5mm 0 4mm !important;
 }
 .site-article table {
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
-  table-layout: fixed !important;
+  table-layout: auto !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
   border-collapse: collapse !important;
   font-size: 8.1pt !important;
-  margin: 3mm 0 4mm !important;
-  word-wrap: break-word !important;
+  line-height: 1.32 !important;
+  margin: 2.5mm 0 4mm !important;
+}
+.site-article thead {
+  display: table-header-group !important;
+}
+.site-article tr {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+.site-article thead th,
+.site-article th,
+.site-article td {
+  white-space: normal !important;
+  word-break: normal !important;
   overflow-wrap: break-word !important;
-}
-.site-article th, .site-article td {
+  hyphens: auto !important;
+  vertical-align: top !important;
   border: 1px solid #cbb68f !important;
-  padding: 1.6mm 2.2mm !important;
 }
+.site-article thead th,
 .site-article th {
   background: #ede1c9 !important;
   color: #3a1f14 !important;
+  font-size: 7.4pt !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.24 !important;
+  padding: 1.5mm 1.8mm !important;
 }
-/* Preservar enquadramento nativo de cada renderizador (quadrantes 2x2 de Culinária, cover 16:9/3:4/3:2, pranchas) */
+.site-article td {
+  font-size: 8.1pt !important;
+  line-height: 1.34 !important;
+  padding: 1.4mm 1.8mm !important;
+  color: #241b14 !important;
+}
+/* Densidade adaptativa por largura de tabela (5, 6–7, 8–12 colunas) */
+.site-article table.pdf-tbl-c5 thead th,
+.site-article table.pdf-tbl-c5 th {
+  font-size: 6.9pt !important;
+  padding: 1.25mm 1.35mm !important;
+  letter-spacing: 0.01em !important;
+}
+.site-article table.pdf-tbl-c5 td {
+  font-size: 7.6pt !important;
+  padding: 1.15mm 1.35mm !important;
+}
+.site-article table.pdf-tbl-c67 thead th,
+.site-article table.pdf-tbl-c67 th {
+  font-size: 6.3pt !important;
+  padding: 1.1mm 1.05mm !important;
+  letter-spacing: 0 !important;
+}
+.site-article table.pdf-tbl-c67 td {
+  font-size: 7.0pt !important;
+  padding: 1.0mm 1.05mm !important;
+  line-height: 1.28 !important;
+}
+.site-article table.pdf-tbl-c8p thead th,
+.site-article table.pdf-tbl-c8p th {
+  font-size: 5.7pt !important;
+  padding: 0.9mm 0.8mm !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+.site-article table.pdf-tbl-c8p td {
+  font-size: 6.2pt !important;
+  padding: 0.85mm 0.8mm !important;
+  line-height: 1.24 !important;
+  overflow-wrap: anywhere !important;
+}
+.site-article table code,
+.site-article table .codex-ref,
+.site-article table a {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+/* Preservar enquadramento nativo de cada renderizador (quadrantes 2x2 de Culinária, mapas, cover 16:9/3:4/3:2, pranchas) */
 .site-article > p img,
-.site-article > figure img,
-.atlas-plate img {
+.site-article > figure img {
   max-width: 100%;
   height: auto;
-  max-height: 118mm;
+  max-height: 125mm;
   object-fit: contain;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+.atlas-plate:not(.cul-animal-plate) img {
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 185mm !important;
+  margin: 0 auto !important;
+  display: block !important;
+  object-fit: contain !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+.cul-animal-plate img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 3 / 2 !important;
+  max-height: 58mm !important;
+  object-fit: cover !important;
   break-inside: avoid !important;
   page-break-inside: avoid !important;
 }
@@ -291,7 +380,7 @@ button, input, select, textarea {
   max-height: none !important;
   object-fit: fill !important;
 }
-.cul-fauna-photo, .cul-fauna-card, .cul-recipe {
+.cul-fauna-photo, .cul-fauna-card, .cul-recipe, .lend-plate {
   break-inside: avoid !important;
   page-break-inside: avoid !important;
 }
@@ -308,9 +397,16 @@ button, input, select, textarea {
   max-height: none;
   object-fit: cover;
 }
-.site-article figure, .best-card, .cul-card, .herb-card, .npc-card, .cult-card, .ship-card, .lend-card {
+.site-article figure, .best-card, .cul-card, .herb-card, .npc-card, .cult-card, .ship-card {
   break-inside: avoid !important;
   page-break-inside: avoid !important;
+  background: #fcf8ef !important;
+  border-color: #cbb68f !important;
+  color: #241b14 !important;
+}
+.lend-card {
+  break-inside: auto !important;
+  page-break-inside: auto !important;
   background: #fcf8ef !important;
   border-color: #cbb68f !important;
   color: #241b14 !important;
@@ -350,8 +446,10 @@ def generate_all_tomo_pdfs():
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
-            ctx = browser.new_context(viewport={"width": 1024, "height": 1448})
+            # Largura exata da mancha útil A4 retrato (210mm - 2*13mm = 184mm ≈ 695px a 96dpi)
+            ctx = browser.new_context(viewport={"width": 695, "height": 1000})
             page = ctx.new_page()
+            page.emulate_media(media="print")
 
             for bk in targets:
                 out_file = bk["out"]
@@ -429,9 +527,54 @@ def generate_all_tomo_pdfs():
                         document.head.appendChild(st);
 
                         const art = document.querySelector('.site-article') || document.body;
+                        document.documentElement.setAttribute('lang', 'pt-BR');
                         const wrap = document.createElement('div');
                         wrap.innerHTML = coverHtml;
                         art.insertBefore(wrap.firstElementChild, art.firstChild);
+
+                        // Classificar todas as tabelas por número de colunas e garantir encaixe 100% na mancha A4 (695px)
+                        const maxW = art.clientWidth || 695;
+                        document.querySelectorAll('.site-article table').forEach(tbl => {
+                            const firstRow = tbl.rows && tbl.rows[0];
+                            const cols = firstRow ? firstRow.cells.length : 0;
+                            if (cols >= 8) tbl.classList.add('pdf-tbl-c8p');
+                            else if (cols >= 6) tbl.classList.add('pdf-tbl-c67');
+                            else if (cols === 5) tbl.classList.add('pdf-tbl-c5');
+
+                            // Guarda de segurança: se alguma tabela ainda ultrapassar a largura útil,
+                            // ativa quebra de palavra e reduz fonte progressivamente até caber sem corte.
+                            let curW = tbl.getBoundingClientRect().width;
+                            if (curW > maxW + 1) {
+                                tbl.querySelectorAll('th, td').forEach(c => {
+                                    c.style.setProperty('overflow-wrap', 'anywhere', 'important');
+                                    c.style.setProperty('word-break', 'break-word', 'important');
+                                });
+                                curW = tbl.getBoundingClientRect().width;
+                            }
+                            let pt = cols >= 8 ? 6.0 : (cols >= 6 ? 6.7 : 7.3);
+                            while (curW > maxW + 1 && pt >= 5.2) {
+                                tbl.querySelectorAll('th').forEach(c => c.style.setProperty('font-size', (pt - 0.3).toFixed(1) + 'pt', 'important'));
+                                tbl.querySelectorAll('td').forEach(c => c.style.setProperty('font-size', pt.toFixed(1) + 'pt', 'important'));
+                                tbl.querySelectorAll('th, td').forEach(c => c.style.setProperty('padding', '0.8mm 0.7mm', 'important'));
+                                curW = tbl.getBoundingClientRect().width;
+                                pt -= 0.3;
+                            }
+                            if (curW > maxW + 1) {
+                                tbl.style.setProperty('table-layout', 'fixed', 'important');
+                            }
+                        });
+
+                        // Evitar páginas quase vazias: cards mais altos que 80% da página A4 podem fluir entre páginas
+                        document.querySelectorAll('.site-article article, .site-article section, .site-article div').forEach(el => {
+                            if (el.classList.contains('alenia-pdf-cover') || el.closest('.alenia-pdf-cover')) return;
+                            const cs = getComputedStyle(el);
+                            if (cs.breakInside === 'avoid' || cs.pageBreakInside === 'avoid') {
+                                if (el.getBoundingClientRect().height > 820) {
+                                    el.style.setProperty('break-inside', 'auto', 'important');
+                                    el.style.setProperty('page-break-inside', 'auto', 'important');
+                                }
+                            }
+                        });
                     }""",
                     {"css": EDITORIAL_PRINT_CSS, "coverHtml": cover_html},
                 )
