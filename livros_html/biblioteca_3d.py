@@ -789,20 +789,68 @@ html[data-light="luar"] #reader-overlay {{
   justify-content: center;
   gap: 0;
   perspective: 2200px;
+  transform-style: preserve-3d;
   filter: drop-shadow(0 28px 55px rgba(0, 0, 0, 0.78));
   transition: transform 0.25s ease;
 }}
-#book-spread.turning-next {{ animation: pageFlipNext 0.36s cubic-bezier(.22,.8,.22,1); }}
-#book-spread.turning-prev {{ animation: pageFlipPrev 0.36s cubic-bezier(.22,.8,.22,1); }}
-@keyframes pageFlipNext {{
-  0% {{ transform: rotateY(0deg) scale(1); }}
-  45% {{ transform: rotateY(-7deg) scale(0.985); }}
-  100% {{ transform: rotateY(0deg) scale(1); }}
+
+/* Physical 3D Page-Turn Stage */
+#flip-stage {{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+  transform-style: preserve-3d;
 }}
-@keyframes pageFlipPrev {{
-  0% {{ transform: rotateY(0deg) scale(1); }}
-  45% {{ transform: rotateY(7deg) scale(0.985); }}
-  100% {{ transform: rotateY(0deg) scale(1); }}
+.flip-under {{
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #f6efe0;
+}}
+.flip-under canvas {{
+  display: block;
+  width: 100%;
+  height: 100%;
+}}
+.flip-leaf {{
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}}
+.flip-face {{
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  background: #f6efe0;
+  box-shadow: 0 0 26px rgba(10, 6, 3, 0.35);
+}}
+.flip-face canvas {{
+  display: block;
+  width: 100%;
+  height: 100%;
+}}
+.flip-face.back {{
+  transform: rotateY(180deg);
+}}
+.flip-face::after {{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(20, 12, 5, 0.22) 0%, rgba(255, 248, 232, 0.14) 22%, transparent 55%, rgba(20, 12, 5, 0.12) 100%);
+}}
+.flip-shadow {{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(12, 7, 3, 0.38) 0%, transparent 70%);
+  opacity: 0;
 }}
 
 .page-slot {{
@@ -814,8 +862,25 @@ html[data-light="luar"] #reader-overlay {{
 body[data-tool="read"] .page-slot {{
   cursor: pointer;
 }}
-body[data-tool="read"] .page-slot:hover {{
-  box-shadow: inset 0 0 0 1px rgba(217, 176, 97, 0.45);
+body[data-tool="read"] .page-slot.right-page:hover::after {{
+  content: "";
+  position: absolute;
+  right: 0; bottom: 0;
+  width: 46px; height: 46px;
+  pointer-events: none;
+  z-index: 9;
+  background: linear-gradient(315deg, rgba(24, 15, 7, 0.26) 0%, rgba(248, 240, 222, 0.82) 48%, transparent 52%);
+  transition: opacity 0.2s ease;
+}}
+body[data-tool="read"] .page-slot.left-page:hover::before {{
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 46px; height: 46px;
+  pointer-events: none;
+  z-index: 9;
+  background: linear-gradient(45deg, rgba(24, 15, 7, 0.26) 0%, rgba(248, 240, 222, 0.82) 48%, transparent 52%);
+  transition: opacity 0.2s ease;
 }}
 .page-slot.hidden-slot {{ display: none; }}
 .page-slot.left-page {{
@@ -1295,6 +1360,7 @@ body[data-tool="eraser"] .ink-canvas {{
         <canvas class="pdf-canvas" id="pdf-right"></canvas>
         <canvas class="ink-canvas" id="ink-right"></canvas>
       </div>
+      <div id="flip-stage" aria-hidden="true"></div>
       <div id="book-light-wash"></div>
       <div id="bookmark-ribbon"></div>
     </div>
@@ -2158,20 +2224,153 @@ function updateSpreadButton() {{
   document.getElementById('rb-spread-lbl').textContent = spreadMode ? '2 Págs' : '1 Pág';
 }}
 
+let activeFlipAnims = [];
+
+function cancelActiveFlip() {{
+  activeFlipAnims.forEach(a => {{ try {{ a.cancel(); }} catch {{}} }});
+  activeFlipAnims = [];
+  const stage = document.getElementById('flip-stage');
+  if (stage) stage.innerHTML = '';
+}}
+
+function snapshotPageComposite(pdfCanvas, inkCanvas) {{
+  if (!pdfCanvas || !pdfCanvas.width || !pdfCanvas.height) return null;
+  const snap = document.createElement('canvas');
+  snap.className = 'pdf-canvas';
+  snap.width = pdfCanvas.width;
+  snap.height = pdfCanvas.height;
+  const ctx = snap.getContext('2d');
+  ctx.drawImage(pdfCanvas, 0, 0);
+  if (inkCanvas && inkCanvas.width && inkCanvas.height) {{
+    ctx.drawImage(inkCanvas, 0, 0, snap.width, snap.height);
+  }}
+  return snap;
+}}
+
+function playPhysicalPageTurn(turnDir, prevWasSpread, isNowSpread, oldLeft, oldRight, newLeft, newRight) {{
+  cancelActiveFlip();
+  const stage = document.getElementById('flip-stage');
+  if (!stage) return;
+
+  const dur = 580;
+  const ease = 'cubic-bezier(0.32, 0.08, 0.22, 1.0)';
+
+  // Full 2-page physical book spread flip (leaf rotates 180deg around central spine!)
+  if (prevWasSpread && isNowSpread && oldLeft && oldRight && newLeft && newRight) {{
+    const under = document.createElement('div');
+    under.className = 'flip-under';
+    const leaf = document.createElement('div');
+    leaf.className = 'flip-leaf';
+    const front = document.createElement('div');
+    front.className = 'flip-face front';
+    const back = document.createElement('div');
+    back.className = 'flip-face back';
+    const shadow = document.createElement('div');
+    shadow.className = 'flip-shadow';
+
+    if (turnDir === 'next') {{
+      under.style.left = '0';
+      under.style.width = '50%';
+      under.appendChild(oldLeft);
+
+      leaf.style.left = '50%';
+      leaf.style.width = '50%';
+      leaf.style.transformOrigin = 'left center';
+      front.appendChild(oldRight);
+      back.appendChild(newLeft);
+    }} else {{
+      under.style.left = '50%';
+      under.style.width = '50%';
+      under.appendChild(oldRight);
+
+      leaf.style.left = '0';
+      leaf.style.width = '50%';
+      leaf.style.transformOrigin = 'right center';
+      front.appendChild(oldLeft);
+      back.appendChild(newRight);
+    }}
+
+    leaf.appendChild(front);
+    leaf.appendChild(back);
+    stage.appendChild(under);
+    stage.appendChild(shadow);
+    stage.appendChild(leaf);
+
+    const endAngle = turnDir === 'next' ? -180 : 180;
+    const midAngle = turnDir === 'next' ? -90 : 90;
+
+    const aLeaf = leaf.animate(
+      [
+        {{ transform: 'rotateY(0deg)' }},
+        {{ transform: `rotateY(${{midAngle}}deg) scaleY(1.015)`, offset: 0.5 }},
+        {{ transform: `rotateY(${{endAngle}}deg)` }},
+      ],
+      {{ duration: dur, easing: ease, fill: 'forwards' }}
+    );
+    const aShadow = shadow.animate(
+      [
+        {{ opacity: 0 }},
+        {{ opacity: 0.72, offset: 0.48 }},
+        {{ opacity: 0 }},
+      ],
+      {{ duration: dur, easing: ease, fill: 'forwards' }}
+    );
+    activeFlipAnims.push(aLeaf, aShadow);
+    aLeaf.onfinish = () => cancelActiveFlip();
+    return;
+  }}
+
+  // Single-page / Cover transition (opening hardcover or mobile single-leaf turn)
+  const oldCover = oldLeft || oldRight;
+  if (!oldCover) return;
+
+  const leaf = document.createElement('div');
+  leaf.className = 'flip-leaf';
+  leaf.style.left = isNowSpread && turnDir === 'next' ? '50%' : '0';
+  leaf.style.width = isNowSpread ? '50%' : '100%';
+  leaf.style.transformOrigin = turnDir === 'next' ? 'left center' : 'right center';
+
+  const front = document.createElement('div');
+  front.className = 'flip-face front';
+  front.appendChild(oldCover);
+  leaf.appendChild(front);
+  stage.appendChild(leaf);
+
+  const kf = turnDir === 'next'
+    ? [
+        {{ transform: 'rotateY(0deg)', opacity: 1 }},
+        {{ transform: 'rotateY(-92deg)', opacity: 0.92, offset: 0.55 }},
+        {{ transform: 'rotateY(-150deg)', opacity: 0 }},
+      ]
+    : [
+        {{ transform: 'rotateY(0deg)', opacity: 1 }},
+        {{ transform: 'rotateY(92deg)', opacity: 0.92, offset: 0.55 }},
+        {{ transform: 'rotateY(150deg)', opacity: 0 }},
+      ];
+
+  const aLeaf = leaf.animate(kf, {{ duration: 480, easing: ease, fill: 'forwards' }});
+  activeFlipAnims.push(aLeaf);
+  aLeaf.onfinish = () => cancelActiveFlip();
+}}
+
 async function renderCurrentSpread(turnDir = null) {{
   if (!activePdfDoc) return;
+  cancelActiveFlip();
   const token = ++renderToken;
   const [pLeft, pRight] = getSpreadPages();
 
-  const spreadEl = document.getElementById('book-spread');
-  if (turnDir) {{
-    spreadEl.classList.remove('turning-next', 'turning-prev');
-    void spreadEl.offsetWidth;
-    spreadEl.classList.add(turnDir === 'next' ? 'turning-next' : 'turning-prev');
-  }}
-
   const slotLeft = document.getElementById('slot-left');
   const slotRight = document.getElementById('slot-right');
+  const pdfLeftEl = document.getElementById('pdf-left');
+  const pdfRightEl = document.getElementById('pdf-right');
+  const inkLeftEl = document.getElementById('ink-left');
+  const inkRightEl = document.getElementById('ink-right');
+
+  // Snapshot old pages BEFORE rendering new pages so we can physically flip them in 3D!
+  const prevWasSpread = !slotRight.classList.contains('hidden-slot') && pdfRightEl.width > 0;
+  const oldLeftSnap = turnDir ? snapshotPageComposite(pdfLeftEl, inkLeftEl) : null;
+  const oldRightSnap = (turnDir && prevWasSpread) ? snapshotPageComposite(pdfRightEl, inkRightEl) : null;
+
   const isSingle = !pRight;
 
   slotLeft.className = 'page-slot ' + (isSingle ? 'single-page' : 'left-page');
@@ -2182,11 +2381,21 @@ async function renderCurrentSpread(turnDir = null) {{
   const availW = Math.max(300, desk.clientWidth - (window.innerWidth < 760 ? 28 : 136));
   const perPageW = isSingle ? availW : availW / 2;
 
-  await renderPdfPage(pLeft, document.getElementById('pdf-left'), document.getElementById('ink-left'), perPageW, availH, token);
-  if (pRight && token === renderToken) {{
-    await renderPdfPage(pRight, document.getElementById('pdf-right'), document.getElementById('ink-right'), perPageW, availH, token);
+  if (pRight) {{
+    await Promise.all([
+      renderPdfPage(pLeft, pdfLeftEl, inkLeftEl, perPageW, availH, token),
+      renderPdfPage(pRight, pdfRightEl, inkRightEl, perPageW, availH, token),
+    ]);
+  }} else {{
+    await renderPdfPage(pLeft, pdfLeftEl, inkLeftEl, perPageW, availH, token);
   }}
   if (token !== renderToken) return;
+
+  if (turnDir) {{
+    const newLeftSnap = snapshotPageComposite(pdfLeftEl, inkLeftEl);
+    const newRightSnap = !isSingle ? snapshotPageComposite(pdfRightEl, inkRightEl) : null;
+    playPhysicalPageTurn(turnDir, prevWasSpread, !isSingle, oldLeftSnap, oldRightSnap, newLeftSnap, newRightSnap);
+  }}
 
   // Update indicators & bookmark state
   const ind = pRight ? `Pág. ${{pLeft}}–${{pRight}} / ${{totalPages}}` : `Pág. ${{pLeft}} / ${{totalPages}}`;
