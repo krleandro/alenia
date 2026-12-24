@@ -597,6 +597,7 @@ body[data-mode="reader"] #shelf-hud { display: none; }
   z-index: 45;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background: radial-gradient(ellipse at 50% 42%, #291d14 0%, #130d09 70%, #090604 100%);
   opacity: 0;
   pointer-events: none;
@@ -626,7 +627,8 @@ html[data-light="luar"] #reader-overlay {
   background: var(--bar-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--bar-border);
-  z-index: 5;
+  position: relative;
+  z-index: 25;
 }
 .reader-book-title {
   font-family: var(--font-display);
@@ -643,15 +645,16 @@ html[data-light="luar"] #reader-overlay {
   flex: 1;
   position: relative;
   overflow: auto;
+  scrollbar-gutter: stable both-edges;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px 56px 70px;
+  padding: 20px 56px 76px;
 }
 
 /* Book spread container */
 #book-spread {
   position: relative;
+  margin: auto;
+  flex-shrink: 0;
   display: flex;
   align-items: stretch;
   justify-content: center;
@@ -670,11 +673,7 @@ html[data-light="luar"] #reader-overlay {
   z-index: 11;
 }
 #flip-3d-canvas {
-  position: absolute;
-  left: -150px;
-  top: -150px;
-  width: calc(100% + 300px);
-  height: calc(100% + 300px);
+  position: fixed;
   pointer-events: none;
   z-index: 14;
   display: none;
@@ -865,16 +864,16 @@ body[data-tool="eraser"] .ink-canvas {
 #desk-prev { left: 10px; }
 #desk-next { right: 10px; }
 
-/* Bottom reader dock (annotations + page scrubber) */
+/* Bottom reader dock (pagination + zoom + tools) */
 #reader-dock {
   position: fixed;
   left: 50%;
   bottom: 14px;
   transform: translateX(-50%);
-  z-index: 20;
+  z-index: 25;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   padding: 6px 12px;
   border-radius: 12px;
   background: var(--bar-bg);
@@ -883,6 +882,32 @@ body[data-tool="eraser"] .ink-canvas {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
   max-width: calc(100vw - 24px);
   overflow-x: auto;
+}
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.dock-icon-btn {
+  padding: 0 8px;
+  min-width: 30px;
+  justify-content: center;
+}
+.dock-icon-btn:disabled {
+  opacity: 0.34;
+  cursor: default;
+  pointer-events: none;
+}
+.dock-zoom-pct {
+  min-width: 48px;
+  padding: 0 7px;
+  justify-content: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(217, 176, 97, 0.22);
 }
 .dock-sep {
   width: 1px;
@@ -902,8 +927,9 @@ body[data-tool="eraser"] .ink-canvas {
 #page-indicator {
   font-size: 12.5px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--gold-bright);
-  min-width: 84px;
+  min-width: 92px;
   text-align: center;
   white-space: nowrap;
 }
@@ -1219,11 +1245,23 @@ body[data-tool="eraser"] .ink-canvas {
     </div>
   </div>
 
-  <!-- BOTTOM READING DOCK (ZOOM + TOOLS) -->
+  <!-- BOTTOM READING DOCK (PAGINATION + ZOOM + TOOLS) -->
   <div id="reader-dock">
-    <button type="button" class="tb-btn" id="dk-zoom-out" title="Diminuir zoom">−</button>
-    <span id="page-indicator">Pág. 1 / 1</span>
-    <button type="button" class="tb-btn" id="dk-zoom-in" title="Aumentar zoom">+</button>
+    <div class="dock-group" aria-label="Navegação de páginas">
+      <button type="button" class="tb-btn dock-icon-btn" id="dk-prev" title="Página anterior (←)" aria-label="Página anterior">‹</button>
+      <span id="page-indicator">Pág. 1 / 1</span>
+      <button type="button" class="tb-btn dock-icon-btn" id="dk-next" title="Próxima página (→)" aria-label="Próxima página">›</button>
+    </div>
+    <div class="dock-sep"></div>
+    <div class="dock-group" aria-label="Controles de zoom">
+      <button type="button" class="tb-btn dock-icon-btn" id="dk-zoom-out" title="Diminuir zoom (−)" aria-label="Diminuir zoom">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6"/></svg>
+      </button>
+      <button type="button" class="tb-btn dock-zoom-pct" id="zoom-indicator" title="Redefinir zoom para 100%">100%</button>
+      <button type="button" class="tb-btn dock-icon-btn" id="dk-zoom-in" title="Aumentar zoom (+)" aria-label="Aumentar zoom">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+      </button>
+    </div>
     <div class="dock-sep"></div>
     <button type="button" class="tb-btn active" data-tool-set="read" title="Modo Leitura">👆 <span class="hide-sm">Ler</span></button>
     <button type="button" class="tb-btn" data-tool-set="highlight" title="Marca-Texto">🖍️ <span class="hide-sm">Grifar</span></button>
@@ -2037,6 +2075,7 @@ async function openPdfReader(book) {
     const savedPg = Number(localStorage.getItem('alenia_b3d_pg_' + book.id) || '1');
     currentPage = Math.max(1, Math.min(totalPages, savedPg));
     zoomLevel = 1.0;
+    updateZoomUi();
     spreadMode = window.innerWidth >= 900;
     updateSpreadButton();
     buildThumbsList();
@@ -2049,6 +2088,7 @@ async function openPdfReader(book) {
 }
 
 function closePdfReader() {
+  cancelActiveFlip();
   document.body.dataset.mode = 'shelf';
   document.getElementById('thumbs-drawer').classList.remove('open');
   if (activePdfDoc) {
@@ -2071,18 +2111,30 @@ function updateSpreadButton() {
   document.getElementById('rb-spread-lbl').textContent = spreadMode ? '2 Págs' : '1 Pág';
 }
 
+function updateZoomUi() {
+  const pct = Math.round(zoomLevel * 100);
+  const ind = document.getElementById('zoom-indicator');
+  if (ind) ind.textContent = pct + '%';
+  const zOut = document.getElementById('dk-zoom-out');
+  const zIn = document.getElementById('dk-zoom-in');
+  if (zOut) zOut.disabled = zoomLevel <= 0.65;
+  if (zIn) zIn.disabled = zoomLevel >= 2.2;
+}
+
 let flipRafId = null;
 let flipRenderer = null;
 let flipScene = null;
 let flipCamera = null;
 let flipClickRelY = 0.80; // 0 = top corner, 1 = bottom corner (natural thumb flip)
+let flipScrollSync = null;
 
 function ensureFlipThree(canvasW, canvasH) {
   let cv = document.getElementById('flip-3d-canvas');
   if (!cv) {
     cv = document.createElement('canvas');
     cv.id = 'flip-3d-canvas';
-    document.getElementById('book-spread').appendChild(cv);
+    // Mounted on #reader-overlay (fixed viewport layer) so it NEVER triggers scrollbars or shifts #reader-desk!
+    document.getElementById('reader-overlay').appendChild(cv);
   }
   if (!flipRenderer) {
     try {
@@ -2113,6 +2165,11 @@ function cancelActiveFlip() {
   if (flipRafId) {
     cancelAnimationFrame(flipRafId);
     flipRafId = null;
+  }
+  if (flipScrollSync) {
+    const desk = document.getElementById('reader-desk');
+    if (desk) desk.removeEventListener('scroll', flipScrollSync);
+    flipScrollSync = null;
   }
   const stage = document.getElementById('flip-stage');
   if (stage) stage.innerHTML = '';
@@ -2180,8 +2237,9 @@ function playPhysicalPageTurn(turnDir, prevWasSpread, isNowSpread, oldLeft, oldR
   const spreadEl = document.getElementById('book-spread');
   if (!stage || !spreadEl) return;
 
-  const spreadW = spreadEl.clientWidth;
-  const spreadH = spreadEl.clientHeight;
+  const rect = spreadEl.getBoundingClientRect();
+  const spreadW = rect.width;
+  const spreadH = rect.height;
   if (!spreadW || !spreadH) return;
 
   const isFullSpread = prevWasSpread && isNowSpread && oldLeft && oldRight && newLeft && newRight;
@@ -2193,7 +2251,20 @@ function playPhysicalPageTurn(turnDir, prevWasSpread, isNowSpread, oldLeft, oldR
   const cvH = spreadH + pad * 2;
   const cv = ensureFlipThree(cvW, cvH);
   if (!cv || !flipRenderer) return;
+  const syncCanvasRect = () => {
+    const r = spreadEl.getBoundingClientRect();
+    cv.style.left = (r.left - pad) + 'px';
+    cv.style.top = (r.top - pad) + 'px';
+  };
+  cv.style.width = cvW + 'px';
+  cv.style.height = cvH + 'px';
+  syncCanvasRect();
   cv.style.display = 'block';
+  const deskEl = document.getElementById('reader-desk');
+  if (deskEl) {
+    flipScrollSync = syncCanvasRect;
+    deskEl.addEventListener('scroll', flipScrollSync, { passive: true });
+  }
 
   // Keep the non-turning side visually pinned to the OLD page until the curved leaf lands on it!
   if (isFullSpread) {
@@ -2505,8 +2576,14 @@ async function renderCurrentSpread(turnDir = null) {
   // Update indicators & bookmark state
   const ind = pRight ? `Pág. ${pLeft}–${pRight} / ${totalPages}` : `Pág. ${pLeft} / ${totalPages}`;
   document.getElementById('page-indicator').textContent = ind;
-  document.getElementById('desk-prev').disabled = pLeft <= 1;
-  document.getElementById('desk-next').disabled = (pRight || pLeft) >= totalPages;
+  const atStart = pLeft <= 1;
+  const atEnd = (pRight || pLeft) >= totalPages;
+  document.getElementById('desk-prev').disabled = atStart;
+  document.getElementById('desk-next').disabled = atEnd;
+  const dkPrev = document.getElementById('dk-prev');
+  const dkNext = document.getElementById('dk-next');
+  if (dkPrev) dkPrev.disabled = atStart;
+  if (dkNext) dkNext.disabled = atEnd;
 
   if (activeBook) {
     localStorage.setItem('alenia_b3d_pg_' + activeBook.id, String(pLeft));
@@ -2851,6 +2928,8 @@ document.getElementById('codex-modal').addEventListener('click', e => {
 document.getElementById('rb-back').addEventListener('click', closePdfReader);
 document.getElementById('desk-prev').addEventListener('click', goPrevPage);
 document.getElementById('desk-next').addEventListener('click', goNextPage);
+document.getElementById('dk-prev').addEventListener('click', goPrevPage);
+document.getElementById('dk-next').addEventListener('click', goNextPage);
 
 // Click directly on left/right book pages to turn pages (capturing click height so curl peels from that corner!)
 document.getElementById('slot-right').addEventListener('click', e => {
@@ -2885,11 +2964,19 @@ document.getElementById('rb-close-thumbs').addEventListener('click', () => {
   document.getElementById('thumbs-drawer').classList.remove('open');
 });
 document.getElementById('dk-zoom-in').addEventListener('click', () => {
-  zoomLevel = Math.min(2.2, +(zoomLevel + 0.18).toFixed(2));
+  zoomLevel = Math.min(2.2, +(zoomLevel + 0.20).toFixed(2));
+  updateZoomUi();
   renderCurrentSpread();
 });
 document.getElementById('dk-zoom-out').addEventListener('click', () => {
-  zoomLevel = Math.max(0.65, +(zoomLevel - 0.18).toFixed(2));
+  zoomLevel = Math.max(0.65, +(zoomLevel - 0.20).toFixed(2));
+  updateZoomUi();
+  renderCurrentSpread();
+});
+document.getElementById('zoom-indicator').addEventListener('click', () => {
+  if (zoomLevel === 1.0) return;
+  zoomLevel = 1.0;
+  updateZoomUi();
   renderCurrentSpread();
 });
 
