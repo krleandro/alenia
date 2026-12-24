@@ -662,13 +662,22 @@ html[data-light="luar"] #reader-overlay {
   transition: transform 0.25s ease;
 }
 
-/* Physical 3D Page-Turn Stage */
+/* Physical 3D Curved Paper-Turn Canvas Stage (Three.js bending mesh) */
 #flip-stage {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 11;
-  transform-style: preserve-3d;
+}
+#flip-3d-canvas {
+  position: absolute;
+  left: -150px;
+  top: -150px;
+  width: calc(100% + 300px);
+  height: calc(100% + 300px);
+  pointer-events: none;
+  z-index: 14;
+  display: none;
 }
 .flip-under {
   position: absolute;
@@ -676,48 +685,18 @@ html[data-light="luar"] #reader-overlay {
   height: 100%;
   overflow: hidden;
   background: #f6efe0;
+  z-index: 12;
 }
 .flip-under canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
-.flip-leaf {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-.flip-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow: hidden;
-  background: #f6efe0;
-  box-shadow: 0 0 26px rgba(10, 6, 3, 0.35);
-}
-.flip-face canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.flip-face.back {
-  transform: rotateY(180deg);
-}
-.flip-face::after {
-  content: "";
+.flip-cast-shadow {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(20, 12, 5, 0.22) 0%, rgba(255, 248, 232, 0.14) 22%, transparent 55%, rgba(20, 12, 5, 0.12) 100%);
-}
-.flip-shadow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 50%, rgba(12, 7, 3, 0.38) 0%, transparent 70%);
+  z-index: 13;
   opacity: 0;
 }
 
@@ -2092,13 +2071,67 @@ function updateSpreadButton() {
   document.getElementById('rb-spread-lbl').textContent = spreadMode ? '2 Págs' : '1 Pág';
 }
 
-let activeFlipAnims = [];
+let flipRafId = null;
+let flipRenderer = null;
+let flipScene = null;
+let flipCamera = null;
+let flipClickRelY = 0.80; // 0 = top corner, 1 = bottom corner (natural thumb flip)
+
+function ensureFlipThree(canvasW, canvasH) {
+  let cv = document.getElementById('flip-3d-canvas');
+  if (!cv) {
+    cv = document.createElement('canvas');
+    cv.id = 'flip-3d-canvas';
+    document.getElementById('book-spread').appendChild(cv);
+  }
+  if (!flipRenderer) {
+    try {
+      flipRenderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      flipRenderer.setClearColor(0x000000, 0);
+      flipRenderer.toneMapping = THREE.NoToneMapping;
+      flipRenderer.outputColorSpace = THREE.SRGBColorSpace;
+      flipScene = new THREE.Scene();
+    } catch (e) {
+      flipRenderer = null;
+      return null;
+    }
+  }
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  flipRenderer.setPixelRatio(dpr);
+  flipRenderer.setSize(canvasW, canvasH, false);
+
+  const fov = 32;
+  flipCamera = new THREE.PerspectiveCamera(fov, canvasW / canvasH, 10, 6000);
+  const camZ = (canvasH / 2) / Math.tan((fov * Math.PI / 180) / 2);
+  flipCamera.position.set(0, 0, camZ);
+  flipCamera.lookAt(0, 0, 0);
+
+  return cv;
+}
 
 function cancelActiveFlip() {
-  activeFlipAnims.forEach(a => { try { a.cancel(); } catch {} });
-  activeFlipAnims = [];
+  if (flipRafId) {
+    cancelAnimationFrame(flipRafId);
+    flipRafId = null;
+  }
   const stage = document.getElementById('flip-stage');
   if (stage) stage.innerHTML = '';
+  const cv = document.getElementById('flip-3d-canvas');
+  if (cv) cv.style.display = 'none';
+  if (flipScene) {
+    const toRemove = flipScene.children.filter(c => c.userData && c.userData.isFlipObj);
+    toRemove.forEach(obj => {
+      flipScene.remove(obj);
+      if (obj.geometry) obj.geometry.dispose();
+      if (obj.material) {
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach(m => {
+          if (m.map) m.map.dispose();
+          m.dispose();
+        });
+      }
+    });
+  }
 }
 
 function snapshotPageComposite(pdfCanvas, inkCanvas) {
@@ -2108,117 +2141,298 @@ function snapshotPageComposite(pdfCanvas, inkCanvas) {
   snap.width = pdfCanvas.width;
   snap.height = pdfCanvas.height;
   const ctx = snap.getContext('2d');
+  // Bake paper filter into the 3D turning leaf texture so color matches perfectly!
+  if (currentPaper === 'pergaminho') {
+    ctx.filter = 'sepia(0.26) contrast(0.98) brightness(0.97)';
+  } else if (currentPaper === 'antigo') {
+    ctx.filter = 'sepia(0.48) contrast(1.03) brightness(0.91) saturate(0.9)';
+  }
   ctx.drawImage(pdfCanvas, 0, 0);
+  ctx.filter = 'none';
   if (inkCanvas && inkCanvas.width && inkCanvas.height) {
     ctx.drawImage(inkCanvas, 0, 0, snap.width, snap.height);
   }
   return snap;
 }
 
+function makePaperTexture(canvasEl, flipX = false) {
+  const tex = new THREE.CanvasTexture(canvasEl);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  tex.minFilter = THREE.LinearFilter;
+  if (flipX) {
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.repeat.x = -1;
+    tex.offset.x = 1;
+  }
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function smoothstep01(t) {
+  const c = Math.max(0, Math.min(1, t));
+  return c * c * (3 - 2 * c);
+}
+
 function playPhysicalPageTurn(turnDir, prevWasSpread, isNowSpread, oldLeft, oldRight, newLeft, newRight) {
   cancelActiveFlip();
   const stage = document.getElementById('flip-stage');
-  if (!stage) return;
+  const spreadEl = document.getElementById('book-spread');
+  if (!stage || !spreadEl) return;
 
-  const dur = 580;
-  const ease = 'cubic-bezier(0.32, 0.08, 0.22, 1.0)';
+  const spreadW = spreadEl.clientWidth;
+  const spreadH = spreadEl.clientHeight;
+  if (!spreadW || !spreadH) return;
 
-  // Full 2-page physical book spread flip (leaf rotates 180deg around central spine!)
-  if (prevWasSpread && isNowSpread && oldLeft && oldRight && newLeft && newRight) {
+  const isFullSpread = prevWasSpread && isNowSpread && oldLeft && oldRight && newLeft && newRight;
+  const pageW = isNowSpread ? spreadW / 2 : spreadW;
+  const pageH = spreadH;
+
+  const pad = 150;
+  const cvW = spreadW + pad * 2;
+  const cvH = spreadH + pad * 2;
+  const cv = ensureFlipThree(cvW, cvH);
+  if (!cv || !flipRenderer) return;
+  cv.style.display = 'block';
+
+  // Keep the non-turning side visually pinned to the OLD page until the curved leaf lands on it!
+  if (isFullSpread) {
     const under = document.createElement('div');
     under.className = 'flip-under';
-    const leaf = document.createElement('div');
-    leaf.className = 'flip-leaf';
-    const front = document.createElement('div');
-    front.className = 'flip-face front';
-    const back = document.createElement('div');
-    back.className = 'flip-face back';
-    const shadow = document.createElement('div');
-    shadow.className = 'flip-shadow';
-
     if (turnDir === 'next') {
       under.style.left = '0';
       under.style.width = '50%';
       under.appendChild(oldLeft);
-
-      leaf.style.left = '50%';
-      leaf.style.width = '50%';
-      leaf.style.transformOrigin = 'left center';
-      front.appendChild(oldRight);
-      back.appendChild(newLeft);
     } else {
       under.style.left = '50%';
       under.style.width = '50%';
       under.appendChild(oldRight);
-
-      leaf.style.left = '0';
-      leaf.style.width = '50%';
-      leaf.style.transformOrigin = 'right center';
-      front.appendChild(oldLeft);
-      back.appendChild(newRight);
     }
-
-    leaf.appendChild(front);
-    leaf.appendChild(back);
     stage.appendChild(under);
-    stage.appendChild(shadow);
-    stage.appendChild(leaf);
+  }
 
-    const endAngle = turnDir === 'next' ? -180 : 180;
-    const midAngle = turnDir === 'next' ? -90 : 90;
+  // Dynamic sweeping cast shadow overlay on underlying book
+  const shadowEl = document.createElement('div');
+  shadowEl.className = 'flip-cast-shadow';
+  stage.appendChild(shadowEl);
 
-    const aLeaf = leaf.animate(
-      [
-        { transform: 'rotateY(0deg)' },
-        { transform: `rotateY(${midAngle}deg) scaleY(1.015)`, offset: 0.5 },
-        { transform: `rotateY(${endAngle}deg)` },
-      ],
-      { duration: dur, easing: ease, fill: 'forwards' }
-    );
-    const aShadow = shadow.animate(
-      [
-        { opacity: 0 },
-        { opacity: 0.72, offset: 0.48 },
-        { opacity: 0 },
-      ],
-      { duration: dur, easing: ease, fill: 'forwards' }
-    );
-    activeFlipAnims.push(aLeaf, aShadow);
-    aLeaf.onfinish = () => cancelActiveFlip();
+  // Pick front & back textures for the curved physical page
+  let frontCanvas, backCanvas;
+  if (isFullSpread) {
+    frontCanvas = turnDir === 'next' ? oldRight : oldLeft;
+    backCanvas = turnDir === 'next' ? newLeft : newRight;
+  } else {
+    frontCanvas = oldLeft || oldRight;
+    backCanvas = newLeft || frontCanvas;
+  }
+  if (!frontCanvas) {
+    cancelActiveFlip();
     return;
   }
 
-  // Single-page / Cover transition (opening hardcover or mobile single-leaf turn)
-  const oldCover = oldLeft || oldRight;
-  if (!oldCover) return;
+  const segX = 44;
+  const segY = 18;
+  const geoFront = new THREE.PlaneGeometry(pageW, pageH, segX, segY);
+  const geoBack = new THREE.PlaneGeometry(pageW, pageH, segX, segY);
+  const vCount = (segX + 1) * (segY + 1);
+  const colF = new Float32Array(vCount * 3);
+  const colB = new Float32Array(vCount * 3);
+  colF.fill(1);
+  colB.fill(1);
+  geoFront.setAttribute('color', new THREE.BufferAttribute(colF, 3));
+  geoBack.setAttribute('color', new THREE.BufferAttribute(colB, 3));
 
-  const leaf = document.createElement('div');
-  leaf.className = 'flip-leaf';
-  leaf.style.left = isNowSpread && turnDir === 'next' ? '50%' : '0';
-  leaf.style.width = isNowSpread ? '50%' : '100%';
-  leaf.style.transformOrigin = turnDir === 'next' ? 'left center' : 'right center';
+  const frontTex = makePaperTexture(frontCanvas, false);
+  const backTex = makePaperTexture(backCanvas, true);
 
-  const front = document.createElement('div');
-  front.className = 'flip-face front';
-  front.appendChild(oldCover);
-  leaf.appendChild(front);
-  stage.appendChild(leaf);
+  // Vertex-colored MeshBasicMaterial guarantees 100% pixel-exact color match when flat (p=0 & p=1)
+  // while rendering rich real-time paper-curl highlights and bend shadows during the arch!
+  const matFront = new THREE.MeshBasicMaterial({
+    map: frontTex,
+    vertexColors: true,
+    side: THREE.FrontSide,
+    transparent: !isFullSpread,
+  });
+  const matBack = new THREE.MeshBasicMaterial({
+    map: backTex,
+    vertexColors: true,
+    side: THREE.BackSide,
+    transparent: !isFullSpread,
+  });
 
-  const kf = turnDir === 'next'
-    ? [
-        { transform: 'rotateY(0deg)', opacity: 1 },
-        { transform: 'rotateY(-92deg)', opacity: 0.92, offset: 0.55 },
-        { transform: 'rotateY(-150deg)', opacity: 0 },
-      ]
-    : [
-        { transform: 'rotateY(0deg)', opacity: 1 },
-        { transform: 'rotateY(92deg)', opacity: 0.92, offset: 0.55 },
-        { transform: 'rotateY(150deg)', opacity: 0 },
-      ];
+  const meshFront = new THREE.Mesh(geoFront, matFront);
+  const meshBack = new THREE.Mesh(geoBack, matBack);
+  meshFront.userData.isFlipObj = true;
+  meshBack.userData.isFlipObj = true;
+  flipScene.add(meshFront);
+  flipScene.add(meshBack);
 
-  const aLeaf = leaf.animate(kf, { duration: 480, easing: ease, fill: 'forwards' });
-  activeFlipAnims.push(aLeaf);
-  aLeaf.onfinish = () => cancelActiveFlip();
+  const du = pageW / segX;
+  const goingNext = turnDir === 'next';
+  const spineX = isNowSpread ? 0 : (goingNext ? -pageW / 2 : pageW / 2);
+  const cornerLeadDir = flipClickRelY > 0.5 ? 1 : -1; // +1 = bottom corner peels first, -1 = top corner peels first
+  const duration = isFullSpread ? 780 : 600;
+  const t0 = performance.now();
+
+  // Subtle lighting tint for curved arch highlights matching room atmosphere
+  const warmTint = currentLight === 'luar'
+    ? [0.96, 0.99, 1.04]
+    : (currentLight === 'manha' ? [1.0, 1.0, 1.0] : [1.03, 1.0, 0.95]);
+
+  // Real physical rolling paper-curl deformation (corner peels up & rolls across spine in a curved dome!)
+  function deformLeaf(p) {
+    const posF = geoFront.attributes.position;
+    const posB = geoBack.attributes.position;
+    const cAttrF = geoFront.attributes.color;
+    const cAttrB = geoBack.attributes.color;
+    const bell = Math.sin(Math.PI * p);
+
+    let shadowPivotXSum = 0;
+
+    for (let iy = 0; iy <= segY; iy++) {
+      const vNorm = iy / segY; // 0 = top, 1 = bottom in PlaneGeometry
+      const yBase = (0.5 - vNorm) * pageH;
+      // Organic diagonal peel: clicked corner (top or bottom) leads ahead of opposite edge!
+      const vLead = cornerLeadDir > 0 ? vNorm : (1 - vNorm);
+      const pRow = Math.max(0, Math.min(1, p * 1.24 - (1 - vLead) * 0.24));
+      const rowBell = Math.sin(Math.PI * pRow);
+
+      // Rolling curl wave sweeps from outer fore-edge (u=1) across to spine (u=0)
+      const halfW = 0.36;
+      const rollCenter = (1 + halfW) - (1 + 2 * halfW) * pRow;
+
+      let cx = 0;
+      let cz = 0;
+      let rowCrestX = 0;
+      let rowMaxZ = -1;
+
+      for (let ix = 0; ix <= segX; ix++) {
+        const u = ix / segX; // 0 at spine, 1 at outer fore-edge
+        let theta = 0;
+
+        if (ix > 0) {
+          const uMid = (ix - 0.5) / segX;
+          const s = smoothstep01((uMid - (rollCenter - halfW)) / (2 * halfW));
+          // Primary cylindrical curl from 0 -> PI, plus graceful downward settle arc as page lands on opposite side
+          const downArc = 0.44 * rowBell * smoothstep01((s - 0.58) / 0.42);
+          theta = s * Math.PI + downArc;
+
+          let stepX = du * Math.cos(theta);
+          let stepZ = du * Math.sin(theta);
+
+          // Soft table floor constraint: once the outer edge swoops down to touch z=0, it glides flat!
+          if (cz + stepZ < 0) {
+            stepZ = -cz;
+            const rem = Math.sqrt(Math.max(0, du * du - stepZ * stepZ));
+            stepX = Math.cos(theta) >= 0 ? rem : -rem;
+            theta = Math.atan2(stepZ, stepX);
+            if (theta < 0) theta += Math.PI * 2;
+          }
+
+          cx += stepX;
+          cz += stepZ;
+        } else {
+          const s0 = smoothstep01((0 - (rollCenter - halfW)) / (2 * halfW));
+          theta = s0 * Math.PI;
+        }
+
+        if (cz > rowMaxZ) {
+          rowMaxZ = cz;
+          rowCrestX = cx;
+        }
+
+        // Subtle organic vertical curl along the lifted bend (gives natural paper tension)
+        const liftFactor = Math.min(1, cz / (pageW * 0.32));
+        const yCurved = yBase + (vNorm - 0.5) * 14 * liftFactor * rowBell;
+
+        // Map PlaneGeometry vertex index: ix=0 is always anchored at the spine!
+        const meshIx = goingNext ? ix : (segX - ix);
+        const vIdx = iy * (segX + 1) + meshIx;
+        const worldX = spineX + (goingNext ? cx : -cx);
+
+        posF.setXYZ(vIdx, worldX, yCurved, cz);
+        posB.setXYZ(vIdx, worldX, yCurved, cz);
+
+        // Real-time curved paper shading (1.0 exact match when flat, lush arch shading when curved!)
+        // Surface normal in X-Z plane for front face: nx = -sin(theta) * dir, nz = cos(theta)
+        const nx = (goingNext ? -Math.sin(theta) : Math.sin(theta));
+        const nz = Math.cos(theta);
+        const lightX = goingNext ? 0.45 : -0.45;
+        const lightZ = 0.89;
+
+        // Front face shading (visible when nz > 0, i.e., before the roll crest)
+        const ndlF = Math.max(0, nx * lightX + nz * lightZ);
+        const shadeF = 1 - rowBell * (0.34 * (1 - ndlF));
+        const crestHiF = rowBell * Math.max(0, Math.sin(theta)) * 0.055;
+        const gutterDim = u < 0.09 ? (0.86 + 0.14 * (u / 0.09)) : 1.0;
+        const fLit = Math.min(1.06, (shadeF + crestHiF) * (1 - (1 - gutterDim) * (1 - rowBell * 0.4)));
+
+        // Back face shading (visible when nz < 0, i.e., the newly revealed curling underside!)
+        const ndlB = Math.max(0, (-nx) * lightX + (-nz) * lightZ);
+        // Subtle warm shadow inside the inner bend of the curl so the curve pops in 3D!
+        const innerFoldShadow = Math.max(0, Math.sin(theta)) * 0.16 * rowBell;
+        const shadeB = 1 - rowBell * (0.30 * (1 - ndlB)) - innerFoldShadow;
+        const bLit = Math.max(0.62, Math.min(1.05, shadeB * gutterDim));
+
+        const tintMix = rowBell * 0.45;
+        const rT = 1 + (warmTint[0] - 1) * tintMix;
+        const gT = 1 + (warmTint[1] - 1) * tintMix;
+        const bT = 1 + (warmTint[2] - 1) * tintMix;
+
+        cAttrF.setXYZ(vIdx, Math.min(1, fLit * rT), Math.min(1, fLit * gT), Math.min(1, fLit * bT));
+        cAttrB.setXYZ(vIdx, Math.min(1, bLit * rT), Math.min(1, bLit * gT), Math.min(1, bLit * bT));
+      }
+
+      shadowPivotXSum += (spineX + (goingNext ? rowCrestX : -rowCrestX));
+    }
+
+    posF.needsUpdate = true;
+    posB.needsUpdate = true;
+    cAttrF.needsUpdate = true;
+    cAttrB.needsUpdate = true;
+
+    // Update dynamic sweeping cast shadow tracking the ACTUAL curved paper crest!
+    const avgCrestWorldX = shadowPivotXSum / (segY + 1);
+    const crestPct = Math.max(0, Math.min(100, ((avgCrestWorldX + spreadW / 2) / spreadW) * 100));
+    const shadowDir = goingNext ? 1 : -1;
+    const trailPct = Math.max(0, Math.min(100, crestPct + shadowDir * 14));
+    const leadPct = Math.max(0, Math.min(100, crestPct - shadowDir * 22));
+    const lowP = Math.min(leadPct, trailPct);
+    const highP = Math.max(leadPct, trailPct);
+
+    const shadowAngle = goingNext
+      ? (cornerLeadDir > 0 ? 81 : 99)
+      : (cornerLeadDir > 0 ? 99 : 81);
+    shadowEl.style.opacity = String((0.76 * bell).toFixed(3));
+    shadowEl.style.background = `linear-gradient(${shadowAngle}deg, transparent ${lowP.toFixed(1)}%, rgba(14, 8, 3, 0.48) ${crestPct.toFixed(1)}%, transparent ${highP.toFixed(1)}%)`;
+
+    // Fade out gently at end of single-page cover flip
+    if (!isFullSpread) {
+      const alpha = p < 0.74 ? 1 : Math.max(0, 1 - (p - 0.74) / 0.26);
+      matFront.opacity = alpha;
+      matBack.opacity = alpha;
+    }
+  }
+
+  function step(now) {
+    const raw = Math.min(1, (now - t0) / duration);
+    // Smooth cosine ease-in-out so the corner peels immediately and rolls smoothly across the spread
+    const eased = 0.5 - 0.5 * Math.cos(Math.PI * raw);
+    const pClamped = Math.max(0, Math.min(1, raw >= 1 ? 1 : eased));
+
+    deformLeaf(pClamped);
+    flipRenderer.render(flipScene, flipCamera);
+
+    if (raw < 1) {
+      flipRafId = requestAnimationFrame(step);
+    } else {
+      cancelActiveFlip();
+    }
+  }
+
+  deformLeaf(0);
+  flipRenderer.render(flipScene, flipCamera);
+  flipRafId = requestAnimationFrame(step);
 }
 
 async function renderCurrentSpread(turnDir = null) {
@@ -2234,35 +2448,58 @@ async function renderCurrentSpread(turnDir = null) {
   const inkLeftEl = document.getElementById('ink-left');
   const inkRightEl = document.getElementById('ink-right');
 
-  // Snapshot old pages BEFORE rendering new pages so we can physically flip them in 3D!
+  // Snapshot old pages BEFORE rendering new pages so we can physically flip them in 3D with ZERO flash!
   const prevWasSpread = !slotRight.classList.contains('hidden-slot') && pdfRightEl.width > 0;
   const oldLeftSnap = turnDir ? snapshotPageComposite(pdfLeftEl, inkLeftEl) : null;
   const oldRightSnap = (turnDir && prevWasSpread) ? snapshotPageComposite(pdfRightEl, inkRightEl) : null;
 
   const isSingle = !pRight;
-
-  slotLeft.className = 'page-slot ' + (isSingle ? 'single-page' : 'left-page');
-  slotRight.className = 'page-slot right-page' + (isSingle ? ' hidden-slot' : '');
-
   const desk = document.getElementById('reader-desk');
   const availH = Math.max(360, desk.clientHeight - 96);
   const availW = Math.max(300, desk.clientWidth - (window.innerWidth < 760 ? 28 : 136));
   const perPageW = isSingle ? availW : availW / 2;
 
-  if (pRight) {
-    await Promise.all([
-      renderPdfPage(pLeft, pdfLeftEl, inkLeftEl, perPageW, availH, token),
-      renderPdfPage(pRight, pdfRightEl, inkRightEl, perPageW, availH, token),
-    ]);
-  } else {
-    await renderPdfPage(pLeft, pdfLeftEl, inkLeftEl, perPageW, availH, token);
-  }
-  if (token !== renderToken) return;
+  if (turnDir && oldLeftSnap) {
+    // Render incoming pages offscreen first so old spread NEVER flashes half-drawn before the 3D curl starts!
+    const tmpLeft = document.createElement('canvas');
+    const tmpRight = pRight ? document.createElement('canvas') : null;
+    const tmpInkL = document.createElement('canvas');
+    const tmpInkR = pRight ? document.createElement('canvas') : null;
 
-  if (turnDir) {
+    if (pRight) {
+      await Promise.all([
+        renderPdfPage(pLeft, tmpLeft, tmpInkL, perPageW, availH, token),
+        renderPdfPage(pRight, tmpRight, tmpInkR, perPageW, availH, token),
+      ]);
+    } else {
+      await renderPdfPage(pLeft, tmpLeft, tmpInkL, perPageW, availH, token);
+    }
+    if (token !== renderToken) return;
+
+    // Synchronously swap new pages into live slots & launch 3D curved page turn in the exact same frame!
+    slotLeft.className = 'page-slot ' + (isSingle ? 'single-page' : 'left-page');
+    slotRight.className = 'page-slot right-page' + (isSingle ? ' hidden-slot' : '');
+
+    copyRenderedPage(tmpLeft, tmpInkL, pdfLeftEl, inkLeftEl, pLeft);
+    if (pRight && tmpRight) {
+      copyRenderedPage(tmpRight, tmpInkR, pdfRightEl, inkRightEl, pRight);
+    }
+
     const newLeftSnap = snapshotPageComposite(pdfLeftEl, inkLeftEl);
     const newRightSnap = !isSingle ? snapshotPageComposite(pdfRightEl, inkRightEl) : null;
     playPhysicalPageTurn(turnDir, prevWasSpread, !isSingle, oldLeftSnap, oldRightSnap, newLeftSnap, newRightSnap);
+  } else {
+    slotLeft.className = 'page-slot ' + (isSingle ? 'single-page' : 'left-page');
+    slotRight.className = 'page-slot right-page' + (isSingle ? ' hidden-slot' : '');
+    if (pRight) {
+      await Promise.all([
+        renderPdfPage(pLeft, pdfLeftEl, inkLeftEl, perPageW, availH, token),
+        renderPdfPage(pRight, pdfRightEl, inkRightEl, perPageW, availH, token),
+      ]);
+    } else {
+      await renderPdfPage(pLeft, pdfLeftEl, inkLeftEl, perPageW, availH, token);
+    }
+    if (token !== renderToken) return;
   }
 
   // Update indicators & bookmark state
@@ -2276,6 +2513,20 @@ async function renderCurrentSpread(turnDir = null) {
   }
   updateBookmarkUi();
   highlightActiveThumb(pLeft, pRight);
+}
+
+function copyRenderedPage(srcPdf, srcInk, dstPdf, dstInk, pageNum) {
+  dstPdf.width = srcPdf.width;
+  dstPdf.height = srcPdf.height;
+  dstPdf.style.width = srcPdf.style.width;
+  dstPdf.style.height = srcPdf.style.height;
+  dstPdf.getContext('2d').drawImage(srcPdf, 0, 0);
+  dstInk.width = srcInk.width;
+  dstInk.height = srcInk.height;
+  dstInk.dataset.pageNum = String(pageNum);
+  const ictx = dstInk.getContext('2d');
+  ictx.clearRect(0, 0, dstInk.width, dstInk.height);
+  ictx.drawImage(srcInk, 0, 0);
 }
 
 async function renderPdfPage(pageNum, canvas, inkCanvas, maxW, maxH, token) {
@@ -2601,18 +2852,21 @@ document.getElementById('rb-back').addEventListener('click', closePdfReader);
 document.getElementById('desk-prev').addEventListener('click', goPrevPage);
 document.getElementById('desk-next').addEventListener('click', goNextPage);
 
-// Click directly on left/right book pages to turn pages (in Read mode)
-document.getElementById('slot-right').addEventListener('click', () => {
+// Click directly on left/right book pages to turn pages (capturing click height so curl peels from that corner!)
+document.getElementById('slot-right').addEventListener('click', e => {
   if (activeTool !== 'read' || document.body.dataset.mode !== 'reader') return;
+  const r = e.currentTarget.getBoundingClientRect();
+  flipClickRelY = Math.max(0.1, Math.min(0.9, (e.clientY - r.top) / r.height));
   goNextPage();
 });
 document.getElementById('slot-left').addEventListener('click', e => {
   if (activeTool !== 'read' || document.body.dataset.mode !== 'reader') return;
+  const r = e.currentTarget.getBoundingClientRect();
+  flipClickRelY = Math.max(0.1, Math.min(0.9, (e.clientY - r.top) / r.height));
   const [, pRight] = getSpreadPages();
   if (pRight) {
     goPrevPage();
   } else {
-    const r = e.currentTarget.getBoundingClientRect();
     const relX = (e.clientX - r.left) / r.width;
     if (relX < 0.35 && currentPage > 1) goPrevPage();
     else goNextPage();
