@@ -63,10 +63,17 @@ PDF_ORDER_HINT = [
 
 
 def _build_catalog_entries(books: list[dict], out_dir: str) -> list[dict]:
+    strict_gm_only = {"07_Aventura_Inicial.html", "08_Acervo_Oculto_de_Sellene.html"}
     entries = []
     for idx, b in enumerate(books):
         out_file = b.get("out", "")
+        is_city = bool(b.get("city_code")) or b.get("renderer") == "cidade"
         pdf_asset = b.get("pdf_asset") or ""
+        if not pdf_asset and out_file not in strict_gm_only:
+            cand = f"assets/pdfs/{os.path.splitext(out_file)[0]}.pdf"
+            if os.path.exists(os.path.join(out_dir, cand.replace("/", os.sep))):
+                pdf_asset = cand
+
         has_pdf = bool(pdf_asset and os.path.exists(os.path.join(out_dir, pdf_asset.replace("/", os.sep))))
         spine_col, gold_col, est_pages = SPINE_PALETTES.get(
             out_file, ("#3b281c", "#d4aa5a", 18)
@@ -76,13 +83,12 @@ def _build_catalog_entries(books: list[dict], out_dir: str) -> list[dict]:
             sz = os.path.getsize(os.path.join(out_dir, pdf_asset.replace("/", os.sep)))
             pdf_size_mb = f"{sz / (1024 * 1024):.1f} MB".replace(".", ",")
 
-        # Clean short spine label
         short_lbl = b.get("short") or b.get("title") or out_file
         num_lbl = b.get("num", f"TOMO {idx + 1}")
         city_code = b.get("city_code", "")
 
-        shelf_group = "pdf" if has_pdf else "codex"
-        if has_pdf and out_file in PDF_ORDER_HINT:
+        shelf_group = "atlas" if is_city else "codex"
+        if is_city and out_file in PDF_ORDER_HINT:
             sort_key = PDF_ORDER_HINT.index(out_file)
         else:
             sort_key = 100 + idx
@@ -103,6 +109,7 @@ def _build_catalog_entries(books: list[dict], out_dir: str) -> list[dict]:
                 "pdfSize": pdf_size_mb,
                 "cityCode": city_code,
                 "gmOnly": bool(b.get("gm_only", False)),
+                "isCity": is_city,
                 "shelf": shelf_group,
                 "spineColor": spine_col,
                 "goldColor": gold_col,
@@ -111,7 +118,7 @@ def _build_catalog_entries(books: list[dict], out_dir: str) -> list[dict]:
             }
         )
 
-    entries.sort(key=lambda x: (0 if x["hasPdf"] else 1, x["sortKey"]))
+    entries.sort(key=lambda x: (0 if x["shelf"] == "atlas" else 1, x["sortKey"]))
     return entries
 
 
@@ -119,6 +126,8 @@ def build_biblioteca_3d_html(books: list[dict], out_dir: str) -> str:
     catalog = _build_catalog_entries(books, out_dir)
     catalog_json = json.dumps(catalog, ensure_ascii=False)
     pdf_count = sum(1 for e in catalog if e["hasPdf"])
+    atlas_count = sum(1 for e in catalog if e["shelf"] == "atlas")
+    codex_pdf_count = sum(1 for e in catalog if e["shelf"] == "codex" and e["hasPdf"])
     total_count = len(catalog)
 
     return f"""<!DOCTYPE html>
@@ -378,19 +387,24 @@ body[data-mode="reader"] #shelf-hud {{ display: none; }}
 #hover-card {{
   position: fixed;
   left: 50%;
-  bottom: 76px;
-  transform: translateX(-50%) translateY(8px);
-  z-index: 22;
+  bottom: 16px;
+  transform: translateX(-50%) translateY(6px);
+  z-index: 25;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  background: var(--panel-bg);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  background: var(--bar-bg);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(217, 176, 97, 0.45);
   border-radius: 10px;
-  padding: 10px 16px;
-  max-width: min(460px, 90vw);
-  text-align: center;
-  box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+  padding: 6px 15px;
+  max-width: min(500px, calc(100vw - 560px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  white-space: nowrap;
+  overflow: hidden;
 }}
 #hover-card.visible {{
   opacity: 1;
@@ -398,21 +412,38 @@ body[data-mode="reader"] #shelf-hud {{ display: none; }}
 }}
 .hc-kicker {{
   font-family: var(--font-display);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+  background: rgba(217, 176, 97, 0.14);
+  border: 1px solid rgba(217, 176, 97, 0.32);
+  padding: 2px 7px;
+  border-radius: 5px;
   text-transform: uppercase;
+  flex-shrink: 0;
 }}
 .hc-title {{
   font-family: var(--font-display);
-  font-size: 15.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--text);
-  margin: 2px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }}
 .hc-sub {{
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--muted);
+  flex-shrink: 0;
+}}
+@media (max-width: 1180px) {{
+  #hover-card {{
+    bottom: auto;
+    top: 62px;
+    max-width: calc(100vw - 24px);
+    padding: 5px 12px;
+  }}
+  .hc-sub {{ display: none; }}
 }}
 
 /* ======================== POPOVER: LIGHT & ROOM ======================== */
@@ -1192,8 +1223,8 @@ body[data-tool="eraser"] .ink-canvas {{
 <div id="shelf-hud">
   <div class="hud-pill">
     <button type="button" class="filter-btn active" data-shelf-filter="all">Estante Completa</button>
-    <button type="button" class="filter-btn" data-shelf-filter="pdf">Apenas PDFs 3D ({pdf_count})</button>
-    <button type="button" class="filter-btn" data-shelf-filter="codex">Códices do Portal</button>
+    <button type="button" class="filter-btn" data-shelf-filter="atlas">Atlas Urbano ({atlas_count})</button>
+    <button type="button" class="filter-btn" data-shelf-filter="codex">Códices ({codex_pdf_count} PDFs)</button>
   </div>
   <div class="nav-arrows">
     <button type="button" class="arrow-btn" id="btn-pan-left" title="Deslizar estante para a esquerda">‹</button>
@@ -1507,10 +1538,10 @@ function createPlaqueTexture(text) {{
   ctx.lineWidth = 4;
   ctx.strokeRect(4, 4, 504, 64);
   ctx.fillStyle = '#e7c377';
-  ctx.font = '700 26px Cinzel, Georgia, serif';
+  ctx.font = '700 24px Cinzel, Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 256, 37);
+  ctx.fillText(text, 256, 37, 468);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -1651,17 +1682,17 @@ function rebuildShelfMeshes() {{
   const pageMat = new THREE.MeshStandardMaterial({{ map: pageTex, roughness: 0.92 }});
 
   const filtered = allBooks.filter(b => {{
-    if (activeFilter === 'pdf') return b.hasPdf;
-    if (activeFilter === 'codex') return !b.hasPdf;
+    if (activeFilter === 'atlas') return b.shelf === 'atlas' || b.localBuffer;
+    if (activeFilter === 'codex') return b.shelf === 'codex';
     return true;
   }});
 
-  const pdfBooks = filtered.filter(b => b.hasPdf);
-  const codexBooks = filtered.filter(b => !b.hasPdf);
+  const atlasBooks = filtered.filter(b => b.shelf === 'atlas' || b.localBuffer);
+  const codexBooks = filtered.filter(b => b.shelf === 'codex');
 
   const rows = [];
-  if (pdfBooks.length) rows.push({{ label: 'ATLAS URBANO & ACERVO PDF 3D', books: pdfBooks, y: 1.42 }});
-  if (codexBooks.length) rows.push({{ label: 'CÓDICES & MANUAIS DO PORTAL', books: codexBooks, y: pdfBooks.length ? -1.08 : 0.2 }});
+  if (atlasBooks.length) rows.push({{ label: 'ATLAS URBANO • GUIAS EM PDF 3D', books: atlasBooks, y: codexBooks.length ? 1.42 : 0.2 }});
+  if (codexBooks.length) rows.push({{ label: 'CÓDICES & MANUAIS DE ALENIA', books: codexBooks, y: atlasBooks.length ? -1.08 : 0.2 }});
 
   let maxHalfSpan = 4.2;
 
@@ -1879,12 +1910,12 @@ function updateHoverCard(book) {{
     return;
   }}
   document.getElementById('hc-kicker').textContent = book.hasPdf
-    ? `${{book.num}} • ${{book.cityCode || 'EDIÇÃO PDF 3D'}} ${{book.pdfSize ? '• ' + book.pdfSize : ''}}`
-    : `${{book.num}} • CÓDICE INTERATIVO DO PORTAL`;
+    ? `${{book.cityCode || book.num}} • PDF 3D`
+    : `${{book.num}} • 🔒 MESTRE`;
   document.getElementById('hc-title').textContent = book.title;
   document.getElementById('hc-sub').textContent = book.hasPdf
-    ? 'Clique para puxar da estante e folhear na Mesa de Leitura 3D'
-    : 'Clique para inspecionar capa, sinopse e abrir no Portal Interativo';
+    ? (book.pdfSize ? `${{book.pdfSize}} • Clique para folhear` : 'Clique para folhear')
+    : 'Área restrita no Portal';
   card.classList.add('visible');
 }}
 
@@ -1931,13 +1962,13 @@ function renderCatalogDrawer(query = '') {{
   const list = document.getElementById('catalog-list');
   const q = query.trim().toLowerCase();
   const matches = allBooks.filter(b => !q || (b.title + ' ' + b.short + ' ' + b.cityCode + ' ' + b.num).toLowerCase().includes(q));
-  const pdfs = matches.filter(b => b.hasPdf);
-  const codices = matches.filter(b => !b.hasPdf);
+  const atlas = matches.filter(b => b.shelf === 'atlas' || b.localBuffer);
+  const codices = matches.filter(b => b.shelf === 'codex');
 
   let htmlOut = '';
-  if (pdfs.length) {{
-    htmlOut += `<div class="cat-group-lbl">Folheáveis em PDF 3D (${{pdfs.length}})</div>`;
-    pdfs.forEach(b => {{
+  if (atlas.length) {{
+    htmlOut += `<div class="cat-group-lbl">Atlas Urbano &amp; PDFs Locais (${{atlas.length}})</div>`;
+    atlas.forEach(b => {{
       htmlOut += `
         <button type="button" class="cat-item" data-open-id="${{b.id}}">
           ${{b.cover ? `<img class="cat-thumb" src="${{b.cover}}" alt="">` : `<div class="cat-thumb" style="background:${{b.spineColor}};"></div>`}}
@@ -1949,14 +1980,17 @@ function renderCatalogDrawer(query = '') {{
     }});
   }}
   if (codices.length) {{
-    htmlOut += `<div class="cat-group-lbl">Códices do Portal Web (${{codices.length}})</div>`;
+    htmlOut += `<div class="cat-group-lbl">Códices &amp; Manuais de Alenia (${{codices.length}})</div>`;
     codices.forEach(b => {{
+      const badge = b.hasPdf
+        ? `<span class="pill-pdf">PDF 3D</span><span>${{b.pdfSize}}</span>`
+        : `<span class="pill-web">🔒 Câmara do Mestre</span>`;
       htmlOut += `
         <button type="button" class="cat-item" data-open-id="${{b.id}}">
           ${{b.cover ? `<img class="cat-thumb" src="${{b.cover}}" alt="">` : `<div class="cat-thumb" style="background:${{b.spineColor}};"></div>`}}
           <div>
             <div class="cat-item-title">${{b.title}}</div>
-            <div class="cat-item-meta"><span class="pill-web">${{b.num}}</span></div>
+            <div class="cat-item-meta">${{badge}}</div>
           </div>
         </button>`;
     }});
