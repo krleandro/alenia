@@ -224,6 +224,15 @@ def build_search_index_js(out_dir: str, books_meta: list) -> int:
     """Scans compiled public HTML files and writes `assets/search_index.js`. Returns entry count."""
     entries = [
         {
+            "t": "Biblioteca 3D de Sellene — Estante 3D, Luz de Vela & Leitor PDF Folheável",
+            "c": "3D PDF",
+            "b": "Leitor Imersivo",
+            "cat": "ferramentas",
+            "u": "biblioteca_3d.html",
+            "s": "Estante 3D interativa estilo Folio com todos os 27 volumes de Alenia, leitor PDF em livro aberto (2 páginas), iluminação de vela/lareira/lamparina/sol/luar, textura de pergaminho, marca-texto e suporte a PDFs locais.",
+            "kw": "biblioteca 3d folio estante leitor pdf vela lareira livro aberto folhear anotacoes marca-texto sellene",
+        },
+        {
             "t": "Escudo do Mestre Interativo — Dados, Iniciativa, PNJs, Clima & Tabelas",
             "c": "ESCUDO",
             "b": "Utilitário de Mesa",

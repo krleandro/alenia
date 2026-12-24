@@ -1651,8 +1651,12 @@ def render_cidade_page(bk: dict, md_text: str, helpers: dict):
     pdf_btn_html = ""
     if pdf_href:
         pdf_fn = os.path.basename(pdf_href)
+        book_out_q = html.escape(bk.get("out", ""), quote=True)
         pdf_btn_html = (
-            f'<a class="city-btn-primary" href="{html.escape(pdf_href, quote=True)}" '
+            f'<a class="city-btn-primary" href="biblioteca_3d.html?book={book_out_q}" '
+            f'title="Abrir este guia na Estante &amp; Mesa de Leitura 3D">'
+            f'{compass_ico}<span>Ler na Biblioteca 3D</span></a>'
+            f'<a class="city-btn-secondary" href="{html.escape(pdf_href, quote=True)}" '
             f'download="{html.escape(pdf_fn, quote=True)}" target="_blank" rel="noopener">'
             f'{dl_ico}<span>Baixar PDF da Cidade</span></a>'
         )

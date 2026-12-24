@@ -28,6 +28,7 @@ from cidade_renderer import CIDADE_CSS, CIDADE_JS, render_cidade_page
 from bestiario_renderer import BESTIARIO_CSS, BESTIARIO_JS, render_bestiario_page
 from global_search import GLOBAL_SEARCH_CSS, GLOBAL_SEARCH_JS, GLOBAL_SEARCH_MODAL_HTML, build_search_index_js
 from escudo_mestre import GM_SCREEN_CSS, GM_SCREEN_HTML, GM_SCREEN_JS
+from biblioteca_3d import build_biblioteca_3d_html
 from codex_linker import CODEX_CSS, build_codex_registry, link_codex_html
 from site_portal import (
     FILE_TO_PILLAR,
@@ -5527,6 +5528,11 @@ def main():
     with open(os.path.join(OUT_DIR, "escudo_mestre.html"), "w", encoding="utf-8") as f:
         f.write(gms_html)
     print("[OK] escudo_mestre.html                (ESCUDO INTERATIVO • D20, INICIATIVA, PNJS & CLIMA)")
+
+    b3d_html = build_biblioteca_3d_html(BOOKS, OUT_DIR)
+    with open(os.path.join(OUT_DIR, "biblioteca_3d.html"), "w", encoding="utf-8") as f:
+        f.write(b3d_html)
+    print("[OK] biblioteca_3d.html                (ESTANTE 3D THREE.JS + LEITOR PDF.JS + LUZ & ANOTACOES)")
 
     idx_count = build_search_index_js(OUT_DIR, BOOKS)
     print(f"[OK] assets/search_index.js            ({idx_count} verbetes indexados p/ Busca Global Ctrl+K)")

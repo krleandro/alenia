@@ -97,6 +97,7 @@ PILLARS = [
         "icon": "anvil",
         "summary": "Aplicativos web de sessão e plugins oficiais para RRPG Firecast",
         "items": [
+            ("biblioteca_3d.html", "Biblioteca 3D de Sellene", "Estante 3D com luz de vela, leitor PDF folheável e anotações locais"),
             ("escudo_mestre.html", "Escudo do Mestre Interativo", "Rolador d20, iniciativa, Golpe Devastador, PNJs e clima ao vivo"),
             ("gerador_tokens.html", "Estúdio Gerador de Tokens", "Crie tokens PNG transparentes em 18 molduras esculpidas HD"),
             ("index.html#firecast-hub", "Plugins RRPG Firecast (.rpk)", "Ficha v2.8, Escudo do Mestre, Casa Nobre, Embarcação e Tokens"),
@@ -2965,6 +2966,7 @@ def build_site_footer() -> str:
                 <a href="index.html">Início</a>
                 <a href="06_Guia_do_Jogador.html">Começar a Jogar</a>
                 <a href="02_Livro_do_Cenario.html">Atlas de Alenia</a>
+                <a href="biblioteca_3d.html">Biblioteca 3D</a>
                 <a href="escudo_mestre.html">Escudo do Mestre</a>
                 <a href="gerador_tokens.html">Gerador de Tokens</a>
                 <a href="Alenia_Compendio_Completo.html">Versão de Impressão</a>
@@ -3075,6 +3077,9 @@ def build_portal_home_html(books: list) -> str:
                 </a>
                 <a class="btn-secondary-medieval" href="#atlas-interativo">
                     {ICONS["compass"]}<span>Explorar o Mapa</span>
+                </a>
+                <a class="btn-secondary-medieval" href="biblioteca_3d.html">
+                    {ICONS["codex"]}<span>Biblioteca 3D</span>
                 </a>
                 <a class="btn-secondary-medieval" href="escudo_mestre.html">
                     {ICONS["anvil"]}<span>Escudo de Sessão</span>
@@ -3201,7 +3206,8 @@ def build_portal_home_html(books: list) -> str:
         </div>
         <div class="vtt-hub-box">
             <div class="journey-links" style="margin-bottom: 14px;">
-                <a class="btn-primary-medieval" href="escudo_mestre.html">{ICONS["anvil"]}<span>Abrir Escudo do Mestre Web</span></a>
+                <a class="btn-primary-medieval" href="biblioteca_3d.html">{ICONS["codex"]}<span>Abrir Biblioteca 3D (Estante &amp; PDF)</span></a>
+                <a class="btn-secondary-medieval" href="escudo_mestre.html">{ICONS["anvil"]}<span>Abrir Escudo do Mestre Web</span></a>
                 <a class="btn-secondary-medieval" href="gerador_tokens.html">{ICONS["swords"]}<span>Abrir Estúdio Gerador de Tokens</span></a>
                 <a class="btn-secondary-medieval" href="Alenia_Compendio_Completo.html">{ICONS["printer"]}<span>Compêndio Único de Impressão</span></a>
             </div>
