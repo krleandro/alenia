@@ -204,8 +204,8 @@ html[data-light="luar"] #stage-wrap {{
   cursor: grab;
   touch-action: pan-y;
 }}
-#shelf-canvas.dragging {{ cursor: grabbing; }}
-#shelf-canvas.hovering {{ cursor: pointer; }}
+#shelf-canvas.hovering {{ cursor: pointer !important; }}
+#shelf-canvas.dragging {{ cursor: grabbing !important; }}
 
 /* Ambient vignette overlay */
 #ambient-vignette {{
@@ -810,6 +810,12 @@ html[data-light="luar"] #reader-overlay {{
   background: #f6efe0;
   overflow: hidden;
   box-shadow: inset 0 0 0 1px rgba(90, 62, 30, 0.22);
+}}
+body[data-tool="read"] .page-slot {{
+  cursor: pointer;
+}}
+body[data-tool="read"] .page-slot:hover {{
+  box-shadow: inset 0 0 0 1px rgba(217, 176, 97, 0.45);
 }}
 .page-slot.hidden-slot {{ display: none; }}
 .page-slot.left-page {{
@@ -1801,34 +1807,59 @@ function bookThickness(book) {{
 }}
 
 function bindShelfEvents(canvas) {{
+  let downX = 0;
+  let downY = 0;
+  let pointerIsDown = false;
+
+  const updatePointerFromEvent = e => {{
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  }};
+
   canvas.addEventListener('pointerdown', e => {{
     if (document.body.dataset.mode !== 'shelf') return;
-    isDragging = true;
+    if (e.button !== undefined && e.button !== 0) return;
+    pointerIsDown = true;
+    isDragging = false;
     dragMoved = false;
-    dragStartX = e.clientX;
-    canvas.classList.add('dragging');
+    downX = dragStartX = e.clientX;
+    downY = e.clientY;
+    updatePointerFromEvent(e);
   }});
 
   window.addEventListener('pointermove', e => {{
     if (document.body.dataset.mode !== 'shelf') return;
-    const rect = canvas.getBoundingClientRect();
-    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    updatePointerFromEvent(e);
 
-    if (isDragging) {{
-      const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 4) dragMoved = true;
-      dragStartX = e.clientX;
-      camTargetX = Math.max(camMinX, Math.min(camMaxX, camTargetX - dx * 0.012));
+    if (pointerIsDown) {{
+      const totalDist = Math.hypot(e.clientX - downX, e.clientY - downY);
+      if (totalDist > 8) {{
+        dragMoved = true;
+        isDragging = true;
+        canvas.classList.add('dragging');
+      }}
+      if (isDragging) {{
+        const dx = e.clientX - dragStartX;
+        dragStartX = e.clientX;
+        camTargetX = Math.max(camMinX, Math.min(camMaxX, camTargetX - dx * 0.012));
+      }}
     }}
   }});
 
-  window.addEventListener('pointerup', () => {{
-    if (!isDragging) return;
+  window.addEventListener('pointerup', e => {{
+    if (!pointerIsDown) return;
+    pointerIsDown = false;
     isDragging = false;
     canvas.classList.remove('dragging');
-    if (!dragMoved && hoveredBook && document.body.dataset.mode === 'shelf') {{
-      selectBook(hoveredBook.userData.book);
+    if (!dragMoved && document.body.dataset.mode === 'shelf') {{
+      updatePointerFromEvent(e);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(bookMeshes, false);
+      const picked = hits.length > 0 ? hits[0].object : hoveredBook;
+      if (picked && picked.userData && picked.userData.book) {{
+        selectBook(picked.userData.book);
+      }}
     }}
   }});
 
@@ -2492,6 +2523,24 @@ document.getElementById('codex-modal').addEventListener('click', e => {{
 document.getElementById('rb-back').addEventListener('click', closePdfReader);
 document.getElementById('desk-prev').addEventListener('click', goPrevPage);
 document.getElementById('desk-next').addEventListener('click', goNextPage);
+
+// Click directly on left/right book pages to turn pages (in Read mode)
+document.getElementById('slot-right').addEventListener('click', () => {{
+  if (activeTool !== 'read' || document.body.dataset.mode !== 'reader') return;
+  goNextPage();
+}});
+document.getElementById('slot-left').addEventListener('click', e => {{
+  if (activeTool !== 'read' || document.body.dataset.mode !== 'reader') return;
+  const [, pRight] = getSpreadPages();
+  if (pRight) {{
+    goPrevPage();
+  }} else {{
+    const r = e.currentTarget.getBoundingClientRect();
+    const relX = (e.clientX - r.left) / r.width;
+    if (relX < 0.35 && currentPage > 1) goPrevPage();
+    else goNextPage();
+  }}
+}});
 document.getElementById('rb-spread').addEventListener('click', () => {{
   spreadMode = !spreadMode;
   updateSpreadButton();
