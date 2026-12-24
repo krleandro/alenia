@@ -76,9 +76,12 @@ html, body {
   overflow: visible !important;
   height: auto !important;
 }
-/* Esconder toda a interface de navegação, barras, simuladores, filtros e cofres GM */
+/* Esconder toda a interface de navegação, barras, simuladores, filtros, heros duplicados e cofres GM */
 .site-header, .site-left-rail, .site-right-rail, .site-footer,
 .site-breadcrumbs, .page-hero, .book-hero, .city-hero,
+.casas-hero, .cul-hero, .cult-hero, .feitos-hero, .feudos-hero,
+.names-hero, .lend-hero, .nav-hero, .chronicle-hero, .best-hero, .herb-hero,
+.cul-photo-badge, .cul-plate-btn,
 .topbar, .sidebar, .mobile-toc-sheet, .global-search-modal,
 .lightbox, #lightbox, #alenia-lightbox, .toast,
 .gm-vault-card, .gm-vault, .gm-lock-card, .gm-lock-box, .gm-lock-banner,
@@ -237,11 +240,22 @@ button, input, select, textarea {
   padding-bottom: 2mm !important;
   margin-top: 6mm !important;
 }
+.site-article .table-wrap,
+.site-article .cult-table-wrap,
+.site-article [class*="table-wrap"] {
+  overflow: visible !important;
+  max-width: 100% !important;
+}
 .site-article table {
   width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
   border-collapse: collapse !important;
-  font-size: 8.4pt !important;
+  font-size: 8.1pt !important;
   margin: 3mm 0 4mm !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
 }
 .site-article th, .site-article td {
   border: 1px solid #cbb68f !important;
@@ -251,12 +265,48 @@ button, input, select, textarea {
   background: #ede1c9 !important;
   color: #3a1f14 !important;
 }
-.site-article img {
-  max-width: 100% !important;
-  max-height: 115mm !important;
-  object-fit: contain !important;
+/* Preservar enquadramento nativo de cada renderizador (quadrantes 2x2 de Culinária, cover 16:9/3:4/3:2, pranchas) */
+.site-article > p img,
+.site-article > figure img,
+.atlas-plate img {
+  max-width: 100%;
+  height: auto;
+  max-height: 118mm;
+  object-fit: contain;
   break-inside: avoid !important;
   page-break-inside: avoid !important;
+}
+.cul-food-photo {
+  position: relative !important;
+  overflow: hidden !important;
+  aspect-ratio: 3 / 2 !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+.cul-food-photo img {
+  position: absolute !important;
+  width: 200% !important;
+  height: 200% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: fill !important;
+}
+.cul-fauna-photo, .cul-fauna-card, .cul-recipe {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+.cul-fauna-photo img,
+.best-plate img,
+.cult-plate img,
+.npc-portrait img,
+.name-portrait img,
+.casas-fort-plate img,
+.nav-ship-plate img,
+.lend-plate img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
 }
 .site-article figure, .best-card, .cul-card, .herb-card, .npc-card, .cult-card, .ship-card, .lend-card {
   break-inside: avoid !important;
